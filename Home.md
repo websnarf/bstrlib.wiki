@@ -1,5 +1,5 @@
-#The Better String Library
-by Paul Hsieh
+# ![Spool of string](http://www.azillionmonkeys.com/qed/string.gif) The Better String Library
+                 by Paul Hsieh
 ***
 ## Introduction
 
@@ -16,3 +16,5 @@ The library is totally stand alone, portable (known to work with gcc/g++, MSVC++
 The library includes a robust C++ wrapper that uses overloaded operators, rich constructors, exceptions, stream I/O and STL to make the CBString struct a natural and powerful string abstraction with more functionality and higher performance than std::string.
 
 Bstrlib is stable, well tested and suitable for any software production environment. 
+
+
