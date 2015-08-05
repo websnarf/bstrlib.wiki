@@ -1,0 +1,2 @@
+![Download](http://bstring.sourceforge.net/dl.gif) [GIT src](https://github.com/websnarf/bstrlib)
+![Download](http://bstring.sourceforge.net/dl.gif) [GIT zip](https://github.com/websnarf/bstrlib/archive/master.zip)
