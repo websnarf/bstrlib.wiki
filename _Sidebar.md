@@ -14,4 +14,11 @@
 
 ![Docs](http://bstring.sourceforge.net/compare.gif) [Comparison](http://bstring.sourceforge.net/features.html)
 
-![Docs](http://bstring.sourceforge.net/legal.gif) [BSD license](https://raw.githubusercontent.com/websnarf/bstrlib/master/LICENSE) [GPL license](https://raw.githubusercontent.com/websnarf/bstrlib/master/gpl.txt)
+![Docs](http://bstring.sourceforge.net/legal.gif) Licenses:
+[BSD]
+(https://raw.githubusercontent.com/websnarf/bstrlib/master/LICENSE) 
+[GPL](https://raw.githubusercontent.com/websnarf/bstrlib/master/gpl.txt)
+
+![Docs](http://bstring.sourceforge.net/forum.gif) [Forum](http://sourceforge.net/p/bstring/discussion/235403/)
+
+![Docs](http://bstring.sourceforge.net/email.gif) [Email Paul Hsieh](http://www.pobox.com/~qed/mailme.html)
