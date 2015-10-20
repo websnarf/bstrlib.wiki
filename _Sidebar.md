@@ -10,7 +10,7 @@
 
 ![Docs](http://bstring.sourceforge.net/porting.gif) [Porting](https://raw.githubusercontent.com/websnarf/bstrlib/master/porting.txt)
 
-![Docs](http://bstring.sourceforge.net/faq.gif) [FAQ](http://bstring.sourceforge.net/bstrFAQ.shtml)
+![Docs](http://bstring.sourceforge.net/faq.gif) [FAQ](https://github.com/websnarf/bstrlib/wiki/The-Better-String-Library-FAQ)
 
 ![Docs](http://bstring.sourceforge.net/compare.gif) [Comparison](http://bstring.sourceforge.net/features.html)
 
