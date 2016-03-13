@@ -15,7 +15,6 @@ For example:
  '''} else {'''
      '''puts ((char *) b->data);'''
  '''}'''
-
 |}
 
 {| style="border-spacing:0;"
