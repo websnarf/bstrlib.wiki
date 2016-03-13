@@ -268,21 +268,17 @@ Note to C++ users: Passing in a <tt>'''CBString'''</tt> cast to a <tt>'''bstring
 |}
 
 {| style="border-spacing:0;"
-| style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''extern int binstrcaseless (const_bstring b1, int pos,
-                            const_bstring b2);'''
+| style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''extern int binstrcaseless (const_bstring b1, int pos, const_bstring b2);'''
 
 |-
 | style="border:none;padding:0.0382in;"| Search for the <tt>'''bstring'''</tt> ''b2'' in ''b1'' starting at position ''pos'' and looking in a forward (increasing) direction but without regard to case. If it is found then it returns with the first position after ''pos'' where it is found, otherwise it returns <tt>'''BSTR_ERR'''</tt>. The algorithm used is ''O(m*n)''.
-
 |}
 
 {| style="border-spacing:0;"
-| style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''extern int binstrrcaseless (const_bstring b1, int pos,
-                             const_bstring b2);'''
+| style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''extern int binstrrcaseless (const_bstring b1, int pos, const_bstring b2);'''
 
 |-
 | style="border:none;padding:0.0382in;"| Search for the <tt>'''bstring'''</tt> ''b2'' in ''b1'' starting at position ''pos'' and looking in a backward (decreasing) direction but without regard to case. If it is found then it returns with the first position after ''pos'' where it is found, otherwise return <tt>'''BSTR_ERR'''</tt>. Note that the current position at ''pos'' is tested as well – so to be disjoint from a previous forward search it is recommended that the position be backed up (decremented) by one position. The algorithm used is ''O(m*n)''.
-
 |}
 
 {| style="border-spacing:0;"
@@ -290,7 +286,6 @@ Note to C++ users: Passing in a <tt>'''CBString'''</tt> cast to a <tt>'''bstring
 
 |-
 | style="border:none;padding:0.0382in;"| Search for the first position in ''b1'' starting from ''pos'' or after, in which one of the characters in ''b2'' is found. This function has an execution time of ''O(b1->slen + b2->slen)''. If such a position does not exist in ''b1'', then <tt>'''BSTR_ERR'''</tt> is returned.
-
 |}
 
 {| style="border-spacing:0;"
@@ -298,7 +293,6 @@ Note to C++ users: Passing in a <tt>'''CBString'''</tt> cast to a <tt>'''bstring
 
 |-
 | style="border:none;padding:0.0382in;"| Search for the last position in ''b1'' no greater than ''pos'', in which one of the characters in ''b2'' is found. This function has an execution time of ''O(b1->slen + b2->slen)''. If such a position does not exist in ''b1'', then <tt>'''BSTR_ERR'''</tt> is returned.
-
 |}
 
 {| style="border-spacing:0;"
@@ -330,95 +324,72 @@ Note to C++ users: Passing in a <tt>'''CBString'''</tt> cast to a <tt>'''bstring
 
 |-
 | style="border:none;padding:0.0382in;"| Search for the character ''c'' in ''b'' backwards from the position ''pos'' in <tt>'''bstring'''</tt> (inclusive). Returns the position of the found character or <tt>'''BSTR_ERR'''</tt> if it is not found.
-
 |}
 
 {| style="border-spacing:0;"
-| style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''extern int bsetstr (bstring b1, int pos, const_bstring b2,
-                     unsigned char fill);'''
+| style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''extern int bsetstr (bstring b1, int pos, const_bstring b2, unsigned char fill);'''
 
 |-
 | style="border:none;padding:0.0382in;"| Overwrite the <tt>'''bstring'''</tt> ''b1'' starting at position ''pos'' with the <tt>'''bstring'''</tt> ''b2''. If the position ''pos'' is past the end of ''b1'', then the character ''fill'' is appended as necessary to make up the gap between the end of ''b1'' and ''pos''. If ''b2'' is <tt>'''NULL'''</tt>, it behaves as if it were a <tt>'''0'''</tt>-length <tt>'''bstring'''</tt>. The value <tt>'''BSTR_OK'''</tt> is returned if the operation is successful, otherwise <tt>'''BSTR_ERR'''</tt> is returned.
-
 |}
 
 {| style="border-spacing:0;"
-| style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''extern int binsert (bstring b1, int pos, const_bstring b2,
-                     unsigned char fill);'''
+| style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''extern int binsert (bstring b1, int pos, const_bstring b2, unsigned char fill);'''
 
 |-
 | style="border:none;padding:0.0382in;"| Inserts the <tt>'''bstring'''</tt> ''b2'' into ''b1'' at position ''pos''. If the position ''pos'' is past the end of ''b1'', then the character ''fill'' is appended as necessary to make up the gap between the end of ''b1'' and ''pos''. The value <tt>'''BSTR_OK'''</tt> is returned if the operation is successful, otherwise <tt>'''BSTR_ERR'''</tt> is returned.
-
 |}
 
 {| style="border-spacing:0;"
-| style="background-color:#ccffff;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''extern int binsertblk (bstring b, int pos, const void * blk, 
-                        int len, unsigned char fill);'''
+| style="background-color:#ccffff;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''extern int binsertblk (bstring b, int pos, const void * blk, int len, unsigned char fill);'''
 
 |-
 | style="border:none;padding:0.0382in;"| Inserts the block of characters at ''blk'' with length ''len'' into b at position ''pos''. If the position ''pos'' is past the end of ''b'', then the character ''fill'' is appended as necessary to make up the gap between the end of ''b'' and ''pos''. Unlike <tt>'''bsetstr'''</tt>, <tt>'''binsert'''</tt> does not allow ''blk'' to be <tt>'''NULL'''</tt>.
-
 |}
 
 {| style="border-spacing:0;"
-| style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''extern int binsertch (bstring b, int pos, int len,
-                       unsigned char fill);'''
+| style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''extern int binsertch (bstring b, int pos, int len, unsigned char fill);'''
 
 |-
 | style="border:none;padding:0.0382in;"| Inserts the character ''fill'' repeatedly into ''b'' at position ''pos'' for a length ''len''. If the position ''pos'' is past the end of ''b'', then the character ''fill'' is appended as necessary to make up the gap between the end of ''b'' and the position ''pos'' + ''len'' (exclusive). The value <tt>'''BSTR_OK'''</tt> is returned if the operation is successful, otherwise <tt>'''BSTR_ERR'''</tt> is returned.
-
 |}
 
 {| style="border-spacing:0;"
-| style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''extern int breplace (bstring b1, int pos, int len, 
-                      const_bstring b2, unsigned char fill);'''
+| style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''extern int breplace (bstring b1, int pos, int len, const_bstring b2, unsigned char fill);'''
 
 |-
 | style="border:none;padding:0.0382in;"| Replace a section of a <tt>'''bstring'''</tt> from ''pos'' for a length ''len'' with the <tt>'''bstring'''</tt> ''b2''. If the position ''pos'' is past the end of ''b1'' then the character ''fill'' is appended as necessary to make up the gap between the end of ''b1'' and ''pos''.
-
 |}
 
 {| style="border-spacing:0;"
-| style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''extern int bfindreplace (bstring b, const_bstring find,
-                          const_bstring replace, int pos);'''
+| style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''extern int bfindreplace (bstring b, const_bstring find, const_bstring replace, int pos);'''
 
 |-
 | style="border:none;padding:0.0382in;"| Replace all occurrences of the ''find'' substring in ''b'' with ''replace'' after the position ''pos''. The ''find'' <tt>'''bstring'''</tt> must have a length > 0 otherwise <tt>'''BSTR_ERR'''</tt> is returned. This function does not perform recursive per character replacement; that is to say successive searches resume at the position after the last replace.
 
-
 So for example:
 
-
-     '''bfindreplace (a0 = bfromcstr("aabaAb"), a1 = bfromcstr("a"),
-                   a2 = bfromcstr("aa"), 0);'''
-
+     bfindreplace (a0 = bfromcstr("aabaAb"), a1 = bfromcstr("a"),
+                   a2 = bfromcstr("aa"), 0);
 
 Should result in changing <tt>'''a0'''</tt> to <tt>'''"aaaabaaAb"'''</tt>.
 
-
 This function performs exactly (''b''->slen - ''pos'') <tt>'''bstring'''</tt> comparisons, and data movement is bounded above by character volume equivalent to size of the output <tt>'''bstring'''</tt>.
-
 |}
 
 {| style="border-spacing:0;"
-| style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''extern int bfindreplacecaseless (bstring b, const_bstring find,
-                                  const_bstring replace,
-                                  int pos);'''
+| style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''extern int bfindreplacecaseless (bstring b, const_bstring find, const_bstring replace, int pos);'''
 
 |-
 | style="border:none;padding:0.0382in;"| Replace all occurrences of the ''find'' substring in ''b'', ignoring case, with replace after a given position ''pos''. The ''find'' <tt>'''bstring'''</tt> must have a length > 0 otherwise <tt>'''BSTR_ERR'''</tt> is returned. This function does not perform recursive per character replacement; that is to say successive searches resume at the position after the last replace.
-
 
 So for example:
 
 <tt>''' bfindreplacecaseless (a0 = bfromcstr("AabaAb"), a1 = bfromcstr("a"), a2 = bfromcstr("aa"), 0);'''</tt>
 
-
 Should result in changing <tt>'''a0'''</tt> to <tt>'''"aaaabaaaab"'''</tt>.
 
-
 This function performs exactly (''b''->slen - ''pos'') <tt>'''bstring'''</tt> comparisons, and data movement is bounded above by character volume equivalent to size of the output <tt>'''bstring'''</tt>.
-
 |}
 
 {| style="border-spacing:0;"
@@ -430,11 +401,9 @@ This function performs exactly (''b''->slen - ''pos'') <tt>'''bstring'''</tt> co
 
 Be warned that like any other <tt>'''bstring'''</tt> function, the <tt>'''bstring'''</tt> must be well defined upon entry to this function. I.e., doing something like:
 
-
 <tt>'''b->slen *= 2; /* ?? Most likely incorrect */'''</tt>
 
      '''balloc (b, b->slen);'''
-
 
 is invalid, and should be implemented as:
 
@@ -444,7 +413,6 @@ is invalid, and should be implemented as:
 
 
 This function will return with <tt>'''BSTR_ERR'''</tt> if ''b'' is not detected as a valid <tt>'''bstring'''</tt> or length is not greater than 0, otherwise <tt>'''BSTR_OK'''</tt> is returned.
-
 |}
 
 {| style="border-spacing:0;"
@@ -453,15 +421,11 @@ This function will return with <tt>'''BSTR_ERR'''</tt> if ''b'' is not detected 
 |-
 | style="border:none;padding:0.0382in;"| Change the amount of memory backing the <tt>'''bstring'''</tt> ''b'' to at least ''len''. This operation will never truncate the <tt>'''bstring'''</tt> data including the extra terminating <tt>''''\0''''</tt> and thus will not decrease the length to less than ''b''->slen + 1. Note that repeated use of this function may cause performance problems (<tt>'''realloc'''</tt> may be called on the <tt>'''bstring'''</tt> more than the ''O(log(INT_MAX))'' times). This function will return with <tt>'''BSTR_ERR'''</tt> if ''b'' is not detected as a valid <tt>'''bstring'''</tt> or length is not greater than 0, otherwise <tt>'''BSTR_OK'''</tt> is returned.
 
-
 For example:
-
 
      '''if (BSTR_OK == ballocmin (b, 64)) b->data[63] = 'x';'''
 
-
 The idea is that this will set the 64th character of b to <tt>''''x''''</tt> if it is at least 64 characters long otherwise do nothing. And we know this is well defined so long as the <tt>'''ballocmin'''</tt> call was successfully, since it will ensure that b has been allocated with at least 64 characters.
-
 |}
 
 {| style="border-spacing:0;"
@@ -469,7 +433,6 @@ The idea is that this will set the 64th character of b to <tt>''''x''''</tt> if 
 
 |-
 | style="border:none;padding:0.0382in;"| Truncate the <tt>'''bstring'''</tt> to at most ''n'' characters. This function will return with <tt>'''BSTR_ERR'''</tt> if ''b'' is not detected as a valid <tt>'''bstring'''</tt> or ''n'' is less than 0, otherwise <tt>'''BSTR_OK'''</tt> is returned.
-
 |}
 
 {| style="border-spacing:0;"
@@ -477,7 +440,6 @@ The idea is that this will set the 64th character of b to <tt>''''x''''</tt> if 
 
 |-
 | style="border:none;padding:0.0382in;"| Replicate the starting <tt>'''bstring'''</tt>, ''b'', end to end repeatedly until it surpasses ''len'' characters, then chop the result to exactly ''len'' characters. This function operates in-place. This function will return with <tt>'''BSTR_ERR'''</tt> if ''b'' is <tt>'''NULL'''</tt> or of length 0, otherwise <tt>'''BSTR_OK'''</tt> is returned.
-
 |}
 
 {| style="border-spacing:0;"
@@ -485,7 +447,6 @@ The idea is that this will set the 64th character of b to <tt>''''x''''</tt> if 
 
 |-
 | style="border:none;padding:0.0382in;"| Convert contents of <tt>'''bstring'''</tt> to upper case. This function will return with <tt>'''BSTR_ERR'''</tt> if ''b'' is <tt>'''NULL'''</tt> or of length 0, otherwise <tt>'''BSTR_OK'''</tt> is returned.
-
 |}
 
 {| style="border-spacing:0;"
@@ -493,7 +454,6 @@ The idea is that this will set the 64th character of b to <tt>''''x''''</tt> if 
 
 |-
 | style="border:none;padding:0.0382in;"| Convert contents of <tt>'''bstring'''</tt> to lower case. This function will return with <tt>'''BSTR_ERR'''</tt> if ''b'' is <tt>'''NULL'''</tt> or of length 0, otherwise <tt>'''BSTR_OK'''</tt> is returned.
-
 |}
 
 {| style="border-spacing:0;"
@@ -501,7 +461,6 @@ The idea is that this will set the 64th character of b to <tt>''''x''''</tt> if 
 
 |-
 | style="border:none;padding:0.0382in;"| Delete contiguous white space from the left end of ''b''. This function will return with <tt>'''BSTR_ERR'''</tt> if ''b'' is <tt>'''NULL'''</tt> or of length 0, otherwise <tt>'''BSTR_OK'''</tt> is returned.
-
 |}
 
 {| style="border-spacing:0;"
@@ -509,7 +468,6 @@ The idea is that this will set the 64th character of b to <tt>''''x''''</tt> if 
 
 |-
 | style="border:none;padding:0.0382in;"| Delete contiguous white space from the right end of ''b''. This function will return with <tt>'''BSTR_ERR'''</tt> if ''b'' is <tt>'''NULL'''</tt> or of length 0, otherwise <tt>'''BSTR_OK'''</tt> is returned.
-
 |}
 
 {| style="border-spacing:0;"
@@ -517,7 +475,6 @@ The idea is that this will set the 64th character of b to <tt>''''x''''</tt> if 
 
 |-
 | style="border:none;padding:0.0382in;"| Delete contiguous white space from both ends of ''b''. This function will return with <tt>'''BSTR_ERR'''</tt> if ''b'' is <tt>'''NULL'''</tt> or of length 0, otherwise <tt>'''BSTR_OK'''</tt> is returned.
-
 |}
 
 {| style="border-spacing:0;"
@@ -526,12 +483,10 @@ The idea is that this will set the 64th character of b to <tt>''''x''''</tt> if 
 |-
 | style="border:none;padding:0.0382in;"| Create an empty <tt>'''struct bstrList'''</tt>. The <tt>'''struct bstrList'''</tt> output structure is declared as follows:
 
-
-     '''struct bstrList {'''
-         '''int qty, mlen<nowiki>;</nowiki>'''
-         '''bstring * entry<nowiki>;</nowiki>'''
-     '''};'''
-
+     struct bstrList {
+         int qty, mlen<nowiki>;</nowiki>
+         bstring * entry<nowiki>;</nowiki>
+     };
 
 The entry field actually is an array with qty number entries. The <tt>'''mlen'''</tt> record counts the maximum number of <tt>'''bstring'''</tt>'s for which there is memory in the entry record.
 
