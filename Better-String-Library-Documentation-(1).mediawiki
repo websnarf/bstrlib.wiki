@@ -210,9 +210,7 @@ Other problems not addressed:
 
 Note that except for spotty support of wide characters, the default C standard library does not address any of these problems either.
 
-
-Configurable compilation options
-
+=== Compile and Configure ===
 
 The Better String Library is not an application, it is a library. To compile it, you need to compile <tt>'''bstrlib.c'''</tt> to an object file that is linked to your application. A Makefile might contain entries such as the following to accomplish this:
 
