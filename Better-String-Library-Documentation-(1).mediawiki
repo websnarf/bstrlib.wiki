@@ -19,14 +19,14 @@ The standard C string library has serious safety and performance problems:
 So the desire was to create an alternative string library that does not suffer from the above problems and includes the following functionality:
 
 
-# Incorporate string functionality from other languages.
+* Incorporate string functionality from other languages.
 ** <tt>'''MID$()'''</tt> from BASIC
 ** <tt>'''split()'''</tt>/<tt>'''join()'''</tt> from Python
 ** <tt>'''string/char x n'''</tt> from Perl
-# Implement analogs to functions that combine stream IO and char buffers without creating a dependency on stream IO functionality.
-# Implement the basic text editor-style functions insert, delete, find, and replace.
-# Implement reference based sub-string access (as a generalization of pointer arithmetic.)
-# Implement run-time write protection for strings.
+* Implement analogs to functions that combine stream IO and char buffers without creating a dependency on stream IO functionality.
+* Implement the basic text editor-style functions insert, delete, find, and replace.
+* Implement reference based sub-string access (as a generalization of pointer arithmetic.)
+* Implement run-time write protection for strings.
 
 There is also a desire to avoid "API-bloat". So functionality that can be implemented trivially with existing functionality is omitted. So there is no <tt>'''left$()'''</tt> or <tt>'''right$()'''</tt> or <tt>'''reverse()'''</tt> or anything like that as part of the core functionality.
 
