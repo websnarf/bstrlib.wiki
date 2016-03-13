@@ -520,103 +520,76 @@ The Bstrlib API does '''''NOT''''' include a comprehensive set of functions for 
 |}
 
 {| style="border-spacing:0;"
-| style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''extern struct bstrList * bsplit (bstring str,
-                                  unsigned char splitChar);'''
+| style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''extern struct bstrList * bsplit (bstring str, unsigned char splitChar);'''
 
 |-
 | style="border:none;padding:0.0382in;"| Create an array of sequential sub-strings from ''str'' divided by the character ''splitChar''. Successive occurrences of the ''splitChar'' will be divided by empty <tt>'''bstring'''</tt> entries, following the semantics of the Python programming language. To reclaim the memory from this output structure, <tt>'''bstrListDestroy()'''</tt> should be called. See <tt>'''bstrListCreate()'''</tt> above for structure of <tt>'''struct bstrList'''</tt>.
-
 |}
 
 {| style="border-spacing:0;"
-| style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''extern struct bstrList * bsplits (bstring str,
-                                   const_bstring splitStr);'''
+| style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''extern struct bstrList * bsplits (bstring str, const_bstring splitStr);'''
 
 |-
 | style="border:none;padding:0.0382in;"| Create an array of sequential sub-strings from ''str'' divided by any character contained in ''splitStr''. An empty ''splitStr'' causes a single entry <tt>'''bstrList'''</tt> containing a copy of ''str'' to be returned. See <tt>'''bstrListCreate()'''</tt> above for the structure of <tt>'''struct bstrList'''</tt>.
-
 |}
 
 {| style="border-spacing:0;"
-| style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''extern struct bstrList * bsplitstr (bstring str,
-                                     const_bstring splitStr);'''
+| style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''extern struct bstrList * bsplitstr (bstring str, const_bstring splitStr);'''
 
 |-
 | style="border:none;padding:0.0382in;"| Create an array of sequential sub-strings from ''str'' divided by the entire sub-string ''splitStr''. An empty ''splitStr'' causes a single entry <tt>'''bstrList'''</tt> containing a copy of ''str'' to be returned. See <tt>'''bstrListCreate()'''</tt> above for the structure of <tt>'''struct bstrList'''</tt>.
-
 |}
 
 {| style="border-spacing:0;"
-| style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''extern bstring bjoin (const struct bstrList * bl,
-                       const_bstring sep);'''
+| style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''extern bstring bjoin (const struct bstrList * bl, const_bstring sep);'''
 
 |-
 | style="border:none;padding:0.0382in;"| Join the entries of ''bl'' into one <tt>'''bstring'''</tt> by sequentially concatenating them with ''sep'' in between. If ''sep'' is <tt>'''NULL'''</tt>, it is treated as if it were the empty <tt>'''bstring'''</tt>. Note that:
 
-
 <tt>'''bjoin (l = bsplit (b, s->data[0]), s);'''</tt>
-
 
 should result in a copy of ''b'', if <tt>'''s->slen'''</tt> is <tt>'''1'''</tt>. If there is an error <tt>'''NULL'''</tt> is returned, otherwise a <tt>'''bstring'''</tt> with the correct result is returned. See <tt>'''bstrListCreate()'''</tt> above for structure of <tt>'''struct bstrList'''</tt>.
 
 |}
 
 {| style="border-spacing:0;"
-| style="background-color:#ccffff;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''extern bstring bjoinblk (const struct bstrList * bl, void * blk,
-                          int len);'''
+| style="background-color:#ccffff;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''extern bstring bjoinblk (const struct bstrList * bl, void * blk, int len);'''
 
 |-
 | style="border:none;padding:0.0382in;"| Join the entries of a <tt>'''bstrList'''</tt> into one <tt>'''bstring'''</tt> by sequentially concatenating them with the content from ''blk'' for length ''len'' in between. If there is an error, <tt>'''NULL'''</tt> is returned, otherwise a <tt>'''bstring'''</tt> with the correct result is returned.
-
 |}
 
 {| style="border-spacing:0;"
-| style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''extern int bsplitcb (const_bstring str, unsigned char splitChar,
-                      int pos, int (* cb) (void * parm, int ofs,
-                                           int len), void * parm);'''
+| style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''extern int bsplitcb (const_bstring str, unsigned char splitChar, int pos, int (* cb) (void * parm, int ofs, int len), void * parm);'''
 
 |-
 | style="border:none;padding:0.0382in;"| Iterate the set of disjoint sequential sub-strings over ''str'' starting at position ''pos'' divided by the character ''splitChar''. The ''parm'' passed to <tt>'''bsplitcb'''</tt> is passed on to ''cb''. If the function ''cb'' returns a value < 0, then further iterating is halted and this value is returned by <tt>'''bsplitcb'''</tt>.
 
-
 Note: Non-destructive modification of ''str'' from within the ''cb'' function while performing this split is '''''not''''' undefined. <tt>'''bsplitcb'''</tt> behaves in sequential lock step with calls to ''cb''. I.e., after returning from a ''cb'' that returns a non-negative integer, <tt>'''bsplitcb'''</tt> continues from the position <tt>'''1'''</tt> character after the last detected split character and it will halt immediately if the length of ''str'' falls below this point. However, if the ''cb'' function destroys ''str'', then it '''''must''''' return with a negative value, otherwise <tt>'''bsplitcb'''</tt> will continue in an undefined manner.
 
-
 This function is provided as an incremental alternative to <tt>'''bsplit'''</tt> that is abortable and which does not impose additional memory allocations.
-
 |}
 
 {| style="border-spacing:0;"
-| style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''extern int bsplitscb (const_bstring str, const_bstring splitStr,
-                       int pos, int (* cb) (void * parm, int ofs,
-                                            int len), void * parm);'''
+| style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''extern int bsplitscb (const_bstring str, const_bstring splitStr, int pos, int (* cb) (void * parm, int ofs, int len), void * parm);'''
 
 |-
 | style="border:none;padding:0.0382in;"| Iterate the set of disjoint sequential sub-strings over ''str'' starting at position ''pos'' divided by any of the characters in ''splitStr''. An empty ''splitStr'' causes the whole ''str'' to be iterated once. The ''parm'' passed to <tt>'''bsplitscb'''</tt> is passed on to ''cb''. If the function ''cb'' returns a value < 0, then further iterating is halted and this value is returned by <tt>'''bsplitscb'''</tt>.
 
-
 Note: Non-destructive modification of ''str'' from within the ''cb'' function while performing this split is '''''not''''' undefined. <tt>'''bsplitscb'''</tt> behaves in sequential lock step with calls to ''cb''. I.e., after returning from a ''cb'' that return a non-negative integer, <tt>'''bsplitscb'''</tt> continues from the position <tt>'''1'''</tt> character after the last detected split character and it will halt immediately if the length of ''str'' falls below this point. However, if the ''cb'' function destroys ''str'', then it '''''must''''' return with a negative value, otherwise <tt>'''bsplitscb'''</tt> will continue in an undefined manner.
 
-
 This function is provided as an incremental alternative to <tt>'''bsplits'''</tt> that is abortable and which does not impose additional memory allocations.
-
 |}
 
 {| style="border-spacing:0;"
-| style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''extern int bsplitstrcb (const_bstring str, const_bstring splitStr,
-                         int pos, int (* cb) (void * parm, int ofs,
-                                              int len),
-                         void * parm);'''
+| style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''extern int bsplitstrcb (const_bstring str, const_bstring splitStr, int pos, int (* cb) (void * parm, int ofs, int len), void * parm);'''
 
 |-
 | style="border:none;padding:0.0382in;"| Iterate the set of disjoint sequential sub-strings of ''str'' starting at position ''pos'' divided by the entire sub-string ''splitStr''. An empty ''splitStr'' causes each character of ''str'' to be iterated. The ''parm'' passed to <tt>'''bsplitstrcb'''</tt> is passed on to ''cb''. If the function ''cb'' returns a value < 0, then further iterating is halted and this value is returned by <tt>'''bsplitstrcb'''</tt>.
 
-
 Note: Non-destructive modification of ''str'' from within the ''cb'' function while performing this split is not undefined. <tt>'''bsplitstrcb'''</tt> behaves in sequential lock step with calls to ''cb''. I.e., after returning from a ''cb'' that return a non-negative integer, <tt>'''bsplitstrcb'''</tt> continues from the position <tt>'''1'''</tt> character after the last detected split character and it will halt immediately if the length of ''str'' falls below this point. However, if the ''cb'' function destroys ''str'', then it '''''must''''' return with a negative value, otherwise <tt>'''bsplitstrcb'''</tt> will continue in an undefined manner.
 
-
 This function is provided as an incremental alternative to <tt>'''bsplitstr'''</tt> that is abortable and which does not impose additional memory allocation.
-
 |}
 
 {| style="border-spacing:0;"
@@ -625,17 +598,13 @@ This function is provided as an incremental alternative to <tt>'''bsplitstr'''</
 |-
 | style="border:none;padding:0.0382in;"| Takes the same parameters as <tt>'''printf()'''</tt>, but rather than outputting results to stdio, it forms a <tt>'''bstring'''</tt> which contains what would have been output. Note that if there is an early generation of a <tt>''''\0''''</tt> character, the <tt>'''bstring'''</tt> will be truncated to this end point.
 
-
 Note that <tt>'''%s'''</tt> format tokens correspond to <tt>''''\0''''</tt> terminated <tt>'''char *'''</tt> buffers, not <tt>'''bstring'''</tt>s. To print a <tt>'''bstring'''</tt>, first dereference data element of the <tt>'''bstring'''</tt>:
 
-
-     '''/* b1->data needs to be '\0' terminated, so tagbstrings '''
-        '''generated by blk2tbstr () might not be suitable. */'''
-     '''b0 = bformat ("Hello, %s", b1->data);'''
-
+     /* b1->data needs to be '\0' terminated, so tagbstrings
+        generated by blk2tbstr () might not be suitable. */
+     b0 = bformat ("Hello, %s", b1->data);
 
 Note that if the <tt>'''BSTRLIB_NOVSNP'''</tt> macro has been set when Bstrlib has been compiled the <tt>'''bformat'''</tt> function is not present.
-
 |}
 
 {| style="border-spacing:0;"
@@ -644,9 +613,7 @@ Note that if the <tt>'''BSTRLIB_NOVSNP'''</tt> macro has been set when Bstrlib h
 |-
 | style="border:none;padding:0.0382in;"| In addition to the initial output buffer ''b'', <tt>'''bformata'''</tt> takes the same parameters as <tt>'''printf()'''</tt>, but rather than outputting results to stdio, it appends the results to the initial <tt>'''bstring'''</tt> parameter. Note that if there is an early generation of a <tt>''''\0''''</tt> character, the <tt>'''bstring'''</tt> will be truncated to this end point.
 
-
 Note that <tt>'''%s'''</tt> format tokens correspond to <tt>''''\0''''</tt> terminated <tt>'''char *'''</tt> buffers, not <tt>'''bstring'''</tt>s. To print a <tt>'''bstring'''</tt>, first dereference data element of the <tt>'''bstring'''</tt>:
-
 
      '''/* b1->data needs to be '\0' terminated, so tagbstrings'''
         '''generated by blk2tbstr() might not be suitable. */'''
@@ -654,7 +621,6 @@ Note that <tt>'''%s'''</tt> format tokens correspond to <tt>''''\0''''</tt> term
 
 
 Note that if the <tt>'''BSTRLIB_NOVSNP'''</tt> macro has been set when Bstrlib has been compiled the <tt>'''bformata'''</tt> function is not present.
-
 |}
 
 {| style="border-spacing:0;"
@@ -663,22 +629,17 @@ Note that if the <tt>'''BSTRLIB_NOVSNP'''</tt> macro has been set when Bstrlib h
 |-
 | style="border:none;padding:0.0382in;"| After the first parameter, it takes the same parameters as <tt>'''printf()'''</tt>, but rather than outputting results to stdio, it outputs the results to the <tt>'''bstring'''</tt> parameter ''b''. Note that if there is an early generation of a <tt>''''\0''''</tt> character, the <tt>'''bstring'''</tt> will be truncated to this end point.
 
-
 Note that <tt>'''%s'''</tt> format tokens correspond to <tt>''''\0''''</tt> terminated <tt>'''char *'''</tt> buffers, not <tt>'''bstring'''</tt>s. To print a <tt>'''bstring'''</tt>, first dereference data element of the <tt>'''bstring'''</tt>:
-
 
      '''/* b1->data needs to be '\0' terminated, so tagbstrings
         generated by blk2tbstr() might not be suitable. */'''
      '''bassignformat (b0 = bfromcstr ("Hello"), ", %s", b1->data);'''
 
-
 Note that if the <tt>'''BSTRLIB_NOVSNP'''</tt> macro has been set when Bstrlib has been compiled the <tt>'''bassignformat'''</tt> function is not present.
-
 |}
 
 {| style="border-spacing:0;"
-| style="background-color:#ffffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''extern int bvcformata (bstring b, int count, const char * fmt,
-                        va_list arglist);'''
+| style="background-color:#ffffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''extern int bvcformata (bstring b, int count, const char * fmt, va_list arglist);'''
 
 |-
 | style="border:none;padding:0.0382in;"| The <tt>'''bvcformata'''</tt> function formats data under control of the format control string ''fmt'' and attempts to append the result to ''b''. The ''fmt'' parameter is the same as that of the ''printf'' function. The variable argument list is replaced with ''arglist'', which has been initialized by the <tt>'''va_start'''</tt> macro.
@@ -694,7 +655,6 @@ Although this function is part of the external API for Bstrlib, the interface an
 
 
 Note that if the <tt>'''BSTRLIB_NOVSNP'''</tt> macro has been set when Bstrlib has been compiled the <tt>'''bvcformata'''</tt> function is not present.
-
 |}
 
 {| style="border-spacing:0;"
@@ -709,7 +669,6 @@ Note that if the <tt>'''BSTRLIB_NOVSNP'''</tt> macro has been set when Bstrlib h
 
 
 Abstracting the block read function allows for block devices other than file streams to be read if desired. Note that there is an ANSI compatibility issue if <tt>'''fread'''</tt> is used directly; see the ANSI issues section below.
-
 |}
 
 {| style="border-spacing:0;"
@@ -717,19 +676,15 @@ Abstracting the block read function allows for block devices other than file str
 
 |-
 | style="border:none;padding:0.0382in;"| Read an entire stream and append it to a <tt>'''bstring'''</tt>, verbatim. Behaves like <tt>'''bread()'''</tt>, except that it appends it results to ''b''. <tt>'''BSTR_ERR'''</tt> is returned on error, otherwise <tt>'''0'''</tt> is returned.
-
 |}
 
 {| style="border-spacing:0;"
-| style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''extern bstring bgets (bNgetc getcPtr, void * parm, 
-                       char terminator);'''
+| style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''extern bstring bgets (bNgetc getcPtr, void * parm, char terminator);'''
 
 |-
 | style="border:none;padding:0.0382in;"| Read a <tt>'''bstring'''</tt> from a stream. As many bytes as is necessary are read until the ''terminator'' is consumed or no more characters are available from the stream. If read from the stream, the ''terminator'' character will be appended to the end of the returned <tt>'''bstring'''</tt>. The ''getcPtr'' function must have the same semantics as the <tt>'''fgetc()'''</tt> standard library function (i.e., returning an integer whose value is negative when there are no more characters available, otherwise the value of the next available unsigned character from the stream.) The intention is that ''parm'' would contain the stream data context/state required (similar to the role of the <tt>'''FILE*'''</tt> I/O stream parameter of <tt>'''fgets()'''</tt>.) If no characters are read, or there is some other detectable error, <tt>'''NULL'''</tt> is returned. <tt>'''bNgetc'''</tt> is defined as:
 
-
      '''typedef int (* bNgetc) (void * parm);'''
-
 
 <tt>'''bgets'''</tt> will never call the ''getcPtr'' function more often than necessary to construct its output (including a single call, if required, to determine that the stream contains no more characters.)
 
@@ -739,31 +694,24 @@ Abstracting the character stream function and ''terminator'' character allows fo
 
 For files, this function can be used analogously as <tt>'''fgets'''</tt> as follows:
 
-
      '''fp = fopen ( ... );'''
      '''if (fp) b = bgets ((bNgetc) fgetc, fp, '\n');'''
 
-
 Note that only one ''terminator'' character is used, and that <tt>''''\0''''</tt> is not assumed to terminate the stream in addition to the terminator character. This is consistent with the semantics of <tt>'''fgets'''</tt>.
-
 |}
 
 {| style="border-spacing:0;"
-| style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''extern int bgetsa (bstring b, bNgetc getcPtr, void * parm,
-                    char terminator);'''
+| style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''extern int bgetsa (bstring b, bNgetc getcPtr, void * parm, char terminator);'''
 
 |-
 | style="border:none;padding:0.0382in;"| Read from a stream and concatenate to a <tt>'''bstring'''</tt>. Behaves like <tt>'''bgets()'''</tt>, except that it appends its result to the <tt>'''bstring'''</tt> ''b''. The value <tt>'''1'''</tt> is returned if no characters are read before a negative result is returned from ''getcPtr''. Otherwise <tt>'''BSTR_ERR'''</tt> is returned on error, and <tt>'''0'''</tt> is returned in other normal cases.
-
 |}
 
 {| style="border-spacing:0;"
-| style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''extern int bassigngets (bstring b, bNgetc getcPtr, void * parm,
-                         char terminator);'''
+| style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''extern int bassigngets (bstring b, bNgetc getcPtr, void * parm, char terminator);'''
 
 |-
 | style="border:none;padding:0.0382in;"| Read from a stream and overwrite a <tt>'''bstring'''</tt>. Behaves like <tt>'''bgets()'''</tt>, except that it overwrites the contents of ''b'' with the results. The value <tt>'''1'''</tt> is returned if no characters are read before a negative result is returned from ''getcPtr''. Otherwise <tt>'''BSTR_ERR'''</tt> is returned on error, and <tt>'''0'''</tt> is returned in other normal cases.
-
 |}
 
 {| style="border-spacing:0;"
@@ -771,7 +719,6 @@ Note that only one ''terminator'' character is used, and that <tt>''''\0''''</tt
 
 |-
 | style="border:none;padding:0.0382in;"| Creates a <tt>'''bStream'''</tt> which wraps a given open stream (described by a <tt>'''fread'''</tt> compatible function pointer and stream handle). This makes a stream usable by various Bstrlib streaming functions.
-
 |}
 
 {| style="border-spacing:0;"
@@ -779,7 +726,6 @@ Note that only one ''terminator'' character is used, and that <tt>''''\0''''</tt
 
 |-
 | style="border:none;padding:0.0382in;"| Close the <tt>'''bStream'''</tt>, and return the handle to the stream that was originally used to open the given stream. If ''s'' is <tt>'''NULL'''</tt> or detectably invalid, NULL will be returned.
-
 |}
 
 {| style="border-spacing:0;"
@@ -787,43 +733,34 @@ Note that only one ''terminator'' character is used, and that <tt>''''\0''''</tt
 
 |-
 | style="border:none;padding:0.0382in;"| Set the length of the buffer used by the <tt>'''bStream'''</tt>. If ''sz'' is the macro <tt>'''BSTR_BS_BUFF_LENGTH_GET'''</tt> (which is <tt>'''0'''</tt>), the length is not set. If ''s'' is <tt>'''NULL'''</tt> or ''sz'' is negative, the function will return with <tt>'''BSTR_ERR'''</tt>, otherwise this function returns with the previous length.
-
 |}
 
 {| style="border-spacing:0;"
-| style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''extern int bsreadln (bstring r, struct bStream * s,
-                      char terminator);'''
+| style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''extern int bsreadln (bstring r, struct bStream * s, char terminator);'''
 
 |-
 | style="border:none;padding:0.0382in;"| Read a block of data terminated by the ''terminator'' character or the end of the stream from the <tt>'''bStream'''</tt> ''s'' and return the data into the <tt>'''bstring'''</tt> ''r''. The matched ''terminator'', if found, appears at the end of ''r''. If the stream has been exhausted of all available data, before any can be read, <tt>'''BSTR_ERR'''</tt> is returned. This function may read additional characters into the stream buffer from the core stream that are not returned, but will be retained for subsequent read operations. When reading from high speed streams, this function can perform significantly faster than <tt>'''bgets()'''</tt>.
-
 |}
 
 {| style="border-spacing:0;"
-| style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''extern int bsreadlna (bstring r, struct bStream * s,
-                       char terminator);'''
+| style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''extern int bsreadlna (bstring r, struct bStream * s, char terminator);'''
 
 |-
 | style="border:none;padding:0.0382in;"| Read a block of data terminated by the ''terminator'' character or the end of the stream from the <tt>'''bStream'''</tt> ''s'' and appends the data to end of the <tt>'''bstring'''</tt> ''r''. The matched ''terminator'', if found, appears at the end of ''r''. If the stream has been exhausted of all available data, before any can be read, <tt>'''BSTR_ERR'''</tt> is returned. This function may read additional characters into the stream buffer from the core stream that are not returned, but will be retained for subsequent read operations. When reading from high speed streams, this function can perform significantly faster than <tt>'''bgets()'''</tt>.
-
 |}
 
 {| style="border-spacing:0;"
-| style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''extern int bsreadlns (bstring r, struct bStream * s,
-                       bstring terminators);'''
+| style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''extern int bsreadlns (bstring r, struct bStream * s, bstring terminators);'''
 
 |-
 | style="border:none;padding:0.0382in;"| Read a block of data terminated by any character in the ''terminators'' <tt>'''bstring'''</tt> or the end of the stream from the <tt>'''bStream'''</tt> ''s'' and return the data into the <tt>'''bstring'''</tt> ''r''. If the stream has been exhausted of all available data, before any can be read, <tt>'''BSTR_ERR'''</tt> is returned. This function may read additional characters into the stream buffer from the core stream that are not returned, but will be retained for subsequent read operations.
-
 |}
 
 {| style="border-spacing:0;"
-| style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''extern int bsreadlnsa (bstring r, struct bStream * s,
-                        bstring terminators);'''
+| style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''extern int bsreadlnsa (bstring r, struct bStream * s, bstring terminators);'''
 
 |-
 | style="border:none;padding:0.0382in;"| Read a block of data terminated by any character in the ''terminators'' <tt>'''bstring'''</tt> or the end of the stream from the <tt>'''bStream'''</tt> ''s'' and appends the data to end of the <tt>'''bstring'''</tt> ''r''. If the stream has been exhausted of all available data, before any can be read, <tt>'''BSTR_ERR'''</tt> is returned. This function may read additional characters into the stream buffer from the core stream that are not returned, but will be retained for subsequent read operations.
-
 |}
 
 {| style="border-spacing:0;"
@@ -831,7 +768,6 @@ Note that only one ''terminator'' character is used, and that <tt>''''\0''''</tt
 
 |-
 | style="border:none;padding:0.0382in;"| Read a block of data of length ''n'' (or, if it is fewer, as many bytes as is remaining) from the <tt>'''bStream'''</tt> ''s'' and copy it to the <tt>'''bstring'''</tt> ''r''. This function will read the minimum required number of additional characters from the core stream. When the stream is at the end of the file <tt>'''BSTR_ERR'''</tt> is returned, otherwise <tt>'''BSTR_OK'''</tt> is returned.
-
 |}
 
 {| style="border-spacing:0;"
@@ -839,7 +775,6 @@ Note that only one ''terminator'' character is used, and that <tt>''''\0''''</tt
 
 |-
 | style="border:none;padding:0.0382in;"| Read a <tt>'''bstring'''</tt> of length ''n'' (or, if it is fewer, as many bytes as is remaining) from the <tt>'''bStream'''</tt> ''s''. This function will read the minimum required number of additional characters from the core stream. When the stream is at the end of the file <tt>'''BSTR_ERR'''</tt> is returned, otherwise <tt>'''BSTR_OK'''</tt> is returned.
-
 |}
 
 {| style="border-spacing:0;"
@@ -847,7 +782,6 @@ Note that only one ''terminator'' character is used, and that <tt>''''\0''''</tt
 
 |-
 | style="border:none;padding:0.0382in;"| Insert the <tt>'''bstring'''</tt> ''b'' into the <tt>'''bStream'''</tt> ''s'' at the current position. These characters will be read prior to those that actually come from the core stream.
-
 |}
 
 {| style="border-spacing:0;"
@@ -855,48 +789,32 @@ Note that only one ''terminator'' character is used, and that <tt>''''\0''''</tt
 
 |-
 | style="border:none;padding:0.0382in;"| Return the number of currently buffered characters from the <tt>'''bStream'''</tt> ''s'' that will be read prior to reads from the core stream, and append it to the parameter ''r''.
-
 |}
 
 {| style="border-spacing:0;"
-| style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''extern int bssplitscb (struct bStream * s, const_bstring splitStr,
-                        int (* cb) (void * parm, int ofs,
-                                    const_bstring entry),
-                        void * parm);'''
+| style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''extern int bssplitscb (struct bStream * s, const_bstring splitStr, int (* cb) (void * parm, int ofs, const_bstring entry), void * parm);'''
 
 |-
 | style="border:none;padding:0.0382in;"| Iterate the set of disjoint sequential sub-strings over the stream ''s'' divided by any character from the <tt>'''bstring'''</tt> ''splitStr''. The ''parm'' passed to <tt>'''bssplitscb'''</tt> is passed on to ''cb''. If the function ''cb'' returns a value < <tt>'''0'''</tt>, then further iterating is halted and this return value is returned by <tt>'''bssplitscb'''</tt>.
 
-
 Note: At the point of calling the ''cb'' function, the <tt>'''bStream'''</tt> pointer is pointed exactly at the position right after having read the split character. The ''cb'' function can act on the stream by causing the <tt>'''bStream'''</tt> pointer to move, and <tt>'''bssplitscb'''</tt> will continue by starting the next split at the position of the pointer after the return from ''cb''.
-
 
 However, if the ''cb'' causes the <tt>'''bStream'''</tt> ''s'' to be destroyed then the ''cb'' must return with a negative value, otherwise <tt>'''bssplitscb'''</tt> will continue in an undefined manner.
 
-
 This function is provided as way to incrementally parse through a file or other generic stream that in total size may otherwise exceed the practical or desired memory available. As with the other split callback based functions this is abortable and does not impose additional memory allocation.
-
 |}
 
 {| style="border-spacing:0;"
-| style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''extern int bssplitstrcb (struct bStream * s, 
-                          const_bstring splitStr, 
-                          int (* cb) (void * parm, int ofs,
-                                      const_bstring entry),
-                          void * parm);'''
+| style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''extern int bssplitstrcb (struct bStream * s, const_bstring splitStr, int (* cb) (void * parm, int ofs, const_bstring entry), void * parm);'''
 
 |-
 | style="border:none;padding:0.0382in;"| Iterate the set of disjoint sequential sub-strings over the stream ''s'' divided by the entire sub-string ''splitStr''. The ''parm'' passed to <tt>'''bssplitstrcb'''</tt> is passed on to ''cb''. If the function ''cb'' returns a value < <tt>'''0'''</tt>, then further iterating is halted and this return value is returned by <tt>'''bssplitstrcb'''</tt>.
 
-
 Note: At the point of calling the ''cb'' function, the <tt>'''bStream'''</tt> pointer is pointed exactly at the position right after having read the split character. The ''cb'' function can act on the stream by causing the <tt>'''bStream'''</tt> pointer to move, and <tt>'''bssplitstrcb'''</tt> will continue by starting the next split at the position of the pointer after the return from ''cb''.
-
 
 However, if the ''cb'' causes the <tt>'''bStream'''</tt> ''s'' to be destroyed then the ''cb'' must return with a negative value, otherwise <tt>'''bssplitscb'''</tt> will continue in an undefined manner.
 
-
 This function is provided as way to incrementally parse through a file or other generic stream that in total size may otherwise exceed the practical or desired memory available. As with the other split callback based functions this is abortable and does not impose additional memory allocation.
-
 |}
 
 {| style="border-spacing:0;"
@@ -905,7 +823,5 @@ This function is provided as way to incrementally parse through a file or other 
 |-
 | style="border:none;padding:0.0382in;"| Return the de facto "EOF" (end of file) state of a stream (<tt>'''1'''</tt> if the <tt>'''bStream'''</tt> is in an EOF state, <tt>'''0'''</tt> if not, and <tt>'''BSTR_ERR'''</tt> if stream is closed or detectably erroneous.) When the <tt>'''readPtr'''</tt> callback returns a value <= <tt>'''0'''</tt> the stream reaches its "EOF" state. Note that <tt>'''bunread'''</tt> with non-empty content will essentially turn off this state, and the stream will not be in its "EOF" state so long as it is possible to read more data out of it.
 
-
 Also note that the semantics of <tt>'''bseof()'''</tt> are slightly different from something like <tt>'''feof()'''</tt>. I.e., reaching the end of the stream does not necessarily guarantee that <tt>'''bseof()'''</tt> will return with a value indicating that this has happened. <tt>'''bseof()'''</tt> will only return indicating that it has reached the "EOF" if an attempt has been made to read past the end of the <tt>'''bStream'''</tt>.
-
 |}
