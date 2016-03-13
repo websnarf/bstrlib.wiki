@@ -213,7 +213,7 @@ Note that except for spotty support of wide characters, the default C standard l
 === Compile and Configure ===
 
 The Better String Library is not an application, it is a library. To compile it, you need to compile <tt>'''bstrlib.c'''</tt> to an object file that is linked to your application. A Makefile might contain entries such as the following to accomplish this:
-
+     
      BSTRDIR = $(CDIR)/bstrlib
      INCLUDES = -I$(BSTRDIR)
      BSTROBJS = $(ODIR)/bstrlib.o
