@@ -1,6 +1,3 @@
-= Better String Library =
-by Paul Hsieh
-
 The Better String Library is an attempt to provide improved string processing functionality to the C and C++ language. At the heart of the Better String Library (Bstrlib for short) is the management of "<tt>'''bstring'''</tt>"s which are a significant improvement over <tt>''''\0''''</tt> terminated char buffers.
 
 
