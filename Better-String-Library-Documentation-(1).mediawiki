@@ -20,10 +20,9 @@ So the desire was to create an alternative string library that does not suffer f
 
 
 # Incorporate string functionality from other languages.
- 
-** <tt>'''MID$()'''</tt> from BASIC
-** <tt>'''split()'''</tt>/<tt>'''join()'''</tt> from Python
-** <tt>'''string/char x n'''</tt> from Perl
+* <tt>'''MID$()'''</tt> from BASIC
+* <tt>'''split()'''</tt>/<tt>'''join()'''</tt> from Python
+* <tt>'''string/char x n'''</tt> from Perl
 
 # Implement analogs to functions that combine stream IO and char buffers without creating a dependency on stream IO functionality.
 # Implement the basic text editor-style functions insert, delete, find, and replace.
@@ -34,7 +33,6 @@ There is also a desire to avoid "API-bloat". So functionality that can be implem
 
 === Explaining Bstrings ===
 A <tt>'''bstring'''</tt> is basically a header which wraps a pointer to a char buffer. Let's start with the definition of <tt>'''struct tagbstring'''</tt>:
-
 
      struct tagbstring {
          int mlen<nowiki>;</nowiki>
