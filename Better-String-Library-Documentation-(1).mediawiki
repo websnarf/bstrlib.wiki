@@ -96,7 +96,7 @@ is well defined, because if either p or q are assigned <tt>'''NULL'''</tt> (indi
 
 Note that it is not necessary to check any of the members of a returned <tt>'''bstring'''</tt> for internal correctness (in particular, the data member does not need to be checked against <tt>'''NULL'''</tt> when the header is non-<tt>'''NULL'''</tt>), since this is assured by the <tt>'''bstring'''</tt> library itself.
 
-=== bStreams ===
+bStreams
 
 In addition to the <tt>'''bgets'''</tt> and bread functions, Bstrlib can abstract streams with a high-performance read-only stream called a <tt>'''bStream'''</tt>. In general, the idea is to open a core stream (with something like <tt>'''fopen'''</tt>) then pass its handle as well as a <tt>'''bNread'''</tt> function pointer (like <tt>'''fread'''</tt>) to the <tt>'''bsopen'''</tt> function which will return a handle to an open <tt>'''bStream'''</tt>. Then the functions <tt>'''bsread'''</tt>, <tt>'''bsreadln'''</tt> or <tt>'''bsreadlns'''</tt> can be called to read portions of the stream. Finally, the <tt>'''bsclose'''</tt> function is called to close the <tt>'''bStream'''</tt> – will return a handle to the original (core) stream. So <tt>'''bStreams'''</tt>, essentially, wrap other streams.
 
@@ -110,7 +110,7 @@ However, clearly <tt>'''bStreams'''</tt> are suboptimal or unusable for certain 
 
 The semantics of <tt>'''bStreams'''</tt> allows practical construction of layered data streams. What this means is that by writing a <tt>'''bNread'''</tt> compatible function on top of a <tt>'''bStream'''</tt>, one can construct a new <tt>'''bStream'''</tt> on top of it. This can be useful for writing multi-pass parsers that don't actually read the entire input more than once and don't require the use of intermediate storage.
 
-=== Aliasing ===
+Aliasing
 
 Aliasing occurs when a function is given two parameters which point to data structures which overlap in the memory they occupy. While this does not disturb read-only functions, for many libraries this can make functions that write to these memory locations malfunction. This is a common problem of the C standard library and especially the string functions in the C standard library.
 
@@ -126,7 +126,7 @@ Besides being a useful safety feature, <tt>'''bstring'''</tt> searching/comparis
 
 Note that aliasing detection and handling code in Bstrlib is generally extremely cheap. There is almost never any appreciable performance penalty for using aliased parameters.
 
-=== Reentrancy ===
+Reentrancy
 
 Nearly every function in Bstrlib is a leaf function and is completely re-enterable with the exception of writing to common <tt>'''bstring'''</tt>s. The split functions which use a callback mechanism require only that the source string not be destroyed by the callback function unless the callback function returns with an error status (note that Bstrlib functions which return an error do not modify the string in any way.) The string can, in fact, be modified by the callback and the behavior is deterministic. See the documentation of the various split functions for more details.
 
