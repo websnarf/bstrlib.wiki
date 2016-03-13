@@ -61,12 +61,9 @@ which is also considered exposed. These are directly <tt>'''bstring'''</tt> comp
 
 Since <tt>'''bstring'''</tt>s maintain interoperability with C library char-buffer style strings, all functions which modify, update or create <tt>'''bstring'''</tt>s also append a <tt>''''\0''''</tt> character into the position <tt>'''slen + 1'''</tt>. This trailing <tt>''''\0''''</tt> character is not required for <tt>'''bstring'''</tt>s input to the <tt>'''bstring'''</tt> functions; this is provided solely as a convenience for interoperability with standard C char-buffer functionality.
 
-
 Analogs for the ANSI C string library functions have been created when they are necessary, but have also been left out when they are not. In particular, there are no functions analogous to <tt>'''fwrite'''</tt>, or <tt>'''puts'''</tt> just for the purposes of <tt>'''bstring'''</tt>. The <tt>'''->data'''</tt> member of any string is exposed, and, therefore, can be used just as easily as char buffers for C functions which read strings.
 
-
 For those that wish to hand construct <tt>'''bstring'''</tt>s, the following should be kept in mind:
-
 
 # While bstrlib can accept constructed <tt>'''bstring'''</tt>s without terminating <tt>''''\0''''</tt> characters, the rest of the C language string library will not function properly on such non-terminated strings. This is obvious but must be kept in mind.
 # If it is intended that a constructed <tt>'''bstring'''</tt> be written to by the <tt>'''bstring'''</tt> library functions then the data portion should be allocated by the <tt>'''malloc'''</tt> function and the <tt>'''slen'''</tt> and <tt>'''mlen'''</tt> fields should be entered properly. The <tt>'''struct tagbstring'''</tt> header is not reallocated and only freed by <tt>'''bdestroy'''</tt>.
@@ -86,32 +83,24 @@ Unless otherwise noted, if a <tt>'''NULL'''</tt> pointer is passed as a <tt>'''b
 
 To illustrate the value of this, consider the following example:
 
-
-     '''strcpy(p = malloc (13 * sizeof (char)), "Hello,");'''
-     '''strcat(p, " World");'''
-
+     strcpy(p = malloc (13 * sizeof (char)), "Hello,");
+     strcat(p, " World");
 
 This is not correct because <tt>'''malloc'''</tt> may return <tt>'''NULL'''</tt> (due to an out of memory condition), and the behavior of <tt>'''strcpy'''</tt> is undefined if either of its parameters are <tt>'''NULL'''</tt>. However:
 
-
-     '''bstrcat(p = bfromcstr ("Hello,"), q = bfromcstr (" World"));'''
-     '''bdestroy(q);'''
-
+     bstrcat(p = bfromcstr ("Hello,"), q = bfromcstr (" World"));
+     bdestroy(q);
 
 is well defined, because if either p or q are assigned <tt>'''NULL'''</tt> (indicating a failure to allocate memory) both <tt>'''bstrcat'''</tt> and <tt>'''bdestroy'''</tt> will recognize it and perform no detrimental action.
 
 
 Note that it is not necessary to check any of the members of a returned <tt>'''bstring'''</tt> for internal correctness (in particular, the data member does not need to be checked against <tt>'''NULL'''</tt> when the header is non-<tt>'''NULL'''</tt>), since this is assured by the <tt>'''bstring'''</tt> library itself.
 
-
-bStreams
-
+=== bStreams ===
 
 In addition to the <tt>'''bgets'''</tt> and bread functions, Bstrlib can abstract streams with a high-performance read-only stream called a <tt>'''bStream'''</tt>. In general, the idea is to open a core stream (with something like <tt>'''fopen'''</tt>) then pass its handle as well as a <tt>'''bNread'''</tt> function pointer (like <tt>'''fread'''</tt>) to the <tt>'''bsopen'''</tt> function which will return a handle to an open <tt>'''bStream'''</tt>. Then the functions <tt>'''bsread'''</tt>, <tt>'''bsreadln'''</tt> or <tt>'''bsreadlns'''</tt> can be called to read portions of the stream. Finally, the <tt>'''bsclose'''</tt> function is called to close the <tt>'''bStream'''</tt> – will return a handle to the original (core) stream. So <tt>'''bStreams'''</tt>, essentially, wrap other streams.
 
-
 The <tt>'''bStreams'''</tt> have two main advantages over the <tt>'''bgets'''</tt> and <tt>'''bread'''</tt> (as well as <tt>'''fgets'''</tt>/<tt>'''ungetc'''</tt>) paradigms:
-
 
 # Improved functionality via the <tt>'''bunread'''</tt> function which allows a stream to unread characters, giving the <tt>'''bStream'''</tt> stack-like functionality if so desired.
 # A high-performance <tt>'''bsreadln'''</tt> function. The C library function <tt>'''fgets()'''</tt> (and the <tt>'''bgets'''</tt> function) can typically be written as a loop on top of <tt>'''fgetc()'''</tt>, thus paying all of the overhead costs of calling <tt>'''fgetc'''</tt> on a per character basis. <tt>'''bsreadln'''</tt> will read blocks at a time, thus amortizing the overhead of <tt>'''fread'''</tt> calls over many characters at once.
@@ -121,9 +110,7 @@ However, clearly <tt>'''bStreams'''</tt> are suboptimal or unusable for certain 
 
 The semantics of <tt>'''bStreams'''</tt> allows practical construction of layered data streams. What this means is that by writing a <tt>'''bNread'''</tt> compatible function on top of a <tt>'''bStream'''</tt>, one can construct a new <tt>'''bStream'''</tt> on top of it. This can be useful for writing multi-pass parsers that don't actually read the entire input more than once and don't require the use of intermediate storage.
 
-
-Aliasing
-
+=== Aliasing ===
 
 Aliasing occurs when a function is given two parameters which point to data structures which overlap in the memory they occupy. While this does not disturb read-only functions, for many libraries this can make functions that write to these memory locations malfunction. This is a common problem of the C standard library and especially the string functions in the C standard library.
 
@@ -139,9 +126,7 @@ Besides being a useful safety feature, <tt>'''bstring'''</tt> searching/comparis
 
 Note that aliasing detection and handling code in Bstrlib is generally extremely cheap. There is almost never any appreciable performance penalty for using aliased parameters.
 
-
-Reentrancy
-
+=== Reentrancy ===
 
 Nearly every function in Bstrlib is a leaf function and is completely re-enterable with the exception of writing to common <tt>'''bstring'''</tt>s. The split functions which use a callback mechanism require only that the source string not be destroyed by the callback function unless the callback function returns with an error status (note that Bstrlib functions which return an error do not modify the string in any way.) The string can, in fact, be modified by the callback and the behavior is deterministic. See the documentation of the various split functions for more details.
 
