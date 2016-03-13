@@ -166,13 +166,13 @@ A C++ wrapper has been created to enable <tt>'''bstring'''</tt> functionality fo
 * The methods: <tt>'''format'''</tt>, <tt>'''formata'''</tt>, <tt>'''find'''</tt>, <tt>'''reversefind'''</tt>, <tt>'''findcaseless'''</tt>, <tt>'''reversefindcaseless'''</tt>, <tt>'''midstr'''</tt>, <tt>'''insert'''</tt>, <tt>'''insertchrs'''</tt>, <tt>'''replace'''</tt>, <tt>'''findreplace'''</tt>, <tt>'''findreplacecaseless'''</tt>, <tt>'''remove'''</tt>, <tt>'''findchr'''</tt>, <tt>'''nfindchr'''</tt>, <tt>'''alloc'''</tt>, <tt>'''toupper'''</tt>, <tt>'''tolower'''</tt>, <tt>'''gets'''</tt>, <tt>'''read'''</tt> are analogous to the functions that can be found in the C API.
 * The <tt>'''caselessEqual'''</tt> and <tt>'''caselessCmp'''</tt> methods are analogous to <tt>'''biseqcaseless'''</tt> and <tt>'''bstricmp'''</tt> functions respectively.
 * Note that just like the <tt>'''bformat'''</tt> function, the <tt>'''format'''</tt> and <tt>'''formata'''</tt> methods do not automatically cast <tt>'''CBStrings'''</tt> into <tt>'''char *'''</tt> strings for <tt>'''"%s"'''</tt>-type substitutions:
-
-         '''CBString w("world");'''
-         '''CBString h("Hello");'''
-         '''CBString hw;'''
-
-         '''/* The casts are necessary */'''
-         '''hw.format ("%s, %s", (const char *)h, (const char *)w);'''
+         
+         CBString w("world");
+         CBString h("Hello");
+         CBString hw;
+         
+         /* The casts are necessary */
+         hw.format ("%s, %s", (const char *)h, (const char *)w);
 
 * The methods trunc and repeat have been added instead of using pattern.
 * <tt>'''ltrim'''</tt>, <tt>'''rtrim'''</tt> and <tt>'''trim'''</tt> methods have been added. These remove characters from a given character string set (defaulting to the whitespace characters) from either the left, right or both ends of the <tt>'''CBString'''</tt>, respectively.
@@ -184,27 +184,20 @@ A C++ wrapper has been created to enable <tt>'''bstring'''</tt> functionality fo
 
 Multithreading
 
-
 A mutable <tt>'''bstring'''</tt> is kind of analogous to a small (two entry) linked list allocated by <tt>'''malloc'''</tt>, with all aliasing completely under programmer control. I.e., manipulation of one <tt>'''bstring'''</tt> will never affect any other distinct <tt>'''bstring'''</tt> unless explicitely constructed to do so by the programmer via hand construction or via building a reference. Bstrlib also does not use any static or global storage, so there are no hidden race conditions. <tt>'''bstring'''</tt>s are also not inherently thread local. So just like <tt>'''char *'''</tt>'s, <tt>'''bstring'''</tt>s can be passed around from thread to thread and shared and so on, so long as modifications to a <tt>'''bstring'''</tt> correspond to some kind of exclusive access lock as should be expected (or if the <tt>'''bstring'''</tt> is read-only, which can be enforced by <tt>'''bstring'''</tt> write protection) for any sort of shared object in a multi-threaded environment.
-
 
 Bsafe module
 
-
 For convenience, a <tt>'''bsafe'''</tt> module has been included. The idea is that if this module is included, inadvertent usage of the most dangerous C functions will be overridden and lead to an immediate run time abort. Of course, it should be emphasized that usage of this module is completely optional. The intention is to provide an option for creating project safety rules which can be enforced mechanically rather than socially. This is useful for larger, or open development projects where its more difficult to enforce social rules or "coding conventions".
-
 
 Problems not solved
 
-
 Bstrlib is written for the C and C++ languages, which have inherent weaknesses that cannot be easily solved:
-
 
 # Memory leaks: Forgetting to call <tt>'''bdestroy'''</tt> on a <tt>'''bstring'''</tt> that is about to be unreferenced, just as forgetting to call free on a heap buffer that is about to be dereferenced will leak. Though Bstrlib itself is leak free.
 # Read before write usage: In C, declaring an auto <tt>'''bstring'''</tt> does not automatically fill it with legal/valid contents. This problem has been somewhat mitigated in C++. (The <tt>'''bstrDeclare'''</tt> and <tt>'''bstrFree'''</tt> macros from <tt>'''bstraux'''</tt> can be used to help mitigate this problem.)
 
 Other problems not addressed:
-
 
 # Built-in mutex usage to automatically avoid all <tt>'''bstring'''</tt> internal race conditions in multitasking environments: The problem with trying to implement such things at this low a level is that it is typically more efficient to use locks in higher level primitives. There is also no platform independent way to implement locks or mutexes.
 
@@ -236,69 +229,59 @@ You can configure Bstrlib using with the standard macro defines passed to the co
 
 Since some C++ compilers don't include the Standard Template Library and some have the options of disabling exception handling, a number of macros can be used to conditionally compile support for each of this:
 
- '''BSTRLIB_CAN_USE_STL'''
+ BSTRLIB_CAN_USE_STL
 
 * defining this will enable the used of the Standard Template Library.Defining <tt>'''BSTRLIB_CAN_USE_STL'''</tt> overrides the <tt>'''BSTRLIB_CANNOT_USE_STL'''</tt> macro.
 
- '''BSTRLIB_CANNOT_USE_STL'''
+ BSTRLIB_CANNOT_USE_STL
 
 * defining this will disable the use of the Standard Template Library.Defining <tt>'''BSTRLIB_CAN_USE_STL'''</tt> overrides the <tt>'''BSTRLIB_CANNOT_USE_STL'''</tt> macro.
 
- '''BSTRLIB_CAN_USE_IOSTREAM'''
+ BSTRLIB_CAN_USE_IOSTREAM
 
 * defining this will enable the used of streams from class <tt>'''std'''</tt>. Defining <tt>'''BSTRLIB_CAN_USE_IOSTREAM'''</tt> overrides the <tt>'''BSTRLIB_CANNOT_USE_IOSTREAM'''</tt> macro.
 
- '''BSTRLIB_CANNOT_USE_IOSTREAM'''
+ BSTRLIB_CANNOT_USE_IOSTREAM
 
 * defining this will disable the use of streams from class <tt>'''std'''</tt>.Defining <tt>'''BSTRLIB_CAN_USE_IOSTREAM'''</tt> overrides the <tt>'''BSTRLIB_CANNOT_USE_IOSTREAM'''</tt> macro.
 
- '''BSTRLIB_THROWS_EXCEPTIONS'''
+ BSTRLIB_THROWS_EXCEPTIONS
 
 * defining this will enable the exception handling within <tt>'''bstring'''</tt>.Defining <tt>'''BSTRLIB_THROWS_EXCEPTIONS'''</tt> overrides the <tt>'''BSTRLIB_DOESNT_THROWS_EXCEPTIONS'''</tt> macro.
 
- '''BSTRLIB_DOESNT_THROW_EXCEPTIONS'''
+ BSTRLIB_DOESNT_THROW_EXCEPTIONS
 
 * defining this will disable the exception handling within <tt>'''bstring'''</tt>.Defining <tt>'''BSTRLIB_THROWS_EXCEPTIONS'''</tt> overrides the <tt>'''BSTRLIB_DOESNT_THROW_EXCEPTIONS'''</tt> macro.
 
 Note that these macros must be defined consistently throughout all modules that use <tt>'''CBStrings'''</tt> including <tt>'''bstrwrap.cpp'''</tt>.
 
-
 Some older C compilers do not support functions such as <tt>'''vsnprintf'''</tt>. This is handled by the following macro variables:
 
-
- '''BSTRLIB_NOVSNP'''
-
+ BSTRLIB_NOVSNP
 
 * defining this indicates that the compiler does not support <tt>'''vsnprintf'''</tt>. This will cause <tt>'''bformat'''</tt> and <tt>'''bformata'''</tt> to not be declared. Note that for some compilers, such as Turbo C, this is set automatically.Defining <tt>'''BSTRLIB_NOVSNP'''</tt> overrides the <tt>'''BSTRLIB_VSNP_OK'''</tt> macro.
 
- '''BSTRLIB_VSNP_OK'''
-
+ BSTRLIB_VSNP_OK
 
 * defining this will disable the autodetection of compilers that do not support <tt>'''vsnprintf'''</tt>.Defining <tt>'''BSTRLIB_NOVSNP'''</tt> overrides the <tt>'''BSTRLIB_VSNP_OK'''</tt> macro.
 
 Semantic compilation options
 
-
 Bstrlib comes with very few compilation options for changing the semantics of the library. These are described below.
 
-
- '''BSTRLIB_DONT_ASSUME_NAMESPACE'''
-
+ BSTRLIB_DONT_ASSUME_NAMESPACE
 
 * Defining this before including bstrwrap.h will disable the automatic enabling of the Bstrlib namespace for the C++ declarations.
 
- '''BSTRLIB_DONT_USE_VIRTUAL_DESTRUCTOR'''
-
+ BSTRLIB_DONT_USE_VIRTUAL_DESTRUCTOR
 
 * Defining this will make the CBString destructor non-virtual.
 
- '''BSTRLIB_MEMORY_DEBUG'''
-
+ BSTRLIB_MEMORY_DEBUG
 
 * Defining this will cause the Bstrlib modules <tt>'''bstrlib.c'''</tt> and <tt>'''bstrwrap.cpp'''</tt> to invoke an <tt>'''<nowiki>#include "memdbg.h"</nowiki>'''</tt>. <tt>'''memdbg.h'''</tt> has to be supplied by the user.
 
 Note that these macros must be defined consistently throughout all modules that use <tt>'''bstring'''</tt>s or <tt>'''CBStrings'''</tt> including <tt>'''bstrlib.c'''</tt>, <tt>'''bstraux.c'''</tt> and <tt>'''bstrwrap.cpp'''</tt>.
-
 
 === Files ===
 
@@ -314,10 +297,7 @@ Note that these macros must be defined consistently throughout all modules that 
 |-
 | style="border-top:none;border-bottom:0.05pt solid #cccccc;border-left:0.05pt solid #cccccc;border-right:none;padding:0.0382in;"|  '''bstrlib.h'''
 | style="border-top:none;border-bottom:0.05pt solid #cccccc;border-left:0.05pt solid #cccccc;border-right:0.05pt solid #cccccc;padding:0.0382in;"| C header file for <tt>'''bstring'''</tt> functions
-
 |}
-
-
 |}
 
 {| style="border-spacing:0;"
@@ -332,10 +312,7 @@ Note that these macros must be defined consistently throughout all modules that 
 |-
 | style="border-top:none;border-bottom:0.05pt solid #cccccc;border-left:0.05pt solid #cccccc;border-right:none;padding:0.0382in;"|  '''bstrwrap.h'''
 | style="border-top:none;border-bottom:0.05pt solid #cccccc;border-left:0.05pt solid #cccccc;border-right:0.05pt solid #cccccc;padding:0.0382in;"| C++ header file for <tt>'''CBString'''</tt>
-
 |}
-
-
 |}
 
 {| style="border-spacing:0;"
@@ -358,10 +335,7 @@ Note that these macros must be defined consistently throughout all modules that 
 |-
 | style="border-top:none;border-bottom:0.05pt solid #cccccc;border-left:0.05pt solid #cccccc;border-right:none;padding:0.0382in;"|  '''buniutil.h'''
 | style="border-top:none;border-bottom:0.05pt solid #cccccc;border-left:0.05pt solid #cccccc;border-right:0.05pt solid #cccccc;padding:0.0382in;"| C header file for utf8 <tt>'''bstring'''</tt> packing and unpacking functions
-
 |}
-
-
 |}
 
 {| style="border-spacing:0;"
@@ -376,10 +350,7 @@ Note that these macros must be defined consistently throughout all modules that 
 |-
 | style="border-top:none;border-bottom:0.05pt solid #cccccc;border-left:0.05pt solid #cccccc;border-right:none;padding:0.0382in;"|  '''bstraux.h'''
 | style="border-top:none;border-bottom:0.05pt solid #cccccc;border-left:0.05pt solid #cccccc;border-right:0.05pt solid #cccccc;padding:0.0382in;"| C header for <tt>'''bstraux.c'''</tt>
-
 |}
-
-
 |}
 
 {| style="border-spacing:0;"
@@ -402,10 +373,9 @@ Note that these macros must be defined consistently throughout all modules that 
 |-
 | style="border-top:none;border-bottom:0.05pt solid #cccccc;border-left:0.05pt solid #cccccc;border-right:none;padding:0.0382in;"|  '''bsafe.h'''
 | style="border-top:none;border-bottom:0.05pt solid #cccccc;border-left:0.05pt solid #cccccc;border-right:0.05pt solid #cccccc;padding:0.0382in;"| C header file for <tt>'''bsafe.c'''</tt> functions
-
+|}
 |}
 
-|}
 Programs need only include <tt>'''bstrlib.h'''</tt> and compile/link <tt>'''bstrlib.c'''</tt> to use the basic <tt>'''bstring'''</tt> functions. C++ projects that wish to use <tt>'''CBString'''</tt> (which is more natural for C++) need to additionally include <tt>'''bstrwrap.h'''</tt> and compile/link <tt>'''bstrwrap.cpp'''</tt>. For both, there may be a need to make choices about feature configuration as described in the "Configurable compilation options" in the section above.
 
 Other files that are included in this archive are:
@@ -434,7 +404,5 @@ Other files that are included in this archive are:
 |-
 | style="border-top:none;border-bottom:0.05pt solid #cccccc;border-left:0.05pt solid #cccccc;border-right:none;padding:0.0382in;"|  '''bstrlib.txt'''
 | style="border-top:none;border-bottom:0.05pt solid #cccccc;border-left:0.05pt solid #cccccc;border-right:0.05pt solid #cccccc;padding:0.0382in;"| Text based documentation
-
 |}
-
 |}
