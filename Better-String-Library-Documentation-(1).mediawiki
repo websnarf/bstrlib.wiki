@@ -20,8 +20,7 @@ So the desire was to create an alternative string library that does not suffer f
 
 
 # Incorporate string functionality from other languages.
-
-* 
+ 
 ** <tt>'''MID$()'''</tt> from BASIC
 ** <tt>'''split()'''</tt>/<tt>'''join()'''</tt> from Python
 ** <tt>'''string/char x n'''</tt> from Perl
@@ -33,47 +32,35 @@ So the desire was to create an alternative string library that does not suffer f
 
 There is also a desire to avoid "API-bloat". So functionality that can be implemented trivially with existing functionality is omitted. So there is no <tt>'''left$()'''</tt> or <tt>'''right$()'''</tt> or <tt>'''reverse()'''</tt> or anything like that as part of the core functionality.
 
-
 === Explaining Bstrings ===
 A <tt>'''bstring'''</tt> is basically a header which wraps a pointer to a char buffer. Let's start with the definition of <tt>'''struct tagbstring'''</tt>:
 
 
-     '''struct tagbstring {'''
-         '''int mlen<nowiki>;</nowiki>'''
-         '''int slen<nowiki>;</nowiki>'''
-         '''unsigned char * data<nowiki>;</nowiki>'''
-     '''};'''
-
+     struct tagbstring {
+         int mlen<nowiki>;</nowiki>
+         int slen<nowiki>;</nowiki>
+         unsigned char * data<nowiki>;</nowiki>
+     };
 
 This definition is considered exposed, not opaque (though it is neither necessary nor recommended that low-level maintenance of <tt>'''bstring'''</tt>s be performed whenever the abstract interfaces are sufficient). The <tt>'''mlen'''</tt> field (usually) describes a lower bound for the memory allocated for the data field. The <tt>'''slen'''</tt> field describes the exact length for the <tt>'''bstring'''</tt>. The data field is a single contiguous buffer of unsigned chars. Note that the existence of a <tt>''''\0''''</tt> character in the unsigned char buffer pointed to by the data field does not necessarily denote the end of the <tt>'''bstring'''</tt>.
 
-
 To be a well formed modifiable <tt>'''bstring'''</tt> the <tt>'''mlen'''</tt> field must be at least the length of the <tt>'''slen '''</tt>field, and <tt>'''slen'''</tt> must be non-negative. Furthermore, the data field must point to a valid buffer in which access to the first <tt>'''mlen'''</tt> characters has been acquired. So the minimal check for correctness is:
-
 
 <tt>'''(slen >= 0 && mlen >= slen && data != NULL)'''</tt>
 
-
 <tt>'''bstring'''</tt>s returned by <tt>'''bstring'''</tt> functions can be assumed to be either <tt>'''NULL'''</tt> or satisfy the above property. (When <tt>'''bstrings'''</tt> are only readable, the <tt>'''mlen >= slen'''</tt> restriction is not required; this is discussed later in this section.) A <tt>'''bstring'''</tt> itself is just a pointer to a <tt>'''struct tagbstring'''</tt>:
-
 
 <tt>'''typedef struct tagbstring * bstring<nowiki>;</nowiki>'''</tt>
 
-
 Note that use of the prefix "tag" in <tt>'''struct tagbstring'''</tt> is required to work around the inconsistency between C and C++'s struct namespace usage. This definition is also considered exposed.
-
 
 Bstrlib basically manages <tt>'''bstring'''</tt>s allocated as a header and an associated data-buffer. Since the implementation is exposed, they can also be constructed manually. Functions which mutate <tt>'''bstring'''</tt>s assume that the header and data buffer have been malloced; the bstring library may perform <tt>'''free()'''</tt> or <tt>'''realloc()'''</tt> on both the header and data buffer of any <tt>'''bstring'''</tt> parameter. Functions which return <tt>'''bstring'''</tt>'s create them. The string memory is freed by a <tt>'''bdestroy()'''</tt> call (or using the <tt>'''bstrFree'''</tt> macro).
 
-
 The following related typedef is also provided:
-
 
 <tt>'''typedef const struct tagbstring * const_bstring<nowiki>;</nowiki>'''</tt>
 
-
 which is also considered exposed. These are directly <tt>'''bstring'''</tt> compatible (no casting required) but are just used for parameters which are meant to be non-mutable. So in general, <tt>'''bstring'''</tt> parameters which are read as input but not meant to be modified will be declared as <tt>'''const_bstring'''</tt>, and <tt>'''bstring'''</tt> parameters which may be modified will be declared as <tt>'''bstring'''</tt>. This convention is recommended for user written functions as well.
-
 
 Since <tt>'''bstring'''</tt>s maintain interoperability with C library char-buffer style strings, all functions which modify, update or create <tt>'''bstring'''</tt>s also append a <tt>''''\0''''</tt> character into the position <tt>'''slen + 1'''</tt>. This trailing <tt>''''\0''''</tt> character is not required for <tt>'''bstring'''</tt>s input to the <tt>'''bstring'''</tt> functions; this is provided solely as a convenience for interoperability with standard C char-buffer functionality.
 
