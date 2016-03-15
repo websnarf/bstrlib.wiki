@@ -815,3 +815,411 @@ This function is provided as way to incrementally parse through a file or other 
 
 Also note that the semantics of <tt>'''bseof()'''</tt> are slightly different from something like <tt>'''feof()'''</tt>. I.e., reaching the end of the stream does not necessarily guarantee that <tt>'''bseof()'''</tt> will return with a value indicating that this has happened. <tt>'''bseof()'''</tt> will only return indicating that it has reached the "EOF" if an attempt has been made to read past the end of the <tt>'''bStream'''</tt>.
 |}
+
+=== The Macros ===
+The macros described below are shown in a prototype form indicating their intended usage. Note that the parameters passed to these macros will be referenced multiple times. As with all macros, programmer care is required to guard against unintended side effects.
+
+
+
+{| style="border-spacing:0;"
+| style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''int bstrchr (const_bstring b, int c);'''
+
+|-
+| style="border:none;padding:0.0382in;"| Search for the character ''c'' in the <tt>'''bstring'''</tt> ''b'' forwards from the start. Returns the position of the found character or <tt>'''BSTR_ERR'''</tt> if it is not found.
+
+
+This has been implemented as a macro on top of <tt>'''bstrchrp()'''</tt>.
+
+|}
+
+{| style="border-spacing:0;"
+| style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''int bstrrchr (const_bstring b, int c);'''
+
+|-
+| style="border:none;padding:0.0382in;"| Search for the character c in the <tt>'''bstring'''</tt> ''b'' backwards from the end. Returns the position of the found character or <tt>'''BSTR_ERR'''</tt> if it is not found.
+
+
+This has been implemented as a macro on top of <tt>'''bstrrchrp()'''</tt>.
+
+|}
+
+{| style="border-spacing:0;"
+| style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''int blengthe (const_bstring b, int err);'''
+
+|-
+| style="border:none;padding:0.0382in;"| Returns the length of ''b''. If ''b'' is <tt>'''NULL'''</tt>, ''err'' is returned.
+
+|}
+
+{| style="border-spacing:0;"
+| style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''int blength (const_bstring b);'''
+
+|-
+| style="border:none;padding:0.0382in;"| Returns the length of ''b''. If ''b'' is <tt>'''NULL'''</tt>, <tt>'''0'''</tt> is returned.
+
+|}
+
+{| style="border-spacing:0;"
+| style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''int bchare (const_bstring b, int p, int c);'''
+
+|-
+| style="border:none;padding:0.0382in;"| Returns the ''p'''th character of the <tt>'''bstring'''</tt> ''b''. If the position ''p'' refers to a position that does not exist in ''b'' or it is <tt>'''NULL'''</tt>, then ''c'' is returned.
+
+|}
+
+{| style="border-spacing:0;"
+| style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''int bchar (const_bstring b, int p);'''
+
+|-
+| style="border:none;padding:0.0382in;"| Returns the ''p'''th character of the <tt>'''bstring'''</tt> ''b''. If the position ''p'' refers to a position that does not exist in ''b'' or it is <tt>'''NULL'''</tt>, then <tt>''''\0''''</tt> is returned.
+
+|}
+
+{| style="border-spacing:0;"
+| style="background-color:#ffffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''char * bdatae (bstring b, char * err);'''
+
+|-
+| style="border:none;padding:0.0382in;"| Returns the <tt>'''char *'''</tt> data portion of ''b''. If ''b'' is <tt>'''NULL'''</tt>, ''err'' is returned.
+
+|}
+
+{| style="border-spacing:0;"
+| style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''char * bdata (bstring b);'''
+
+|-
+| style="border:none;padding:0.0382in;"| Returns the <tt>'''char *'''</tt> data portion of ''b''. If ''b'' is <tt>'''NULL'''</tt>, <tt>'''NULL'''</tt> is returned.
+
+|}
+
+{| style="border-spacing:0;"
+| style="background-color:#ffffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''char * bdataofse (bstring b, int ofs, char * err);'''
+
+|-
+| style="border:none;padding:0.0382in;"| Returns the <tt>'''char *'''</tt> data portion of the <tt>'''bstring'''</tt> ''b'' offset by ''ofs''. If ''b'' is <tt>'''NULL'''</tt>, ''err'' is returned.
+
+|}
+
+{| style="border-spacing:0;"
+| style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''char * bdataofs (bstring b, int ofs);'''
+
+|-
+| style="border:none;padding:0.0382in;"| Returns the <tt>'''char *'''</tt> data portion of the <tt>'''bstring'''</tt> ''b'' offset by ''ofs''. If ''b'' is <tt>'''NULL'''</tt>, <tt>'''NULL'''</tt> is returned.
+
+|}
+
+{| style="border-spacing:0;"
+| style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''struct tagbstring var = bsStatic ("...");'''
+
+|-
+| style="border:none;padding:0.0382in;"| The <tt>'''bsStatic'''</tt> macro allows for static declarations of literal string constants as <tt>'''struct tagbstring '''</tt>structures. The resulting <tt>'''tagbstring'''</tt> does not need to be freed or destroyed. Note that this macro is only well defined for string literal arguments. For more general string pointers, use the <tt>'''btfromcstr'''</tt> macro.
+
+
+The resulting <tt>'''struct tagbstring'''</tt> is permanently write protected. Attempts to write to this <tt>'''struct tagbstring'''</tt> from any Bstrlib function will lead to <tt>'''BSTR_ERR'''</tt> being returned. Invoking the <tt>'''bwriteallow'''</tt> macro onto this <tt>'''struct tagbstring'''</tt> has no effect.
+
+|}
+
+{| style="border-spacing:0;"
+| style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''<void * blk, int len> <<nowiki>=</nowiki> bsStaticBlkParms ("...")'''
+
+|-
+| style="border:none;padding:0.0382in;"| The <tt>'''bsStaticBlkParms'''</tt> macro emits a pair of comma separated parameters corresponding to the block parameters for the block functions in Bstrlib (i.e., <tt>'''blk2bstr'''</tt>, <tt>'''bcatblk'''</tt>, <tt>'''blk2tbstr'''</tt>, <tt>'''bisstemeqblk'''</tt>, <tt>'''bisstemeqcaselessblk'''</tt>.) Note that this macro is only well defined for string literal arguments.
+
+
+Examples:
+
+
+     '''bstring b = blk2bstr (bsStaticBlkParms ("Fast init. "));'''
+     '''bcatblk (b, bsStaticBlkParms ("Fast concatenation."));'''
+
+
+These are faster than using <tt>'''bfromcstr()'''</tt> and <tt>'''bcatcstr()'''</tt> respectively because the length of the inline string is known as a compile time constant. Also note that separate <tt>'''struct tagbstring'''</tt> declarations for holding the output of a <tt>'''bsStatic()'''</tt> macro are not required.
+
+|}
+
+{| style="border-spacing:0;"
+| style="background-color:#ffffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''void btfromcstr (struct tagbstring& t, const char * s);'''
+
+|-
+| style="border:none;padding:0.0382in;"| Fill in the <tt>'''tagbstring'''</tt> t with the <tt>''''\0''''</tt> terminated char buffer ''s''. This action is purely reference oriented; no memory management is done. The data member is just assigned ''s'', and <tt>'''slen'''</tt> is assigned the strlen of ''s''. The s parameter is accessed exactly once in this macro.
+
+
+The resulting struct tagbstring is initially write protected. Attempts to write to this struct tagbstring in a write protected state from any Bstrlib function will lead to BSTR_ERR being returned. Invoke the bwriteallow on this struct tagbstring to make it writeable (though this requires that s be obtained from a function compatible with malloc.)
+
+|}
+
+{| style="border-spacing:0;"
+| style="background-color:#ccffff;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''void btfromblk (struct tagbstring& t, void * s, int len);'''
+
+|-
+| style="border:none;padding:0.0382in;"| Fill in the <tt>'''tagbstring'''</tt> ''t'' with the data buffer ''s'' with length ''len''. This action is purely reference oriented; no memory management is done. The <tt>'''data'''</tt> member of ''t'' is just assigned ''s'', and <tt>'''slen'''</tt> is assigned ''len''. Note that the buffer is not appended with a <tt>''''\0''''</tt> character. The ''s'' and ''len'' parameters are accessed exactly once each in this macro.
+
+
+The resulting <tt>'''struct tagbstring'''</tt> is initially write protected. Attempts to write to this <tt>'''struct tagbstring'''</tt> in a write protected state from any Bstrlib function will lead to <tt>'''BSTR_ERR'''</tt> being returned. Invoke the <tt>'''bwriteallow'''</tt> on this <tt>'''struct tagbstring'''</tt> to make it writeable (though this requires that ''s'' be obtained from a function compatible with <tt>'''malloc()'''</tt>.)
+
+|}
+
+{| style="border-spacing:0;"
+| style="background-color:#ccffff;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''void btfromblkltrimws (struct tagbstring& t, void * s, int len);'''
+
+|-
+| style="border:none;padding:0.0382in;"| Fill in the <tt>'''struct tagbstring'''</tt> ''t'' with the data buffer ''s'' with length ''len'' after it has been left trimmed. This action is purely reference oriented; no memory management is done. The <tt>'''data'''</tt> member of ''t'' is just assigned to a pointer inside the buffer ''s''. Note that the buffer is not appended with a <tt>''''\0''''</tt> character. The ''s'' and ''len'' parameters are accessed exactly once each in this macro.
+
+
+The resulting <tt>'''struct tagbstring'''</tt> is permanently write protected. Attempts to write to this <tt>'''struct tagbstring'''</tt> from any Bstrlib function will lead to <tt>'''BSTR_ERR'''</tt> being returned. Invoking the <tt>'''bwriteallow'''</tt> macro onto this <tt>'''struct tagbstring'''</tt> has no effect.
+
+|}
+
+{| style="border-spacing:0;"
+| style="background-color:#ccffff;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''void btfromblkrtrimws (struct tagbstring& t, void * s, int len);'''
+
+|-
+| style="border:none;padding:0.0382in;"| Fill in the <tt>'''struct tagbstring'''</tt> ''t'' with the <tt>'''data'''</tt> buffer ''s'' with length ''len'' after it has been right trimmed. This action is purely reference oriented; no memory management is done. The <tt>'''data'''</tt> member of ''t'' is just assigned to a pointer inside the buffer ''s''. Note that the buffer is not appended with a <tt>''''\0''''</tt> character. The ''s'' and ''len'' parameters are accessed exactly once each in this macro.
+
+
+The resulting <tt>'''struct tagbstring'''</tt> is permanently write protected. Attempts to write to this <tt>'''struct tagbstring'''</tt> from any Bstrlib function will lead to <tt>'''BSTR_ERR'''</tt> being returned. Invoking the <tt>'''bwriteallow'''</tt> macro onto this <tt>'''struct tagbstring'''</tt> has no effect.
+
+|}
+
+{| style="border-spacing:0;"
+| style="background-color:#ccffff;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''void btfromblktrimws (struct tagbstring& t, void * s, int len);'''
+
+|-
+| style="border:none;padding:0.0382in;"| Fill in the <tt>'''struct tagbstring'''</tt> ''t'' with the <tt>'''data'''</tt> buffer ''s'' with length ''len'' after it has been left and right trimmed. This action is purely reference oriented; no memory management is done. The data member of ''t ''is just assigned to a pointer inside the buffer ''s''. Note that the buffer is not appended with a <tt>''''\0''''</tt> character. The ''s'' and ''len'' parameters are accessed exactly once each in this macro.
+
+
+The resulting <tt>'''struct tagbstring'''</tt> is permanently write protected. Attempts to write to this <tt>'''struct tagbstring'''</tt> from any Bstrlib function will lead to <tt>'''BSTR_ERR'''</tt> being returned. Invoking the <tt>'''bwriteallow'''</tt> macro onto this <tt>'''struct tagbstring'''</tt> has no effect.
+
+|}
+
+{| style="border-spacing:0;"
+| style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''void bmid2tbstr (struct tagbstring& t, bstring b, int pos, 
+                  int len);'''
+
+|-
+| style="border:none;padding:0.0382in;"| Fill the <tt>'''struct tagbstring'''</tt> ''t'' with the sub-string from ''b'', starting from position ''pos'' with a length ''len''. The segment is clamped by the boundaries of the <tt>'''bstring'''</tt> ''b''. This action is purely reference oriented; no memory management is done. Note that the buffer is not appended with a <tt>''''\0''''</tt> character. Note that the ''t'' parameter to this macro may be accessed multiple times. Note that the contents of ''t'' will become undefined if the contents of ''b'' change or are destroyed.
+
+
+The resulting <tt>'''struct tagbstring'''</tt> is permanently write protected. Attempts to write to this <tt>'''struct tagbstring'''</tt> in a write protected state from any Bstrlib function will lead to <tt>'''BSTR_ERR'''</tt> being returned. Invoking the <tt>'''bwriteallow'''</tt> macro on this <tt>'''struct tagbstring'''</tt> will have no effect.
+
+|}
+
+{| style="border-spacing:0;"
+| style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''bstring bfromStatic ("...");'''
+
+|-
+| style="border:none;padding:0.0382in;"| Allocate a bstring with the contents of a string literal. Returns NULL if an error has occurred (ran out of memory). The string literal parameter is enforced as literal at compile time.
+
+|}
+
+{| style="border-spacing:0;"
+| style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''int bcatStatic (bstring b, "...");'''
+
+|-
+| style="border:none;padding:0.0382in;"| Append a string literal to <tt>'''bstring'''</tt> ''b''. Returns <tt>'''0'''</tt> if successful, or <tt>'''BSTR_ERR'''</tt> if some error has occurred. The string literal parameter is enforced as literal at compile time.
+
+|}
+
+{| style="border-spacing:0;"
+| style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''int binsertStatic (bstring b, int pos, "...", char fill);'''
+
+|-
+| style="border:none;padding:0.0382in;"| Inserts the string literal into ''b'' at position ''pos''. If the position ''pos'' is past the end of ''b'', then the character ''fill'' is appended as necessary to make up the gap between the end of ''b'' and ''pos''. The value <tt>'''BSTR_OK'''</tt> is returned if the operation is successful, otherwise <tt>'''BSTR_ERR'''</tt> is returned.
+
+|}
+
+{| style="border-spacing:0;"
+| style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''int bassignStatic (bstring b, "...");'''
+
+|-
+| style="border:none;padding:0.0382in;"| Assign the contents of a string literal to the <tt>'''bstring'''</tt> ''b''. The string literal parameter is enforced as literal at compile time.
+
+|}
+
+{| style="border-spacing:0;"
+| style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''int biseqStatic (const_bstring b, "...");'''
+
+|-
+| style="border:none;padding:0.0382in;"| Compare the string ''b'' with the string literal. If the content differs, <tt>'''0'''</tt> is returned, if the content is the same, <tt>'''1'''</tt> is returned, if there is an error, <tt>'''-1'''</tt> is returned. If the length of the strings are different, this function is ''O(1)''. <tt>''''\0''''</tt> characters are not treated in any special way.
+
+|}
+
+{| style="border-spacing:0;"
+| style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''int biseqcaselessStatic (const_bstring b, "...");'''
+
+|-
+| style="border:none;padding:0.0382in;"| Compare content of ''b'' and the string literal for equality without differentiating between character case. If the content differs other than in case, <tt>'''0'''</tt> is returned, if, ignoring case, the content is the same, <tt>'''1'''</tt> is returned, if there is an error, <tt>'''-1'''</tt> is returned. If the length of the strings are different, this function is ''O(1)''. <tt>''''\0''''</tt> characters are not treated in any special way.
+
+|}
+
+{| style="border-spacing:0;"
+| style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''int bisstemeqStatic (bstring b, "...");'''
+
+|-
+| style="border:none;padding:0.0382in;"| Compare beginning of <tt>'''bstring'''</tt> ''b'' with a string literal for equality. If the beginning of ''b'' differs from the string literal (or if ''b'' is too short), <tt>'''0'''</tt> is returned, if the beginning of b is equal to string literal, <tt>'''1'''</tt> is returned, if there is an error, <tt>'''-1'''</tt> is returned. The string literal parameter is enforced as literal at compile time.
+
+|}
+
+{| style="border-spacing:0;"
+| style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''int bisstemeqcaselessStatic (bstring b, "...");'''
+
+|-
+| style="border:none;padding:0.0382in;"| Compare beginning of <tt>'''bstring'''</tt> ''b'' with a string literal without differentiating between case for equality. If the beginning of ''b'' differs from the string literal (or if ''b'' is too short), <tt>'''0'''</tt> is returned, if the beginning of b is equal to string literal, ignoring case, <tt>'''1'''</tt> is returned, if there is an error, <tt>'''-1'''</tt> is returned. The string literal parameter is enforced as literal at compile time.
+
+|}
+
+{| style="border-spacing:0;"
+| style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''bstring bjoinStatic (const struct bstrList * bl, "...");'''
+
+|-
+| style="border:none;padding:0.0382in;"| Join the entries of the <tt>'''struct bstrList'''</tt> ''bl'' into one <tt>'''bstring'''</tt> by sequentially concatenating them with the string literal parameter in between. If there is an error <tt>'''NULL'''</tt> is returned, otherwise a <tt>'''bstring'''</tt> with the correct result is returned. See <tt>'''bstrListCreate()'''</tt> above for structure of <tt>'''struct bstrList'''</tt>.
+
+|}
+
+{| style="border-spacing:0;"
+| style="background-color:#ffffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''void bvformata (int& ret, bstring b, const char * format,
+                 lastarg);'''
+
+|-
+| style="border:none;padding:0.0382in;"| Append the <tt>'''bstring'''</tt> ''b'' with <tt>'''printf()'''</tt> like formatting with the format control string, and the arguments taken from the <tt>'''...'''</tt> list of arguments after ''lastarg'' passed to the containing function. If the containing function does not have <tt>'''...'''</tt> parameters or ''lastarg'' is not the last named parameter before the <tt>'''...'''</tt> then the results are undefined. If successful, the results are appended to b and <tt>'''BSTR_OK'''</tt> is assigned to ''ret''. Otherwise <tt>'''BSTR_ERR'''</tt> is assigned to ''ret''.
+
+
+Example:
+
+
+     '''void dbgerror (FILE * fp, const char * fmt, ...) {'''
+         '''int ret;'''
+         '''bstring b;'''
+         '''bvformata (ret, b = bfromcstr ("DBG: "), fmt, fmt);'''
+         '''if (BSTR_OK == ret) fputs (bdata (b), fp);'''
+         '''bdestroy (b);'''
+     '''}'''
+
+
+Note that if the <tt>'''BSTRLIB_NOVSNP'''</tt> macro was set when Bstrlib had been compiled the <tt>'''bvformata'''</tt> macro will not link properly. If the <tt>'''BSTRLIB_NOVSNP'''</tt> macro has been set, the <tt>'''bvformata'''</tt> macro will not be available.
+
+|}
+
+{| style="border-spacing:0;"
+| style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''void bwriteprotect (struct tagbstring& t);'''
+
+|-
+| style="border:none;padding:0.0382in;"| Disallow <tt>'''bstring'''</tt> from being written to via the Bstrlib API. Attempts to write to the resulting tagbstring from any Bstrlib function will lead to <tt>'''BSTR_ERR'''</tt> being returned.
+
+
+Note: <tt>'''bstring'''</tt>s which are write protected cannot be destroyed via <tt>'''bdestroy'''</tt>.
+
+
+Note to C++ users: Setting a <tt>'''CBString'''</tt> as write protected will not prevent it from being destroyed by the destructor.
+
+|}
+
+{| style="border-spacing:0;"
+| style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''void bwriteallow (struct tagbstring& t);'''
+
+|-
+| style="border:none;padding:0.0382in;"| Allow <tt>'''bstring'''</tt> to be written to via the Bstrlib API. Note that such an action makes the <tt>'''bstring'''</tt> both writable and destroyable. If the <tt>'''bstring'''</tt> is not legitimately writable (as is the case for <tt>'''struct tagbstrings'''</tt> initialized with a <tt>'''bsStatic'''</tt> value), the results of this are undefined.
+
+
+Note that invoking the <tt>'''bwriteallow'''</tt> macro may increase the number of <tt>'''realloc'''</tt>s by one more than necessary for every call to <tt>'''bwriteallow'''</tt> interleaved with any Bstrlib function which writes to this <tt>'''bstring'''</tt>.
+
+|}
+
+{| style="border-spacing:0;"
+| style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''int biswriteprotected (struct tagbstring& t);'''
+
+|-
+| style="border:none;padding:0.0382in;"| Returns <tt>'''1'''</tt> if the <tt>'''bstring'''</tt> is write protected, otherwise <tt>'''0'''</tt> is returned.
+
+|}
+=== Unicode functions ===
+The two modules <tt>'''utf8util.c'''</tt> and <tt>'''buniutil.c'''</tt> implement basic functions for parsing and collecting Unicode data in the UTF8 format. Unicode is described by a sequence of "code points" which are values between 0 and 1114111 inclusive mapped to symbol content corresponding to nearly all the standardized scripts of the world.
+
+
+The semantics of Unicode code points is varied and complicated. The base support of the better string library does not attempt to perform any interpretation of these code points. The better string library solely provides support for iterating through Unicode code points, appending and extracting code points to and from <tt>'''bstring'''</tt>s, and parsing UTF8 and UTF16 from raw data.
+
+
+The types <tt>'''cpUcs4'''</tt> and <tt>'''cpUcs2'''</tt> respectively are defined as 4 byte and 2 byte encoding formats corresponding to UCS4 and UCS2 respectively. To test if a raw code point is valid, the macro <tt>'''isLegalUnicodeCodePoint()'''</tt> has been defined. The utf8 iterator is defined by <tt>'''struct utf8Iterator'''</tt>. To test if the iterator has more code points to walk through the macro <tt>'''utf8IteratorNoMore()'''</tt> has been defined.
+
+
+To use these functions compile and link <tt>'''utf8util.c'''</tt> and <tt>'''buniutil.c'''</tt> to your application.
+
+
+
+{| style="border-spacing:0;"
+| style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''extern void utf8IteratorInit (struct utf8Iterator* iter, 
+                               unsigned char* data, int slen);'''
+
+|-
+| style="border:none;padding:0.0382in;"| Initialize a Unicode utf8 iterator to traverse an array of utf8 encoded code points pointed to by ''data'', with length ''slen'' from the start. The iterator ''iter'' is only valid for as long as the array it is pointed to is valid and not modified.
+
+|}
+
+{| style="border-spacing:0;"
+| style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''extern void utf8IteratorUninit (struct utf8Iterator* iter);'''
+
+|-
+| style="border:none;padding:0.0382in;"| Invalidate utf8 iterator. After calling this the iterator, ''iter'' should yield false when passed to the <tt>'''utf8IteratorNoMore()'''</tt> macro.
+
+|}
+
+{| style="border-spacing:0;"
+| style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''extern cpUcs4 utf8IteratorGetNextCodePoint (
+     struct utf8Iterator* iter, cpUcs4 errCh);'''
+
+|-
+| style="border:none;padding:0.0382in;"| Parse code point the iterator is pointing at and advance the iterator to the next code point. If the iterator was pointing at a valid code point the code point is returned, otherwise, ''errCh'' will be returned.
+
+|}
+
+{| style="border-spacing:0;"
+| style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''extern cpUcs4 utf8IteratorGetCurrCodePoint (
+     struct utf8Iterator* iter, cpUcs4 errCh);'''
+
+|-
+| style="border:none;padding:0.0382in;"| Parse code point the iterator is pointing at. If the iterator was pointing at a valid code point the code point is returned, otherwise, ''errCh'' will be returned.
+
+|}
+
+{| style="border-spacing:0;"
+| style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''extern int utf8ScanBackwardsForCodePoint (unsigned char* msg,
+     int len, int pos, cpUcs4* out);'''
+
+|-
+| style="border:none;padding:0.0382in;"| From the position ''pos'' in the array ''msg'' of length ''len'', search for the last position before or at ''pos'' where from which a valid Unicode code point can be parsed. If such an offset is found it is returned otherwise a negative value is returned. The code point parsed is put into <tt>'''<nowiki>*</nowiki>'''</tt>''out'' if it is not <tt>'''NULL'''</tt>.
+
+|}
+
+{| style="border-spacing:0;"
+| style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''extern int buIsUTF8Content (const_bstring bu);'''
+
+|-
+| style="border:none;padding:0.0382in;"| Scan a <tt>'''bstring'''</tt> and determine if it is made entirely of Unicode code valid points. If it is, <tt>'''1'''</tt> is returned, otherwise <tt>'''0'''</tt> is returned.
+
+|}
+
+{| style="border-spacing:0;"
+| style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''extern int buAppendBlkUcs4 (bstring b, const cpUcs4* bu, int len,
+     cpUcs4 errCh);'''
+
+|-
+| style="border:none;padding:0.0382in;"| Append the code points passed in the UCS4 format (raw numbers) in the array ''bu'' of length ''len''. Any unparsable characters are replaced by ''errCh''. If ''errCh'' is not a valid Unicode code point, then parsing errors will cause <tt>'''BSTR_ERR'''</tt> to be returned.
+
+|}
+
+{| style="border-spacing:0;"
+| style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''extern int buGetBlkUTF16 (cpUcs2* ucs2, int len, cpUcs4 errCh,
+     const_bstring bu, int pos);'''
+
+|-
+| style="border:none;padding:0.0382in;"| Convert a string of UTF8 code points, ''bu'', skipping the first ''pos'', into a sequence of UTF16 encoded code points. Returns the number of UCS2 16-bit words written to the output. No more than ''len'' words are written to the target array ''ucs2''. If any code point in bu is unparsable, it will be translated to ''errCh''.
+
+|}
+
+{| style="border-spacing:0;"
+| style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''extern int buAppendBlkUTF16 (bstring bu, const cpUcs2* utf16,
+     int len, cpUcs2* bom, cpUcs4 errCh);'''
+
+|-
+| style="border:none;padding:0.0382in;"| Append an array of UCS2 code points (utf16) to UTF8 code points, ''bu''. Any invalid code point is replaced by ''errCh''. If ''errCh'' is itself not a valid code point, then this translation will halt upon the first error and return <tt>'''BSTR_ERR'''</tt>. Otherwise <tt>'''BSTR_OK'''</tt> is returned. If a byte order mark has been previously read, it may be passed in as ''bom'', otherwise if <tt>'''<nowiki>*</nowiki>'''</tt>''bom'' is set to <tt>'''0'''</tt>, it will be filled in with the BOM as read from the first character if it is a BOM.
+|}
+
