@@ -53,7 +53,7 @@ The idea is that this will set the 6th character of b to <tt>''''!''''</tt> if i
 
 For example:
 
- bstring b = blk2bstr (bsStaticBlkParms("Hello."));
+ '''bstring b = blk2bstr (bsStaticBlkParms("Hello."));'''
 
 The string <tt>'''"Hello."'''</tt> is turned into a blk, len parameter pair which is then turned into an allocated <tt>'''bstring'''</tt>.
 |}
@@ -368,7 +368,7 @@ Note to C++ users: Passing in a <tt>'''CBString'''</tt> cast to a <tt>'''bstring
 
 So for example:
 
-     bfindreplace (a0 = bfromcstr("aabaAb"), a1 = bfromcstr("a"),
+'''bfindreplace (a0 = bfromcstr("aabaAb"), a1 = bfromcstr("a"),
                    a2 = bfromcstr("aa"), 0);
 
 Should result in changing <tt>'''a0'''</tt> to <tt>'''"aaaabaaAb"'''</tt>.
@@ -482,10 +482,10 @@ The idea is that this will set the 64th character of b to <tt>''''x''''</tt> if 
 |-
 | style="border:none;padding:0.0382in;"| Create an empty <tt>'''struct bstrList'''</tt>. The <tt>'''struct bstrList'''</tt> output structure is declared as follows:
 
-     struct bstrList {
-         int qty, mlen<nowiki>;</nowiki>
-         bstring * entry<nowiki>;</nowiki>
-     };
+     '''struct bstrList {'''
+         '''int qty, mlen;'''
+         '''bstring * entry;'''
+     '''};'''
 
 The entry field actually is an array with qty number entries. The <tt>'''mlen'''</tt> record counts the maximum number of <tt>'''bstring'''</tt>'s for which there is memory in the entry record.
 
