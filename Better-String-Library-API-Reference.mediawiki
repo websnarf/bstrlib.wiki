@@ -913,7 +913,7 @@ The resulting <tt>'''struct tagbstring'''</tt> is permanently write protected. A
 |}
 
 {| style="border-spacing:0;"
-| style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''<nowiki><</nowiki>void * blk, int len> <nowiki><=</nowiki> bsStaticBlkParms ("...")'''
+| style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''<nowiki><</nowiki>void * blk, int len> <nowiki>←</nowiki> bsStaticBlkParms ("...")'''
 
 |-
 | style="border:none;padding:0.0382in;"| The <tt>'''bsStaticBlkParms'''</tt> macro emits a pair of comma separated parameters corresponding to the block parameters for the block functions in Bstrlib (i.e., <tt>'''blk2bstr'''</tt>, <tt>'''bcatblk'''</tt>, <tt>'''blk2tbstr'''</tt>, <tt>'''bisstemeqblk'''</tt>, <tt>'''bisstemeqcaselessblk'''</tt>.) Note that this macro is only well defined for string literal arguments.
@@ -1155,16 +1155,14 @@ To use these functions compile and link <tt>'''utf8util.c'''</tt> and <tt>'''bun
 |}
 
 {| style="border-spacing:0;"
-| style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''extern int buGetBlkUTF16 (cpUcs2* ucs2, int len, cpUcs4 errCh,
-     const_bstring bu, int pos);'''
+| style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''extern int buGetBlkUTF16 (cpUcs2* ucs2, int len, cpUcs4 errCh, const_bstring bu, int pos);'''
 
 |-
 | style="border:none;padding:0.0382in;"| Convert a string of UTF8 code points, ''bu'', skipping the first ''pos'', into a sequence of UTF16 encoded code points. Returns the number of UCS2 16-bit words written to the output. No more than ''len'' words are written to the target array ''ucs2''. If any code point in bu is unparsable, it will be translated to ''errCh''.
 |}
 
 {| style="border-spacing:0;"
-| style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''extern int buAppendBlkUTF16 (bstring bu, const cpUcs2* utf16,
-     int len, cpUcs2* bom, cpUcs4 errCh);'''
+| style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''extern int buAppendBlkUTF16 (bstring bu, const cpUcs2* utf16, int len, cpUcs2* bom, cpUcs4 errCh);'''
 
 |-
 | style="border:none;padding:0.0382in;"| Append an array of UCS2 code points (utf16) to UTF8 code points, ''bu''. Any invalid code point is replaced by ''errCh''. If ''errCh'' is itself not a valid code point, then this translation will halt upon the first error and return <tt>'''BSTR_ERR'''</tt>. Otherwise <tt>'''BSTR_OK'''</tt> is returned. If a byte order mark has been previously read, it may be passed in as ''bom'', otherwise if <tt>'''<nowiki>*</nowiki>'''</tt>''bom'' is set to <tt>'''0'''</tt>, it will be filled in with the BOM as read from the first character if it is a BOM.
