@@ -856,23 +856,20 @@ This has been implemented as a macro on top of <tt>'''bstrrchrp()'''</tt>.
 
 |-
 | style="border:none;padding:0.0382in;"| Returns the length of ''b''. If ''b'' is <tt>'''NULL'''</tt>, <tt>'''0'''</tt> is returned.
-
 |}
 
 {| style="border-spacing:0;"
 | style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''int bchare (const_bstring b, int p, int c);'''
 
 |-
-| style="border:none;padding:0.0382in;"| Returns the ''p'''th character of the <tt>'''bstring'''</tt> ''b''. If the position ''p'' refers to a position that does not exist in ''b'' or it is <tt>'''NULL'''</tt>, then ''c'' is returned.
-
+| style="border:none;padding:0.0382in;"| Returns the ''p''th character of the <tt>'''bstring'''</tt> ''b''. If the position ''p'' refers to a position that does not exist in ''b'' or it is <tt>'''NULL'''</tt>, then ''c'' is returned.
 |}
 
 {| style="border-spacing:0;"
 | style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''int bchar (const_bstring b, int p);'''
 
 |-
-| style="border:none;padding:0.0382in;"| Returns the ''p'''th character of the <tt>'''bstring'''</tt> ''b''. If the position ''p'' refers to a position that does not exist in ''b'' or it is <tt>'''NULL'''</tt>, then <tt>''''\0''''</tt> is returned.
-
+| style="border:none;padding:0.0382in;"| Returns the ''p''th character of the <tt>'''bstring'''</tt> ''b''. If the position ''p'' refers to a position that does not exist in ''b'' or it is <tt>'''NULL'''</tt>, then <tt>''''\0''''</tt> is returned.
 |}
 
 {| style="border-spacing:0;"
@@ -880,7 +877,6 @@ This has been implemented as a macro on top of <tt>'''bstrrchrp()'''</tt>.
 
 |-
 | style="border:none;padding:0.0382in;"| Returns the <tt>'''char *'''</tt> data portion of ''b''. If ''b'' is <tt>'''NULL'''</tt>, ''err'' is returned.
-
 |}
 
 {| style="border-spacing:0;"
@@ -888,7 +884,6 @@ This has been implemented as a macro on top of <tt>'''bstrrchrp()'''</tt>.
 
 |-
 | style="border:none;padding:0.0382in;"| Returns the <tt>'''char *'''</tt> data portion of ''b''. If ''b'' is <tt>'''NULL'''</tt>, <tt>'''NULL'''</tt> is returned.
-
 |}
 
 {| style="border-spacing:0;"
@@ -896,7 +891,6 @@ This has been implemented as a macro on top of <tt>'''bstrrchrp()'''</tt>.
 
 |-
 | style="border:none;padding:0.0382in;"| Returns the <tt>'''char *'''</tt> data portion of the <tt>'''bstring'''</tt> ''b'' offset by ''ofs''. If ''b'' is <tt>'''NULL'''</tt>, ''err'' is returned.
-
 |}
 
 {| style="border-spacing:0;"
@@ -992,15 +986,13 @@ The resulting <tt>'''struct tagbstring'''</tt> is permanently write protected. A
 |}
 
 {| style="border-spacing:0;"
-| style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''void bmid2tbstr (struct tagbstring& t, bstring b, int pos, 
-                  int len);'''
+| style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''void bmid2tbstr (struct tagbstring& t, bstring b, int pos, int len);'''
 
 |-
 | style="border:none;padding:0.0382in;"| Fill the <tt>'''struct tagbstring'''</tt> ''t'' with the sub-string from ''b'', starting from position ''pos'' with a length ''len''. The segment is clamped by the boundaries of the <tt>'''bstring'''</tt> ''b''. This action is purely reference oriented; no memory management is done. Note that the buffer is not appended with a <tt>''''\0''''</tt> character. Note that the ''t'' parameter to this macro may be accessed multiple times. Note that the contents of ''t'' will become undefined if the contents of ''b'' change or are destroyed.
 
 
 The resulting <tt>'''struct tagbstring'''</tt> is permanently write protected. Attempts to write to this <tt>'''struct tagbstring'''</tt> in a write protected state from any Bstrlib function will lead to <tt>'''BSTR_ERR'''</tt> being returned. Invoking the <tt>'''bwriteallow'''</tt> macro on this <tt>'''struct tagbstring'''</tt> will have no effect.
-
 |}
 
 {| style="border-spacing:0;"
@@ -1008,7 +1000,6 @@ The resulting <tt>'''struct tagbstring'''</tt> is permanently write protected. A
 
 |-
 | style="border:none;padding:0.0382in;"| Allocate a bstring with the contents of a string literal. Returns NULL if an error has occurred (ran out of memory). The string literal parameter is enforced as literal at compile time.
-
 |}
 
 {| style="border-spacing:0;"
@@ -1016,7 +1007,6 @@ The resulting <tt>'''struct tagbstring'''</tt> is permanently write protected. A
 
 |-
 | style="border:none;padding:0.0382in;"| Append a string literal to <tt>'''bstring'''</tt> ''b''. Returns <tt>'''0'''</tt> if successful, or <tt>'''BSTR_ERR'''</tt> if some error has occurred. The string literal parameter is enforced as literal at compile time.
-
 |}
 
 {| style="border-spacing:0;"
@@ -1032,7 +1022,6 @@ The resulting <tt>'''struct tagbstring'''</tt> is permanently write protected. A
 
 |-
 | style="border:none;padding:0.0382in;"| Assign the contents of a string literal to the <tt>'''bstring'''</tt> ''b''. The string literal parameter is enforced as literal at compile time.
-
 |}
 
 {| style="border-spacing:0;"
@@ -1040,7 +1029,6 @@ The resulting <tt>'''struct tagbstring'''</tt> is permanently write protected. A
 
 |-
 | style="border:none;padding:0.0382in;"| Compare the string ''b'' with the string literal. If the content differs, <tt>'''0'''</tt> is returned, if the content is the same, <tt>'''1'''</tt> is returned, if there is an error, <tt>'''-1'''</tt> is returned. If the length of the strings are different, this function is ''O(1)''. <tt>''''\0''''</tt> characters are not treated in any special way.
-
 |}
 
 {| style="border-spacing:0;"
@@ -1064,7 +1052,6 @@ The resulting <tt>'''struct tagbstring'''</tt> is permanently write protected. A
 
 |-
 | style="border:none;padding:0.0382in;"| Compare beginning of <tt>'''bstring'''</tt> ''b'' with a string literal without differentiating between case for equality. If the beginning of ''b'' differs from the string literal (or if ''b'' is too short), <tt>'''0'''</tt> is returned, if the beginning of b is equal to string literal, ignoring case, <tt>'''1'''</tt> is returned, if there is an error, <tt>'''-1'''</tt> is returned. The string literal parameter is enforced as literal at compile time.
-
 |}
 
 {| style="border-spacing:0;"
@@ -1072,19 +1059,15 @@ The resulting <tt>'''struct tagbstring'''</tt> is permanently write protected. A
 
 |-
 | style="border:none;padding:0.0382in;"| Join the entries of the <tt>'''struct bstrList'''</tt> ''bl'' into one <tt>'''bstring'''</tt> by sequentially concatenating them with the string literal parameter in between. If there is an error <tt>'''NULL'''</tt> is returned, otherwise a <tt>'''bstring'''</tt> with the correct result is returned. See <tt>'''bstrListCreate()'''</tt> above for structure of <tt>'''struct bstrList'''</tt>.
-
 |}
 
 {| style="border-spacing:0;"
-| style="background-color:#ffffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''void bvformata (int& ret, bstring b, const char * format,
-                 lastarg);'''
+| style="background-color:#ffffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''void bvformata (int& ret, bstring b, const char * format, lastarg);'''
 
 |-
 | style="border:none;padding:0.0382in;"| Append the <tt>'''bstring'''</tt> ''b'' with <tt>'''printf()'''</tt> like formatting with the format control string, and the arguments taken from the <tt>'''...'''</tt> list of arguments after ''lastarg'' passed to the containing function. If the containing function does not have <tt>'''...'''</tt> parameters or ''lastarg'' is not the last named parameter before the <tt>'''...'''</tt> then the results are undefined. If successful, the results are appended to b and <tt>'''BSTR_OK'''</tt> is assigned to ''ret''. Otherwise <tt>'''BSTR_ERR'''</tt> is assigned to ''ret''.
 
-
 Example:
-
 
      '''void dbgerror (FILE * fp, const char * fmt, ...) {'''
          '''int ret;'''
@@ -1094,9 +1077,7 @@ Example:
          '''bdestroy (b);'''
      '''}'''
 
-
 Note that if the <tt>'''BSTRLIB_NOVSNP'''</tt> macro was set when Bstrlib had been compiled the <tt>'''bvformata'''</tt> macro will not link properly. If the <tt>'''BSTRLIB_NOVSNP'''</tt> macro has been set, the <tt>'''bvformata'''</tt> macro will not be available.
-
 |}
 
 {| style="border-spacing:0;"
@@ -1105,12 +1086,9 @@ Note that if the <tt>'''BSTRLIB_NOVSNP'''</tt> macro was set when Bstrlib had be
 |-
 | style="border:none;padding:0.0382in;"| Disallow <tt>'''bstring'''</tt> from being written to via the Bstrlib API. Attempts to write to the resulting tagbstring from any Bstrlib function will lead to <tt>'''BSTR_ERR'''</tt> being returned.
 
-
 Note: <tt>'''bstring'''</tt>s which are write protected cannot be destroyed via <tt>'''bdestroy'''</tt>.
 
-
 Note to C++ users: Setting a <tt>'''CBString'''</tt> as write protected will not prevent it from being destroyed by the destructor.
-
 |}
 
 {| style="border-spacing:0;"
