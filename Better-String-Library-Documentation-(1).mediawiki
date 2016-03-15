@@ -148,9 +148,7 @@ One of the basic important premises for Bstrlib is to not to increase the propag
 
 While this may seem like a long list, with the exception of invalid uses of the <tt>'''writeAllow'''</tt> macro, and source destruction during an iterative split without an accompanying abort, no usage of the <tt>'''bstring'''</tt> API alone can cause any undefined scenario to occur. I.e., the policy of restricting usage of <tt>'''bstring'''</tt>s to the <tt>'''bstring'''</tt> API can significantly reduce the risk of run-time errors (in practice it should eliminate them) related to string manipulation due to undefined action.
 
-
-C++ wrapper
-
+=== C++ wrapper ===
 
 A C++ wrapper has been created to enable <tt>'''bstring'''</tt> functionality for C++ in the most natural way possible. The mandate for the C++ wrapper is different from the base C <tt>'''bstring'''</tt> library. Since the C++ language has far more abstracting capabilities, the <tt>'''CBString'''</tt> structure is considered fully abstracted – i.e., hand generated <tt>'''CBStrings'''</tt> are not supported (though conversion from a <tt>'''struct tagbstring'''</tt> is allowed) and all detectable errors are manifest as thrown exceptions.
 
