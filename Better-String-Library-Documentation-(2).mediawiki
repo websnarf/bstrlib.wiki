@@ -384,7 +384,8 @@ This function performs exactly (''b''->slen - ''pos'') <tt>'''bstring'''</tt> co
 
 So for example:
 
- ''' bfindreplacecaseless (a0 = bfromcstr("AabaAb"), a1 = bfromcstr("a"), a2 = bfromcstr("aa"), 0);'''
+ '''bfindreplacecaseless (a0 = bfromcstr("AabaAb"), a1 = bfromcstr("a"),'''
+                       '''a2 = bfromcstr("aa"), 0);'''
 
 Should result in changing <tt>'''a0'''</tt> to <tt>'''"aaaabaaaab"'''</tt>.
 
