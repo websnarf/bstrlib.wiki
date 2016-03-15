@@ -913,7 +913,7 @@ The resulting <tt>'''struct tagbstring'''</tt> is permanently write protected. A
 |}
 
 {| style="border-spacing:0;"
-| style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''<nowiki><</nowiki>void * blk, int len> <= bsStaticBlkParms ("...")'''
+| style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''<nowiki><</nowiki>void * blk, int len> <nowiki><=</nowiki> bsStaticBlkParms ("...")'''
 
 |-
 | style="border:none;padding:0.0382in;"| The <tt>'''bsStaticBlkParms'''</tt> macro emits a pair of comma separated parameters corresponding to the block parameters for the block functions in Bstrlib (i.e., <tt>'''blk2bstr'''</tt>, <tt>'''bcatblk'''</tt>, <tt>'''blk2tbstr'''</tt>, <tt>'''bisstemeqblk'''</tt>, <tt>'''bisstemeqcaselessblk'''</tt>.) Note that this macro is only well defined for string literal arguments.
@@ -922,7 +922,6 @@ Examples:
 
      '''bstring b = blk2bstr (bsStaticBlkParms ("Fast init. "));'''
      '''bcatblk (b, bsStaticBlkParms ("Fast concatenation."));'''
-
 
 These are faster than using <tt>'''bfromcstr()'''</tt> and <tt>'''bcatcstr()'''</tt> respectively because the length of the inline string is known as a compile time constant. Also note that separate <tt>'''struct tagbstring'''</tt> declarations for holding the output of a <tt>'''bsStatic()'''</tt> macro are not required.
 |}
@@ -953,7 +952,6 @@ The resulting <tt>'''struct tagbstring'''</tt> is initially write protected. Att
 
 
 The resulting <tt>'''struct tagbstring'''</tt> is permanently write protected. Attempts to write to this <tt>'''struct tagbstring'''</tt> from any Bstrlib function will lead to <tt>'''BSTR_ERR'''</tt> being returned. Invoking the <tt>'''bwriteallow'''</tt> macro onto this <tt>'''struct tagbstring'''</tt> has no effect.
-
 |}
 
 {| style="border-spacing:0;"
@@ -964,7 +962,6 @@ The resulting <tt>'''struct tagbstring'''</tt> is permanently write protected. A
 
 
 The resulting <tt>'''struct tagbstring'''</tt> is permanently write protected. Attempts to write to this <tt>'''struct tagbstring'''</tt> from any Bstrlib function will lead to <tt>'''BSTR_ERR'''</tt> being returned. Invoking the <tt>'''bwriteallow'''</tt> macro onto this <tt>'''struct tagbstring'''</tt> has no effect.
-
 |}
 
 {| style="border-spacing:0;"
@@ -975,7 +972,6 @@ The resulting <tt>'''struct tagbstring'''</tt> is permanently write protected. A
 
 
 The resulting <tt>'''struct tagbstring'''</tt> is permanently write protected. Attempts to write to this <tt>'''struct tagbstring'''</tt> from any Bstrlib function will lead to <tt>'''BSTR_ERR'''</tt> being returned. Invoking the <tt>'''bwriteallow'''</tt> macro onto this <tt>'''struct tagbstring'''</tt> has no effect.
-
 |}
 
 {| style="border-spacing:0;"
@@ -983,7 +979,6 @@ The resulting <tt>'''struct tagbstring'''</tt> is permanently write protected. A
 
 |-
 | style="border:none;padding:0.0382in;"| Fill the <tt>'''struct tagbstring'''</tt> ''t'' with the sub-string from ''b'', starting from position ''pos'' with a length ''len''. The segment is clamped by the boundaries of the <tt>'''bstring'''</tt> ''b''. This action is purely reference oriented; no memory management is done. Note that the buffer is not appended with a <tt>''''\0''''</tt> character. Note that the ''t'' parameter to this macro may be accessed multiple times. Note that the contents of ''t'' will become undefined if the contents of ''b'' change or are destroyed.
-
 
 The resulting <tt>'''struct tagbstring'''</tt> is permanently write protected. Attempts to write to this <tt>'''struct tagbstring'''</tt> in a write protected state from any Bstrlib function will lead to <tt>'''BSTR_ERR'''</tt> being returned. Invoking the <tt>'''bwriteallow'''</tt> macro on this <tt>'''struct tagbstring'''</tt> will have no effect.
 |}
@@ -1007,7 +1002,6 @@ The resulting <tt>'''struct tagbstring'''</tt> is permanently write protected. A
 
 |-
 | style="border:none;padding:0.0382in;"| Inserts the string literal into ''b'' at position ''pos''. If the position ''pos'' is past the end of ''b'', then the character ''fill'' is appended as necessary to make up the gap between the end of ''b'' and ''pos''. The value <tt>'''BSTR_OK'''</tt> is returned if the operation is successful, otherwise <tt>'''BSTR_ERR'''</tt> is returned.
-
 |}
 
 {| style="border-spacing:0;"
@@ -1105,24 +1099,17 @@ Note that invoking the <tt>'''bwriteallow'''</tt> macro may increase the number 
 === Unicode functions ===
 The two modules <tt>'''utf8util.c'''</tt> and <tt>'''buniutil.c'''</tt> implement basic functions for parsing and collecting Unicode data in the UTF8 format. Unicode is described by a sequence of "code points" which are values between 0 and 1114111 inclusive mapped to symbol content corresponding to nearly all the standardized scripts of the world.
 
-
 The semantics of Unicode code points is varied and complicated. The base support of the better string library does not attempt to perform any interpretation of these code points. The better string library solely provides support for iterating through Unicode code points, appending and extracting code points to and from <tt>'''bstring'''</tt>s, and parsing UTF8 and UTF16 from raw data.
-
 
 The types <tt>'''cpUcs4'''</tt> and <tt>'''cpUcs2'''</tt> respectively are defined as 4 byte and 2 byte encoding formats corresponding to UCS4 and UCS2 respectively. To test if a raw code point is valid, the macro <tt>'''isLegalUnicodeCodePoint()'''</tt> has been defined. The utf8 iterator is defined by <tt>'''struct utf8Iterator'''</tt>. To test if the iterator has more code points to walk through the macro <tt>'''utf8IteratorNoMore()'''</tt> has been defined.
 
-
 To use these functions compile and link <tt>'''utf8util.c'''</tt> and <tt>'''buniutil.c'''</tt> to your application.
 
-
-
 {| style="border-spacing:0;"
-| style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''extern void utf8IteratorInit (struct utf8Iterator* iter, 
-                               unsigned char* data, int slen);'''
+| style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''extern void utf8IteratorInit (struct utf8Iterator* iter, unsigned char* data, int slen);'''
 
 |-
 | style="border:none;padding:0.0382in;"| Initialize a Unicode utf8 iterator to traverse an array of utf8 encoded code points pointed to by ''data'', with length ''slen'' from the start. The iterator ''iter'' is only valid for as long as the array it is pointed to is valid and not modified.
-
 |}
 
 {| style="border-spacing:0;"
@@ -1130,34 +1117,27 @@ To use these functions compile and link <tt>'''utf8util.c'''</tt> and <tt>'''bun
 
 |-
 | style="border:none;padding:0.0382in;"| Invalidate utf8 iterator. After calling this the iterator, ''iter'' should yield false when passed to the <tt>'''utf8IteratorNoMore()'''</tt> macro.
-
 |}
 
 {| style="border-spacing:0;"
-| style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''extern cpUcs4 utf8IteratorGetNextCodePoint (
-     struct utf8Iterator* iter, cpUcs4 errCh);'''
+| style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''extern cpUcs4 utf8IteratorGetNextCodePoint (struct utf8Iterator* iter, cpUcs4 errCh);'''
 
 |-
 | style="border:none;padding:0.0382in;"| Parse code point the iterator is pointing at and advance the iterator to the next code point. If the iterator was pointing at a valid code point the code point is returned, otherwise, ''errCh'' will be returned.
-
 |}
 
 {| style="border-spacing:0;"
-| style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''extern cpUcs4 utf8IteratorGetCurrCodePoint (
-     struct utf8Iterator* iter, cpUcs4 errCh);'''
+| style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''extern cpUcs4 utf8IteratorGetCurrCodePoint (struct utf8Iterator* iter, cpUcs4 errCh);'''
 
 |-
 | style="border:none;padding:0.0382in;"| Parse code point the iterator is pointing at. If the iterator was pointing at a valid code point the code point is returned, otherwise, ''errCh'' will be returned.
-
 |}
 
 {| style="border-spacing:0;"
-| style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''extern int utf8ScanBackwardsForCodePoint (unsigned char* msg,
-     int len, int pos, cpUcs4* out);'''
+| style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''extern int utf8ScanBackwardsForCodePoint (unsigned char* msg, int len, int pos, cpUcs4* out);'''
 
 |-
 | style="border:none;padding:0.0382in;"| From the position ''pos'' in the array ''msg'' of length ''len'', search for the last position before or at ''pos'' where from which a valid Unicode code point can be parsed. If such an offset is found it is returned otherwise a negative value is returned. The code point parsed is put into <tt>'''<nowiki>*</nowiki>'''</tt>''out'' if it is not <tt>'''NULL'''</tt>.
-
 |}
 
 {| style="border-spacing:0;"
@@ -1165,16 +1145,13 @@ To use these functions compile and link <tt>'''utf8util.c'''</tt> and <tt>'''bun
 
 |-
 | style="border:none;padding:0.0382in;"| Scan a <tt>'''bstring'''</tt> and determine if it is made entirely of Unicode code valid points. If it is, <tt>'''1'''</tt> is returned, otherwise <tt>'''0'''</tt> is returned.
-
 |}
 
 {| style="border-spacing:0;"
-| style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''extern int buAppendBlkUcs4 (bstring b, const cpUcs4* bu, int len,
-     cpUcs4 errCh);'''
+| style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''extern int buAppendBlkUcs4 (bstring b, const cpUcs4* bu, int len, cpUcs4 errCh);'''
 
 |-
 | style="border:none;padding:0.0382in;"| Append the code points passed in the UCS4 format (raw numbers) in the array ''bu'' of length ''len''. Any unparsable characters are replaced by ''errCh''. If ''errCh'' is not a valid Unicode code point, then parsing errors will cause <tt>'''BSTR_ERR'''</tt> to be returned.
-
 |}
 
 {| style="border-spacing:0;"
@@ -1183,7 +1160,6 @@ To use these functions compile and link <tt>'''utf8util.c'''</tt> and <tt>'''bun
 
 |-
 | style="border:none;padding:0.0382in;"| Convert a string of UTF8 code points, ''bu'', skipping the first ''pos'', into a sequence of UTF16 encoded code points. Returns the number of UCS2 16-bit words written to the output. No more than ''len'' words are written to the target array ''ucs2''. If any code point in bu is unparsable, it will be translated to ''errCh''.
-
 |}
 
 {| style="border-spacing:0;"
