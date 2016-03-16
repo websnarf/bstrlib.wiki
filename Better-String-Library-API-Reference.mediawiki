@@ -28,7 +28,7 @@ For example:
  '''bstring b = bfromcstralloc (64, someCstr);'''
  '''if (b) b->data[63] = 'x';'''
 
-The idea is that this will set the 64th character of b to <tt>''''x''''</tt> if it is at least 64 characters long otherwise do nothing. This is well defined so long as b was successfully created, since it will have been allocated with at least 64 characters.
+The idea is that this will set the 64th character of b to <tt>''''x''''</tt> if it is at least 64 characters long otherwise do nothing. This is well defined so long as b was successfully created since it will have been allocated with at least 64 characters.
 |}
 
 {| style="border-spacing:0;"
@@ -421,7 +421,7 @@ For example:
 
  '''if (BSTR_OK == ballocmin (b, 64)) b->data[63] = 'x';'''
 
-The idea is that this will set the 64th character of b to <tt>''''x''''</tt> if it is at least 64 characters long otherwise do nothing. And we know this is well defined so long as the <tt>'''ballocmin'''</tt> call was successfully, since it will ensure that b has been allocated with at least 64 characters.
+The idea is that this will set the 64th character of b to <tt>''''x''''</tt> if it is at least 64 characters long otherwise do nothing. And we know this is well defined so long as the <tt>'''ballocmin'''</tt> call was successful since it will ensure that b has been allocated with at least 64 characters.
 |}
 
 {| style="border-spacing:0;"
@@ -791,7 +791,7 @@ Note: At the point of calling the ''cb'' function, the <tt>'''bStream'''</tt> po
 
 However, if the ''cb'' causes the <tt>'''bStream'''</tt> ''s'' to be destroyed then the ''cb'' must return with a negative value, otherwise <tt>'''bssplitscb'''</tt> will continue in an undefined manner.
 
-This function is provided as way to incrementally parse through a file or other generic stream that in total size may otherwise exceed the practical or desired memory available. As with the other split callback based functions this is abortable and does not impose additional memory allocation.
+This function is provided as a way to incrementally parse through a file or other generic stream that in total size may otherwise exceed the practical or desired memory available. As with the other split callback based functions, this is abortable and does not impose additional memory allocation.
 |}
 
 {| style="border-spacing:0;"
@@ -804,7 +804,7 @@ Note: At the point of calling the ''cb'' function, the <tt>'''bStream'''</tt> po
 
 However, if the ''cb'' causes the <tt>'''bStream'''</tt> ''s'' to be destroyed then the ''cb'' must return with a negative value, otherwise <tt>'''bssplitscb'''</tt> will continue in an undefined manner.
 
-This function is provided as way to incrementally parse through a file or other generic stream that in total size may otherwise exceed the practical or desired memory available. As with the other split callback based functions this is abortable and does not impose additional memory allocation.
+This function is provided as a way to incrementally parse through a file or other generic stream that in total size may otherwise exceed the practical or desired memory available. As with the other split callback based functions, this is abortable and does not impose additional memory allocation.
 |}
 
 {| style="border-spacing:0;"
@@ -932,7 +932,7 @@ These are faster than using <tt>'''bfromcstr()'''</tt> and <tt>'''bcatcstr()'''<
 |-
 | style="border:none;padding:0.0382in;"| Fill in the <tt>'''tagbstring'''</tt> t with the <tt>''''\0''''</tt> terminated char buffer ''s''. This action is purely reference oriented; no memory management is done. The data member is just assigned ''s'', and <tt>'''slen'''</tt> is assigned the strlen of ''s''. The s parameter is accessed exactly once in this macro.
 
-The resulting struct tagbstring is initially write protected. Attempts to write to this struct tagbstring in a write protected state from any Bstrlib function will lead to BSTR_ERR being returned. Invoke the bwriteallow on this struct tagbstring to make it writeable (though this requires that s be obtained from a function compatible with malloc.)
+The resulting struct tagbstring is initially write protected. Attempts to write to this struct tagbstring in a write protected state from any Bstrlib function will lead to <tt>'''BSTR_ERR'''</tt> being returned. Invoke the <tt>'''bwriteallow'''</tt> on this struct tagbstring to make it writable (though this requires that s be obtained from a function compatible with malloc.)
 |}
 
 {| style="border-spacing:0;"
@@ -941,7 +941,7 @@ The resulting struct tagbstring is initially write protected. Attempts to write 
 |-
 | style="border:none;padding:0.0382in;"| Fill in the <tt>'''tagbstring'''</tt> ''t'' with the data buffer ''s'' with length ''len''. This action is purely reference oriented; no memory management is done. The <tt>'''data'''</tt> member of ''t'' is just assigned ''s'', and <tt>'''slen'''</tt> is assigned ''len''. Note that the buffer is not appended with a <tt>''''\0''''</tt> character. The ''s'' and ''len'' parameters are accessed exactly once each in this macro.
 
-The resulting <tt>'''struct tagbstring'''</tt> is initially write protected. Attempts to write to this <tt>'''struct tagbstring'''</tt> in a write protected state from any Bstrlib function will lead to <tt>'''BSTR_ERR'''</tt> being returned. Invoke the <tt>'''bwriteallow'''</tt> on this <tt>'''struct tagbstring'''</tt> to make it writeable (though this requires that ''s'' be obtained from a function compatible with <tt>'''malloc()'''</tt>.)
+The resulting <tt>'''struct tagbstring'''</tt> is initially write protected. Attempts to write to this <tt>'''struct tagbstring'''</tt> in a write protected state from any Bstrlib function will lead to <tt>'''BSTR_ERR'''</tt> being returned. Invoke the <tt>'''bwriteallow'''</tt> on this <tt>'''struct tagbstring'''</tt> to make it writable (though this requires that ''s'' be obtained from a function compatible with <tt>'''malloc()'''</tt>.)
 |}
 
 {| style="border-spacing:0;"
