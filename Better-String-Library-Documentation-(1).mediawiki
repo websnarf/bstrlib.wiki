@@ -852,8 +852,11 @@ This is the C++ language's standard STL based string class.
 # Missing a lot of useful functions like <tt>'''printf'''</tt>-like formatting.
 # Limited by STL's <tt>'''std::iostream'''</tt> which in turn is limited by <tt>'''ifstream'''</tt> which can only take input from files. (Compare to <tt>'''CBStream'''</tt>'s API which can take abstracted input.)
 # Extremely uneven performance across implementations.
+     
+
 
 ISO C TR 24731
+
 
 Following the ISO C99 standard, Microsoft has proposed a group of C library extensions which are supposedly "safer and more secure". This proposal was adopted by the C11 standard.
 
@@ -967,7 +970,7 @@ http://www.annexia.org/freeware/c2lib
 # It is attached to a lot of cruft like a matrix math library (that doesn't include any functions for getting the determinant, eigenvectors, eigenvalues, the matrix inverse, test for singularity, test for orthogonality, a grahm schmit orthogonlization, LU decomposition ... I mean why bother?)
 
 Convincing a development house to use c2lib is likely quite difficult. It introduces too much, while not being part of any kind of standards body. The code must therefore be trusted, or maintained by those that use it. While <tt>'''bstring'''</tt> offers nothing more on this front, since its so much smaller, covers far less in terms of scope, and will typically improve string performance, the barrier to usage should be much smaller.
-
+     
 
 stralloc/qmail
 
