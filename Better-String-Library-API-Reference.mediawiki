@@ -913,7 +913,7 @@ The resulting <tt>'''struct tagbstring'''</tt> is permanently write protected. A
 |}
 
 {| style="border-spacing:0;"
-| style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''<nowiki><</nowiki>void * blk, int len> <nowiki>←</nowiki> bsStaticBlkParms ("...")'''
+| style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:none;border-right:none;padding:0.0382in;"|  '''<nowiki><</nowiki>void * blk, int len> <nowiki><=</nowiki> bsStaticBlkParms ("...")'''
 
 |-
 | style="border:none;padding:0.0382in;"| The <tt>'''bsStaticBlkParms'''</tt> macro emits a pair of comma separated parameters corresponding to the block parameters for the block functions in Bstrlib (i.e., <tt>'''blk2bstr'''</tt>, <tt>'''bcatblk'''</tt>, <tt>'''blk2tbstr'''</tt>, <tt>'''bisstemeqblk'''</tt>, <tt>'''bisstemeqcaselessblk'''</tt>.) Note that this macro is only well defined for string literal arguments.
