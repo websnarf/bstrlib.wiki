@@ -807,21 +807,21 @@ Microsoft's CString class
 
 Although developed independently, <tt>'''CBString'''</tt>s have very similar functionality to Microsoft's <tt>'''CString'''</tt> class. However, Bstrlib has significant advantages over <tt>'''CString'''</tt>:
 
-# Bstrlib is a C-library as well as a C++ library.
+* Bstrlib is a C-library as well as a C++ library.
 
 ** Thus it is compatible with more programming environments and available to a wider population of programmers.<br/> 
 
-# The internal structure of a <tt>'''bstring'''</tt> is considered exposed.
+* The internal structure of a <tt>'''bstring'''</tt> is considered exposed.
 
 ** A single contiguous block of data can be cut into read-only pieces by simply creating headers, without allocating additional memory to create reference copies of each of these sub-strings.
 
 ** In this way, using <tt>'''bstring'''</tt>s in a totally abstracted way becomes a choice rather than an imposition. Further, this choice can be made differently at different layers of applications that use it.<br/> 
 
-# Static declaration support precludes the need for constructor invocation.
+* Static declaration support precludes the need for constructor invocation.
 
 ** Allows for static declarations of constant strings without additional constructor overhead.
 
-# Bstrlib is not attached to another library.
+* Bstrlib is not attached to another library.
 
 ** Bstrlib is designed to be easily plugged into any other library collection, without dependencies on other libraries or paradigms (such as "MFC".)
 
