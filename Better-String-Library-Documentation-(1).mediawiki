@@ -803,7 +803,7 @@ In practice, the real issue is that some compilers in some modes of operation ca
 
 === Comparisons with alternative string libraries ===
 
-Microsoft's CString class
+== Microsoft's CString class ==
 
 Although developed independently, <tt>'''CBString'''</tt>s have very similar functionality to Microsoft's <tt>'''CString'''</tt> class. However, Bstrlib has significant advantages over <tt>'''CString'''</tt>:
 
@@ -843,7 +843,7 @@ The search facilities in Bstrlib are comparable to those in MFC's <tt>'''CString
 
 Microsoft used a very non-ANSI conforming trick in its implementation to allow <tt>'''printf()'''</tt> to use the <tt>'''"%s"'''</tt> specifier to output a <tt>'''CString'''</tt> correctly. This can be convenient, but it is inherently not portable. <tt>'''CBString'''</tt> requires an explicit cast, while bstring requires the data member to be dereferenced. Microsoft's own documentation recommends casting, instead of relying on this feature.
 
-C++'s std::string
+== C++'s std::string ==
 
 This is the C++ language's standard STL based string class.
 
@@ -852,11 +852,8 @@ This is the C++ language's standard STL based string class.
 # Missing a lot of useful functions like <tt>'''printf'''</tt>-like formatting.
 # Limited by STL's <tt>'''std::iostream'''</tt> which in turn is limited by <tt>'''ifstream'''</tt> which can only take input from files. (Compare to <tt>'''CBStream'''</tt>'s API which can take abstracted input.)
 # Extremely uneven performance across implementations.
-     
 
-
-ISO C TR 24731
-
+== ISO C TR 24731 ==
 
 Following the ISO C99 standard, Microsoft has proposed a group of C library extensions which are supposedly "safer and more secure". This proposal was adopted by the C11 standard.
 
@@ -874,7 +871,7 @@ The error handler can discriminate between types of failures, but does not take 
 
 The Bstrlib C API takes the position that error handling needs to be done at the call site, and just tries to make it as painless as possible. Furthermore, error modes are removed by supporting auto-growing strings and aliasing. For capturing errors in more central code fragments, Bstrlib's C++ API uses exception handling extensively, which is superior to the leaf-only error handler approach.
 
-Managed String Library CERT proposal
+== Managed String Library CERT proposal ==
 
 The main webpage for the managed string library: 
 http://www.cert.org/secure-coding/managedstring.html
