@@ -843,7 +843,7 @@ The search facilities in Bstrlib are comparable to those in MFC's <tt>'''CString
 
 Microsoft used a very non-ANSI conforming trick in its implementation to allow <tt>'''printf()'''</tt> to use the <tt>'''"%s"'''</tt> specifier to output a <tt>'''CString'''</tt> correctly. This can be convenient, but it is inherently not portable. <tt>'''CBString'''</tt> requires an explicit cast, while bstring requires the data member to be dereferenced. Microsoft's own documentation recommends casting, instead of relying on this feature.
 
-== C++'s std::string ==
+==== C++'s std::string ====
 
 This is the C++ language's standard STL based string class.
 
@@ -951,14 +951,11 @@ In the article that describes this proposal, it is claimed that it fairly closel
 |}
 It's pretty clear that the semantic mapping from C strings to Bstrlib is fairly straightforward, and that in general semantic capabilities are the same or superior in Bstrlib. On the other hand, the Managed String Library is either missing semantics or changes things fairly significantly.
 
-
 ==== Annexia's c2lib library ====
-
 
 This library is available at:
 
 http://www.annexia.org/freeware/c2lib
-
 
 # Still based solely on <tt>'''char&nbsp;*'''</tt> buffers (and therefore <tt>'''strlen()'''</tt> and <tt>'''strcat()'''</tt> is still ''O(n)'', and there are no faster <tt>'''streq()'''</tt> comparison functions.) Their suggestion that alternatives which wrap the string data type (such as <tt>'''bstring'''</tt> does) imposes a difficulty in inter-operating with the C language's ordinary C string library is not founded.
 # Introduction of memory (and vector?) abstractions imposes a learning curve, and some kind of memory usage policy that is outside of the strings themselves (and therefore must be maintained by the developer.)
@@ -968,9 +965,7 @@ http://www.annexia.org/freeware/c2lib
 
 Convincing a development house to use c2lib is likely quite difficult. It introduces too much, while not being part of any kind of standards body. The code must therefore be trusted, or maintained by those that use it. While <tt>'''bstring'''</tt> offers nothing more on this front, since its so much smaller, covers far less in terms of scope, and will typically improve string performance, the barrier to usage should be much smaller.
      
-
-stralloc/qmail
-
+==== stralloc/qmail ====
 
 More information about this library can be found here:
 
@@ -978,39 +973,31 @@ http://www.canonical.org/~kragen/stralloc.html or here:
 
 http://cr.yp.to/lib/stralloc.html
 
-
 # Library is very minimal. A little too minimal.
 # Untargetted source parameters are not declared const.
 # Slightly different expected emphasis (like <tt>'''_cats'''</tt> function which takes an ordinary C string char buffer as a parameter.) Its clear that the remainder of the C string library is still required to perform more useful string operations.
 
 The struct declaration for their string header is essentially the same as that for <tt>'''bstring'''</tt>. But it's clear that this was a quickly written hack whose goals are clearly a subset of what Bstrlib supplies. For anyone who is served by stralloc, Bstrlib is a complete substitute that just adds more functionality.
 
-
 stralloc actually uses the interesting policy that a <tt>'''NULL'''</tt> data pointer indicates an empty string. In this way, non-static empty strings can be declared without construction. This advantage is minimal, since static empty <tt>'''bstring'''</tt>s can be declared inline without construction, and if the string needs to be written to it should be constructed from an empty string (or its first initializer) in any event.
 
-
-wxString class
-
+==== wxString class ====
 
 This is the string class used in the wxWindows project. A description of wxString can be found here:
 
 http://www.wxwindows.org/manuals/2.4.2/wx368.htm#wxstring
 
-
 This C++ library is similar to <tt>'''CBString'''</tt>. However, it is littered with trivial functions (<tt>'''IsAscii'''</tt>, <tt>'''UpperCase'''</tt>, <tt>'''RemoveLast'''</tt> etc.)
-
 
 # There is no C implementation.
 # The memory management strategy is to allocate a bounded fixed amount of additional space on each resize, meaning that it does not have the ''ln<sub>2</sub>(n)'' property that Bstrlib has (it will thrash very easily, cause massive fragmentation in common heap implementations, and can easily be a common source of performance problems).
 # The library uses a "copy on write" strategy, meaning that it has to deal with multithreading problems.
 
-Vstr
-
+==== Vstr ====
 
 This is a highly orthogonal C string library with an emphasis on networking/realtime programming. It can be found here:
 
 http://www.and.org/vstr/
-
 
 # The convoluted internal structure does not contain a <tt>''''\0''''</tt> <tt>'''char&nbsp;*'''</tt> compatible buffer, so interoperability with the C library a non-starter.
 # The API and implementation is very large (owing to its orthogonality) and can lead to difficulty in understanding its exact functionality.
@@ -1019,24 +1006,17 @@ http://www.and.org/vstr/
 
 The implementation has an extreme emphasis on performance for nontrivial actions (adds, inserts and deletes are all constant or roughly ''O(#operations)'' time) following the "zero copy" principle. This trades off performance of trivial functions (character access, char buffer access/coercion, alias detection) which becomes significantly slower, as well as incremental accumulative costs for its searching/parsing functions. Whether or not Vstr wins any particular performance benchmark will depend a lot on the benchmark, but it should handily win on some, while losing dreadfully on others.
 
-
 The learning curve for Vstr is very steep, and it doesn't come with any obvious way to build for Windows or other platforms without gnu tools. At least one mechanism (the iterator) introduces a new undefined scenario (writing to a Vstr while iterating through it.) Vstr has a very large footprint, and is very ambitious in its total functionality. Vstr has no C++ API.
-
 
 Vstr usage requires context initialization via <tt>'''vstr_init()'''</tt> which must be run in a thread-local context. Given the totally reference based architecture this means that sharing Vstrings across threads is not well-defined, or at least not safe from race conditions. This API is clearly geared to the older standard of <tt>'''fork()'''</tt> style multitasking in UNIX, and is not safely transportable to modern shared memory multithreading available in Linux and Windows. There is no portable external solution making the library thread safe (since it requires a mutex around each Vstr context – not each string.)
 
-
 In the documentation for this library, a big deal is made of its self hosted <tt>'''s'''</tt>(<tt>'''n'''</tt>)<tt>'''printf'''</tt>-like function. This is an issue for older compilers that don't include vsnprintf(), but also an issue because Vstr has a slow conversion to <tt>''''\0''''</tt> terminated <tt>'''char&nbsp;*'''</tt> mechanism. That is to say, using <tt>'''"%s"'''</tt> to format data that originates from Vstr would be slow without some sort of native function to do so. Bstrlib sidesteps the issue by relying on what <tt>'''snprintf'''</tt>-like functionality does exist and having a high performance conversion to a <tt>'''char&nbsp;*'''</tt> compatible string so that <tt>'''"%s"'''</tt> can be used directly.
 
-
-Str Library
-
+==== Str Library ====
 
 This is a fairly extensive string library, that includes full Unicode support and targeted at the goal of out performing MFC and STL. The architecture, similarly to MFC's <tt>'''CString'''</tt>s, is a copy on write reference counting mechanism.
 
-
 http://www.utilitycode.com/str/default.aspx
-
 
 # Commercial.
 # C++ only.
@@ -1046,17 +1026,13 @@ This library, like Vstr, uses a ref counting system. There is only so deeply I c
 
 It should be pointed out that performance testing of Bstrlib has indicated that its relative performance advantage versus MFC's CString and STL's <tt>'''std::string'''</tt> is at least as high as that for the Str library.
 
-
-libmib astrings
-
+==== libmib astrings ====
 
 A handful of functional extensions to the C library that add dynamic string functionality.
 
 http://www.mibsoftware.com/libmib/astring/
 
-
 This package basically references strings through <tt>'''char&nbsp;**'''</tt> pointers and assumes they are pointing to the top of an allocated heap entry (or NULL, in which case memory will be newly allocated from the heap.) So its still up to user to mix and match the older C string functions with these functions whenever pointer arithmetic is used (i.e., there is no leveraging of the type system to assert semantic differences between references and base strings as Bstrlib does since no new types are introduced.) Unlike Bstrlib, exact string length meta data is not stored, thus requiring a <tt>'''strlen()'''</tt> call on '''''every''''' string writing operation. The library is very small, covering only a handful of C's functions.
-
 
 While this is better than nothing, it is clearly slower than even the standard C library, less safe and less functional than Bstrlib.
 
@@ -1098,14 +1074,11 @@ However, compare this to Bstrlib:
 
 Besides being shorter, we can see that error handling can be deferred right to the very end. Also, unlike the above two versions, if <tt>'''getenv()'''</tt> returns with NULL, the Bstrlib version will not exhibit undefined behavior. Initialization starts with the relevant content rather than an extra auto-initialization step.
 
-
-libclc
-
+==== libclc ====
 
 An attempt to add to the standard C library with a number of common useful functions, including additional string functions.
 
 http://libclc.sourceforge.net/
-
 
 # Uses standard <tt>'''char *'''</tt> buffer, and adopts C 99's usage of "restrict" to pass the responsibility to guard against aliasing to the programmer.
 # Adds no safety or memory management whatsoever.
@@ -1113,8 +1086,8 @@ http://libclc.sourceforge.net/
 
 The goals of libclc and Bstrlib are clearly quite different.
 
+==== fireString ====
 
-fireString
 http://firestuff.org/
 
 # Uses standard <tt>'''char *'''</tt> buffer, and adopts C 99's usage of "<tt>'''restrict'''</tt>" to pass the responsibility to guard against aliasing to the programmer.
@@ -1122,13 +1095,11 @@ http://firestuff.org/
 
 Firestring was originally just a wrapper of <tt>'''char *'''</tt> functionality with extra length parameters. However, it has been augmented with the inclusion of the <tt>'''estr'''</tt> type which has similar functionality to stralloc. But firestring does not nearly cover the functional scope of Bstrlib.
 
-
-Safe C String Library
+==== Safe C String Library ====
 
 This library was written for the purpose of increasing safety and power to C's string handling capabilities.
 
 http://www.zork.org/safestr/safestr.html
-
 
 # While the <tt>'''safestr_'''</tt><nowiki>* functions are safe in of themselves, inter-operating with </nowiki><tt>'''char *'''</tt> string has dangerous unsafe modes of operation.
 # The architecture of safestr's causes the base pointer to change. Thus, its not practical/safe to store a safestr in multiple locations if any single instance can be manipulated.
@@ -1136,7 +1107,6 @@ http://www.zork.org/safestr/safestr.html
 # Uses reference counting, meaning that it is either not thread safe or slow and not portable.
 
 I think the idea of reallocating (and hence potentially changing) the base pointer is a serious design flaw that is fatal to this architecture. True safety is obtained by having automatic handling of all common scenarios without creating implicit constraints on the user.
-
 
 Because of its automatic temporary clean up system, it cannot use <tt>'''const'''</tt> semantics on input arguments. Interesting anomalies such as:
 
@@ -1147,18 +1117,13 @@ Because of its automatic temporary clean up system, it cannot use <tt>'''const''
 
 are possible. If one defines a function which takes a <tt>'''safestr_t'''</tt> as a parameter, then the function would not know whether or not the <tt>'''safestr_t'''</tt> is defined after it passes it to a safestr library function. The author recommended method for working around this problem is to examine the attributes of the <tt>'''safestr_t'''</tt> within the function which is to modify any of its parameters and play games with its reference count. I think, therefore, that the whole <tt>'''SAFESTR_TEMP'''</tt> idea is also fatally broken.
 
-
 The library implements immutability, optional non-resizability, and a "trust" flag. This trust flag is interesting, and suggests that applying any arbitrary sequence of <tt>'''safestr_'''</tt><nowiki>* function calls on any set of trusted strings will result in a trusted string. </nowiki>It seems to me, however, that if one wanted to implement a trusted string semantic, one might do so by actually creating a different '''''type''''' and only implement the subset of string functions that are deemed safe (i.e., user input would be excluded, for example.) This, in essence, would allow the compiler to enforce trust propagation at compile time rather than run time. Non-resizability is also interesting, however, it seems marginal (i.e., to want a string that cannot be resized, yet can be modified and yet where a fixed sized buffer is undesirable.)
 
-
-Libsrt
-
+==== Libsrt ====
 
 This is a length based string library based on a slightly different strategy. The string contents are appended to the end of the header directly so strings only require a single allocation. However, whenever a reallocation occurs, the header is replicated and the base pointer for the string is changed. That means references to the string are only valid so long as they are not resized after any such reference is cached. The internal structure maintains a lot some state used to accelerate Unicode manipulation. This makes sustainable usage of the library essentially opaque. This also creates a bottleneck for whatever extensions to the library one desires (write all extensions on top of the base library, put in a request to the author, or dedicate an expert to learn the internals of the library). The library is committed to Unicode representation of its string data, and therefore cannot be used as a generic buffer library.
 
-
-SDS
-
+==== SDS ====
 
 Sds uses a strategy very similar to Libsrt. However, it uses some dynamic headers to decrease the overhead for very small strings. This requires an extra switch statement for access to each string attribute. The source code appears to use gcc/clang extensions, and thus it is not portable.
 
