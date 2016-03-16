@@ -4,7 +4,6 @@ The Better String Library is an attempt to provide improved string processing fu
 === Motivation ===
 The standard C string library has serious safety and performance problems:
 
-
 # Its use of a <tt>''''\0''''</tt> terminator means knowing a string's length is ''O(n)'' when it could be ''O(1)''.
 # It imposes an interpretation for the character value <tt>''''\0''''</tt>.
 # <tt>'''gets()'''</tt> always exposes the application to a buffer overflow.
@@ -576,7 +575,7 @@ The <tt>'''bstring'''</tt> library has more overhead versus straight char buffer
 # What would be the performance loss of trying to write this management code in one's own application?
 # Since the <tt>'''bstring'''</tt> library source code is given, a sufficiently powerful modern inlining globally optimizing compiler can remove function call overhead.
 
-Since the data type is exposed, a developer can replace any unsatisfactory function with their own inline implementation. And that is besides the main point of what the better string library is mainly meant to provide. Any overhead lost has to be compared against the value of the safe abstraction for coupling memory management and string functionality.
+Since the data type is exposed, a developer can replace any unsatisfactory function with their own inline implementation. And that is beside the main point of what the better string library is mainly meant to provide. Any overhead lost has to be compared against the value of the safe abstraction for coupling memory management and string functionality.
 
 
 Performance of the C interface
@@ -683,7 +682,7 @@ The <tt>'''bgets'''</tt>, <tt>'''bread'''</tt> and <tt>'''bStream'''</tt> functi
 Use of int's for sizes
 
 
-This is just a recognition that 16bit platforms with requirements for strings that are larger than 32K and 32bit+ platforms with requirements for strings that are larger than 2GB are pretty marginal. The main focus is for 32bit platforms, and emerging 64bit platforms with reasonable < 2GB string requirements. Using <tt>'''int'''</tt>s allows for negative values which has meaning internally to Bstrlib.
+This is just a recognition that 16bit platforms with requirements for strings that are larger than 32K and 32bit+ platforms with requirements for strings that are larger than 2GB are pretty marginal. The main focus is on 32bit platforms and emerging 64bit platforms with reasonable < 2GB string requirements. Using <tt>'''int'''</tt>s allows for negative values which has meaning internally to Bstrlib.
 
 
 Semantic consideration
@@ -719,7 +718,7 @@ An example definition might include:
 
 which might help contextualize heap entries in a debugging environment.
 
-The <tt>'''NULL'''</tt> parameter and sanity checking of <tt>'''bstring'''</tt>s is part of the Bstrlib API, and thus Bstrlib itself does not present any different modes which would correspond to "Debug" or "Release" modes. Bstrlib always contains mechanisms which one might think of as debugging features, but retains the performance and small memory footprint one would normally associate with release mode code.
+The <tt>'''NULL'''</tt> parameter and sanity checking of <tt>'''bstring'''</tt>s is part of the Bstrlib API, and thus Bstrlib itself does not present any different modes which would correspond to "Debug" or "Release" modes. Bstrlib always contains mechanisms which one might think of as debugging features but retains the performance and small memory footprint one would normally associate with release mode code.
 
 Integration Microsoft's Visual Studio debugger
 
@@ -737,7 +736,7 @@ and in Visual Studio .NET 2003 its located here:
 
      C:\Program Files\Microsoft Visual Studio .NET 2003\Common7\Packages\Debugger
 
-This will improve the ability of debugging with Bstrlib under Visual Studio.
+This will improve the ability to debug with Bstrlib under Visual Studio.
 
 Security
 
@@ -798,9 +797,9 @@ The more recent ANSI C standards have specified the required inclusion of a <tt>
 
 3. The Bstrlib function names are not unique in the first 6 characters. This is only an issue for older C compiler environments which do not store more than 6 characters for function names.
 
-4. The <tt>'''bsafe'''</tt> module defines macros and function names which are part of the C library. This simply overrides the definition as expected on all platforms tested, however it is not sanctioned by the ANSI standard. This module is clearly optional and should be omitted on platforms which disallow its undefined semantics.
+4. The <tt>'''bsafe'''</tt> module defines macros and function names which are part of the C library. This simply overrides the definition as expected on all platforms tested, however, it is not sanctioned by the ANSI standard. This module is clearly optional and should be omitted on platforms which disallow its undefined semantics.
 
-In practice the real issue is that some compilers in some modes of operation can/will inline these standard library functions on a module by module basis as they appear in each. The linker will thus have no opportunity to override the implementation of these functions for those cases. This can lead to inconsistent behavior of the <tt>'''bsafe'''</tt> module on different platforms and compilers.
+In practice, the real issue is that some compilers in some modes of operation can/will inline these standard library functions on a module by module basis as they appear in each. The linker will thus have no opportunity to override the implementation of these functions for those cases. This can lead to inconsistent behavior of the <tt>'''bsafe'''</tt> module on different platforms and compilers.
 
 === Comparisons with alternative string libraries ===
 
@@ -816,11 +815,11 @@ Although developed independently, <tt>'''CBString'''</tt>s have very similar fun
 
 ** A single contiguous block of data can be cut into read-only pieces by simply creating headers, without allocating additional memory to create reference copies of each of these sub-strings.
 
-** In this way, using <tt>'''bstring'''</tt>s in a totally abstracted way becomes a choice rather than an imposition. Further this choice can be made differently at different layers of applications that use it.<br/> 
+** In this way, using <tt>'''bstring'''</tt>s in a totally abstracted way becomes a choice rather than an imposition. Further, this choice can be made differently at different layers of applications that use it.<br/> 
 
 # Static declaration support precludes the need for constructor invocation.
 
-** Allows for static declarations of constant strings that has no additional constructor overhead.
+** Allows for static declarations of constant strings without additional constructor overhead.
 
 # Bstrlib is not attached to another library.
 
@@ -840,7 +839,7 @@ Bstrlib's international support is oriented around just handling UTF-8. <tt>'''C
 
 <tt>'''CString'''</tt>s also use built-in mechanisms for ensuring thread safety under all situations. While this makes writing thread safe code that much easier, this built-in safety feature has a price – the inner loops of each <tt>'''CString'''</tt> method runs in its own critical section (grabbing and releasing a light weight mutex on every operation.) The usual way to decrease the impact of a critical section performance penalty is to amortize more operations per critical section. But since the implementation of <tt>'''CString'''</tt>s is fixed as a one critical section per-operation cost, there is no way to leverage this common performance enhancing idea.
 
-The search facilities in Bstrlib are comparable to those in MFC's <tt>'''CString'''</tt> class, though it is missing locale specific collation. But because Bstrlib is interoperable with C's char buffers, it will allow programmers to write their own string searching mechanism (such as Boyer-Moore), or be able to choose from a variety of available existing string searching libraries (such as those for regular expressions) without difficulty.
+The search facilities in Bstrlib are comparable to those in MFC's <tt>'''CString'''</tt> class, though it is missing locale-specific collation. But because Bstrlib is interoperable with C's char buffers, it will allow programmers to write their own string searching mechanism (such as Boyer-Moore), or be able to choose from a variety of available existing string searching libraries (such as those for regular expressions) without difficulty.
 
 Microsoft used a very non-ANSI conforming trick in its implementation to allow <tt>'''printf()'''</tt> to use the <tt>'''"%s"'''</tt> specifier to output a <tt>'''CString'''</tt> correctly. This can be convenient, but it is inherently not portable. <tt>'''CBString'''</tt> requires an explicit cast, while bstring requires the data member to be dereferenced. Microsoft's own documentation recommends casting, instead of relying on this feature.
 
@@ -950,7 +949,7 @@ In the article that describes this proposal, it is claimed that it fairly closel
 | style="border:none;padding:0.0382in;"| None
 
 |}
-Its pretty clear that the semantic mapping from C strings to Bstrlib is fairly straightforward, and that in general semantic capabilities are the same or superior in Bstrlib. On the other hand the Managed String Library is either missing semantics or changes things fairly significantly.
+It's pretty clear that the semantic mapping from C strings to Bstrlib is fairly straightforward, and that in general semantic capabilities are the same or superior in Bstrlib. On the other hand, the Managed String Library is either missing semantics or changes things fairly significantly.
 
 
 Annexia's c2lib library
@@ -980,11 +979,11 @@ http://www.canonical.org/~kragen/stralloc.html or here:
 http://cr.yp.to/lib/stralloc.html
 
 
-# Library is very very minimal. A little too minimal.
+# Library is very minimal. A little too minimal.
 # Untargetted source parameters are not declared const.
 # Slightly different expected emphasis (like <tt>'''_cats'''</tt> function which takes an ordinary C string char buffer as a parameter.) Its clear that the remainder of the C string library is still required to perform more useful string operations.
 
-The struct declaration for their string header is essentially the same as that for <tt>'''bstring'''</tt>. But its clear that this was a quickly written hack whose goals are clearly a subset of what Bstrlib supplies. For anyone who is served by stralloc, Bstrlib is complete substitute that just adds more functionality.
+The struct declaration for their string header is essentially the same as that for <tt>'''bstring'''</tt>. But it's clear that this was a quickly written hack whose goals are clearly a subset of what Bstrlib supplies. For anyone who is served by stralloc, Bstrlib is a complete substitute that just adds more functionality.
 
 
 stralloc actually uses the interesting policy that a <tt>'''NULL'''</tt> data pointer indicates an empty string. In this way, non-static empty strings can be declared without construction. This advantage is minimal, since static empty <tt>'''bstring'''</tt>s can be declared inline without construction, and if the string needs to be written to it should be constructed from an empty string (or its first initializer) in any event.
@@ -1024,7 +1023,7 @@ The implementation has an extreme emphasis on performance for nontrivial actions
 The learning curve for Vstr is very steep, and it doesn't come with any obvious way to build for Windows or other platforms without gnu tools. At least one mechanism (the iterator) introduces a new undefined scenario (writing to a Vstr while iterating through it.) Vstr has a very large footprint, and is very ambitious in its total functionality. Vstr has no C++ API.
 
 
-Vstr usage requires context initialization via <tt>'''vstr_init()'''</tt> which must be run in a thread-local context. Given the totally reference based architecture this means that sharing Vstrings across threads is not well defined, or at least not safe from race conditions. This API is clearly geared to the older standard of <tt>'''fork()'''</tt> style multitasking in UNIX, and is not safely transportable to modern shared memory multithreading available in Linux and Windows. There is no portable external solution making the library thread safe (since it requires a mutex around each Vstr context – not each string.)
+Vstr usage requires context initialization via <tt>'''vstr_init()'''</tt> which must be run in a thread-local context. Given the totally reference based architecture this means that sharing Vstrings across threads is not well-defined, or at least not safe from race conditions. This API is clearly geared to the older standard of <tt>'''fork()'''</tt> style multitasking in UNIX, and is not safely transportable to modern shared memory multithreading available in Linux and Windows. There is no portable external solution making the library thread safe (since it requires a mutex around each Vstr context – not each string.)
 
 
 In the documentation for this library, a big deal is made of its self hosted <tt>'''s'''</tt>(<tt>'''n'''</tt>)<tt>'''printf'''</tt>-like function. This is an issue for older compilers that don't include vsnprintf(), but also an issue because Vstr has a slow conversion to <tt>''''\0''''</tt> terminated <tt>'''char&nbsp;*'''</tt> mechanism. That is to say, using <tt>'''"%s"'''</tt> to format data that originates from Vstr would be slow without some sort of native function to do so. Bstrlib sidesteps the issue by relying on what <tt>'''snprintf'''</tt>-like functionality does exist and having a high performance conversion to a <tt>'''char&nbsp;*'''</tt> compatible string so that <tt>'''"%s"'''</tt> can be used directly.
@@ -1116,10 +1115,7 @@ The goals of libclc and Bstrlib are clearly quite different.
 
 
 fireString
-
-
 http://firestuff.org/
-
 
 # Uses standard <tt>'''char *'''</tt> buffer, and adopts C 99's usage of "<tt>'''restrict'''</tt>" to pass the responsibility to guard against aliasing to the programmer.
 # Mixes <tt>'''char *'''</tt> and length wrapped buffers (<tt>'''estr'''</tt>) functions, doubling the API size, with safety limited to only half of the functions.
@@ -1128,7 +1124,6 @@ Firestring was originally just a wrapper of <tt>'''char *'''</tt> functionality 
 
 
 Safe C String Library
-
 
 A library written for the purpose of increasing safety and power to C's string handling capabilities.
 
@@ -1169,38 +1164,36 @@ Sds uses a strategy very similar to Libsrt. However, it uses some dynamic header
 
 
 === Examples ===
+
 Dumping a line numbered file:
 
+     FILE * fp;
+     int i, ret;
+     struct bstrList * lines;
+     struct tagbstring prefix = bsStatic ("-> ");
 
-     '''FILE * fp;'''
-     '''int i, ret;'''
-     '''struct bstrList * lines;'''
-     '''struct tagbstring prefix = bsStatic ("-> ");'''
-
-     '''if (NULL != (fp = fopen ("bstrlib.txt", "rb"))) {'''
-         '''bstring b = bread ((bNread) fread, fp);'''
-         '''fclose (fp);'''
-         '''if (NULL != (lines = bsplit (b, '\n'))) {'''
-             '''for (i=0; i < lines->qty<nowiki>; i++) {</nowiki>'''
-                 '''binsert (lines->entry[i], 0, &prefix, '?');'''
-                 '''printf ("%04d: %s\n", i, bdatae (lines->entry[i],'''
-                                                  '''"NULL"));'''
-             '''}'''
-             '''bstrListDestroy (lines);'''
-         '''}'''
-         '''bdestroy (b);'''
-     '''}'''
+     if (NULL != (fp = fopen ("bstrlib.txt", "rb"))) {
+         bstring b = bread ((bNread) fread, fp);
+         fclose (fp);
+         if (NULL != (lines = bsplit (b, '\n'))) {
+             for (i=0; i < lines->qty<nowiki>; i++) {</nowiki>
+                 binsert (lines->entry[i], 0, &prefix, '?');
+                 printf ("%04d: %s\n", i, bdatae (lines->entry[i], NULL"));
+             }
+             bstrListDestroy (lines);
+         }
+         bdestroy (b);
+     }
 
 For numerous other examples, see <tt>'''bstraux.c'''</tt>, <tt>'''bstraux.h'''</tt> and the example archive.
 
-
 === License ===
+
 The Better String Library is available under either the BSD license (see the accompanying <tt>'''license.txt'''</tt>) or the Gnu Public License version 2 (see the accompanying <tt>'''gpl.txt'''</tt>) at the option of the user.
 
-
 === Acknowledgments ===
-The following individuals have made significant contributions to the design and testing of the Better String Library:
 
+The following individuals have made significant contributions to the design and testing of the Better String Library:
 
 Bjorn Augestad
 
@@ -1231,7 +1224,5 @@ Mike Steinert
 Richard A. Smith
 
 Simon Ekstrom
-
 Wayne Scott
-
 Zed A. Shaw
