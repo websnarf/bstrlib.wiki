@@ -837,7 +837,7 @@ Interestingly, although Microsoft did implement <tt>'''mid$()'''</tt>, <tt>'''le
 
 Bstrlib's international support is oriented around just handling UTF-8. <tt>'''CString'''</tt> essentially supports the UCS-2 version of Unicode via <tt>'''widechar_t'''</tt> as an application-wide compile time switch. This is platform specific, and basically not portable.
 
-<tt>'''CString'''</tt>s also use built-in mechanisms for ensuring thread safety under all situations. While this makes writing thread safe code that much easier, this built-in safety feature has a price – the inner loops of each <tt>'''CString'''</tt> method runs in its own critical section (grabbing and releasing a light weight mutex on every operation.) The usual way to decrease the impact of a critical section performance penalty is to amortize more operations per critical section. But since the implementation of <tt>'''CString'''</tt>s is fixed as a one critical section per-operation cost, there is no way to leverage this common performance enhancing idea.
+<tt>'''CString'''</tt>s also use built-in mechanisms for ensuring thread safety under all situations. While this makes writing thread-safe code that much easier, this built-in safety feature has a price – the inner loops of each <tt>'''CString'''</tt> method runs in its own critical section (grabbing and releasing a light weight mutex on every operation.) The usual way to decrease the impact of a critical section performance penalty is to amortize more operations per critical section. But since the implementation of <tt>'''CString'''</tt>s is fixed as a one critical section per-operation cost, there is no way to leverage this common performance enhancing idea.
 
 The search facilities in Bstrlib are comparable to those in MFC's <tt>'''CString'''</tt> class, though it is missing locale-specific collation. But because Bstrlib is interoperable with C's char buffers, it will allow programmers to write their own string searching mechanism (such as Boyer-Moore), or be able to choose from a variety of available existing string searching libraries (such as those for regular expressions) without difficulty.
 
@@ -1125,7 +1125,7 @@ Firestring was originally just a wrapper of <tt>'''char *'''</tt> functionality 
 
 Safe C String Library
 
-A library written for the purpose of increasing safety and power to C's string handling capabilities.
+This library was written for the purpose of increasing safety and power to C's string handling capabilities.
 
 http://www.zork.org/safestr/safestr.html
 
@@ -1224,5 +1224,7 @@ Mike Steinert
 Richard A. Smith
 
 Simon Ekstrom
+
 Wayne Scott
+
 Zed A. Shaw
