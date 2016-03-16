@@ -404,3 +404,901 @@ Other files that are included in this archive are:
 | style="border-top:none;border-bottom:0.05pt solid #cccccc;border-left:0.05pt solid #cccccc;border-right:0.05pt solid #cccccc;padding:0.0382in;"| Text based documentation
 |}
 |}
+
+=== The bstest module ===
+The bstest module is just a unit test for the Bstrlib module. For correct implementations of Bstrlib, it should execute with 0 failures being reported. This test should be utilized if modifications/customizations to Bstrlib have been performed. It tests each core Bstrlib function with <tt>'''bstring'''</tt>s of every mode (read-only, <tt>'''NULL'''</tt>, static and mutable) and ensures that the expected semantics are observed (including results that should indicate an error). It also tests for aliasing support. Passing bstest is a necessary but not a sufficient condition for ensuring the correctness of the <tt>'''bstrlib'''</tt> module.
+
+
+=== The test module ===
+The test module is just a unit test for the <tt>'''bstrwrap'''</tt> module. For correct implementations of <tt>'''bstrwrap'''</tt>, it should execute with 0 failures being reported. This test should be utilized if modifications/customizations to <tt>'''bstrwrap'''</tt> have been performed. It tests each core <tt>'''bstrwrap'''</tt> function with <tt>'''CBString'''</tt>s write protected or not and ensures that the expected semantics are observed (including expected exceptions.) Note that exceptions cannot be disabled to run this test. Passing test is a necessary but not a sufficient condition for ensuring the correctness of the <tt>'''bstrwrap'''</tt> module.
+
+
+=== Using Bstring and CBString as an alternative to the C library ===
+First let us give a table of C library functions and the alternative <tt>'''bstring'''</tt> functions and <tt>'''CBString'''</tt> methods that should be used instead of them.
+
+
+
+{| style="border-spacing:0;"
+| style="border:0.05pt solid #000000;padding:0.0382in;"| 
+{| style="border-spacing:0;"
+| style="border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.0382in;"| C-library
+| style="border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.0382in;"| <tt>'''bstring'''</tt> alternative
+| style="border:0.05pt solid #000000;padding:0.0382in;"| <tt>'''CBString'''</tt> alternative
+
+|}
+
+
+|-
+| style="border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:0.05pt solid #000000;padding:0.0382in;"| 
+{| style="border-spacing:0;"
+| style="background-color:#ff0000;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.0382in;"|  '''gets'''
+| style="background-color:#ccffcc;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.0382in;"|  '''bgets'''
+| style="background-color:#ccffcc;border:0.05pt solid #000000;padding:0.0382in;"|  '''::gets'''
+
+|-
+| style="background-color:#ffcc99;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.0382in;"|  '''strcpy'''
+| style="background-color:#ccffcc;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.0382in;"|  '''bassign'''
+| style="background-color:#ccffcc;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:0.05pt solid #000000;padding:0.0382in;"|  '''<nowiki>= operator</nowiki>'''
+
+|-
+| style="background-color:#ffcc99;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.0382in;"|  '''strncpy'''
+| style="background-color:#ccffcc;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.0382in;"|  '''bassignmidstr'''
+| style="background-color:#ccffcc;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:0.05pt solid #000000;padding:0.0382in;"|  '''::midstr'''
+
+|-
+| style="background-color:#ffcc99;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.0382in;"|  '''strcat'''
+| style="background-color:#ccffcc;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.0382in;"|  '''bconcat'''
+| style="background-color:#ccffcc;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:0.05pt solid #000000;padding:0.0382in;"|  '''+= operator'''
+
+|-
+| style="background-color:#ffcc99;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.0382in;"|  '''strncat'''
+| style="background-color:#ccffcc;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.0382in;"|  '''bconcat + btrunc'''
+| style="background-color:#ccffcc;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:0.05pt solid #000000;padding:0.0382in;"|  '''+= operator + ::trunc'''
+
+|-
+| style="background-color:#ff8080;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.0382in;"|  '''strtok'''
+| style="background-color:#ccffcc;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.0382in;"|  '''bsplit, bsplits'''
+| style="background-color:#ccffcc;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:0.05pt solid #000000;padding:0.0382in;"|  '''::split'''
+
+|-
+| style="background-color:#ffcc99;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.0382in;"|  '''sprintf'''
+| style="background-color:#ffffcc;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.0382in;"|  '''b(assign)format'''
+| style="background-color:#ffffcc;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:0.05pt solid #000000;padding:0.0382in;"|  '''::format'''
+
+|-
+| style="background-color:#ffcc99;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.0382in;"|  '''snprintf'''
+| style="background-color:#ffffcc;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.0382in;"|  '''b(assign)format + btrunc'''
+| style="background-color:#ffffcc;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:0.05pt solid #000000;padding:0.0382in;"|  '''::format+::trunc'''
+
+|-
+| style="background-color:#ffcc99;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.0382in;"|  '''vsprintf'''
+| style="background-color:#ffffcc;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.0382in;"|  '''bvformata'''
+| style="background-color:#ffffcc;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:0.05pt solid #000000;padding:0.0382in;"|  '''bvformata'''
+
+|-
+| style="background-color:#ffcc99;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.0382in;"|  '''vsnprintf'''
+| style="background-color:#ffffcc;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.0382in;"|  '''bvformata + btrunc'''
+| style="background-color:#ffffcc;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:0.05pt solid #000000;padding:0.0382in;"|  '''bvformata + btrunc'''
+
+|-
+| style="background-color:#ffcc99;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.0382in;"|  '''vfprintf'''
+| style="background-color:#ffffcc;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.0382in;"|  '''bvformata + fputs'''
+| style="background-color:#ffffcc;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:0.05pt solid #000000;padding:0.0382in;"|  '''bvformata + fputs'''
+
+|-
+| style="background-color:#ffffcc;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.0382in;"|  '''strcmp'''
+| style="background-color:#ccffcc;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.0382in;"|  '''biseq, bstrcmp'''
+| style="background-color:#ccffcc;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:0.05pt solid #000000;padding:0.0382in;"| comparison operators
+
+|-
+| style="background-color:#ffffcc;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.0382in;"|  '''strncmp'''
+| style="background-color:#ccffcc;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.0382in;"|  '''bstrncmp, memcmp'''
+| style="background-color:#ccffcc;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:0.05pt solid #000000;padding:0.0382in;"|  '''bstrncmp, memcmp'''
+
+|-
+| style="background-color:#ffffcc;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.0382in;"|  '''strlen'''
+| style="background-color:#ccffcc;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.0382in;"|  '''->slen, blength'''
+| style="background-color:#ccffcc;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:0.05pt solid #000000;padding:0.0382in;"|  '''::length'''
+
+|-
+| style="background-color:#ffffcc;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.0382in;"|  '''strdup'''
+| style="background-color:#ccffcc;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.0382in;"|  '''bstrcpy'''
+| style="background-color:#ccffcc;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:0.05pt solid #000000;padding:0.0382in;"| constructor
+
+|-
+| style="background-color:#ffffcc;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.0382in;"|  '''strset'''
+| style="background-color:#ccffcc;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.0382in;"|  '''bpattern'''
+| style="background-color:#ccffcc;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:0.05pt solid #000000;padding:0.0382in;"|  '''::fill'''
+
+|-
+| style="background-color:#ffffcc;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.0382in;"|  '''strstr'''
+| style="background-color:#ccffcc;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.0382in;"|  '''binstr'''
+| style="background-color:#ccffcc;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:0.05pt solid #000000;padding:0.0382in;"|  '''::find'''
+
+|-
+| style="background-color:#ffffcc;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.0382in;"|  '''strpbrk'''
+| style="background-color:#ccffcc;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.0382in;"|  '''binchr'''
+| style="background-color:#ccffcc;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:0.05pt solid #000000;padding:0.0382in;"|  '''::findchr'''
+
+|-
+| style="background-color:#ffffcc;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.0382in;"|  '''stricmp'''
+| style="background-color:#ccffcc;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.0382in;"|  '''bstricmp'''
+| style="background-color:#ccffcc;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:0.05pt solid #000000;padding:0.0382in;"|  '''bstricmp'''
+
+|-
+| style="background-color:#ffffcc;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.0382in;"|  '''strlwr'''
+| style="background-color:#ccffcc;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.0382in;"|  '''btolower'''
+| style="background-color:#ccffcc;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:0.05pt solid #000000;padding:0.0382in;"|  '''btolower'''
+
+|-
+| style="background-color:#ffffcc;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.0382in;"|  '''strupr'''
+| style="background-color:#ccffcc;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.0382in;"|  '''btoupper'''
+| style="background-color:#ccffcc;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:0.05pt solid #000000;padding:0.0382in;"|  '''btoupper'''
+
+|-
+| style="background-color:#ffffcc;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.0382in;"|  '''strchr'''
+| style="background-color:#ccffcc;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.0382in;"|  '''bstrchr'''
+| style="background-color:#ccffcc;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:0.05pt solid #000000;padding:0.0382in;"|  '''bstrchr'''
+
+|-
+| style="background-color:#ffffcc;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.0382in;"|  '''strspnp'''
+| style="background-color:#ccffcc;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.0382in;"|  '''strspn'''
+| style="background-color:#ccffcc;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:0.05pt solid #000000;padding:0.0382in;"|  '''strspn'''
+
+|-
+| style="background-color:#ff8080;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.0382in;"|  '''ungetc'''
+| style="background-color:#ccffcc;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.0382in;"|  '''bsunread'''
+| style="background-color:#ccffcc;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:0.05pt solid #000000;padding:0.0382in;"|  '''bsunread'''
+
+|}
+
+
+|}
+The top 9 C functions listed here are troublesome in that they impose memory management in the calling function. The <tt>'''bstring'''</tt> and <tt>'''CBString'''</tt> interfaces have built-in memory management, so there is far less code with far less potential for buffer overrun problems. <tt>'''strtok'''</tt> can only be reliably called as a "leaf" calculation, since it (quite bizarrely) maintains hidden internal state. And gets is well known to be broken no matter what. The Bstrlib alternatives do not suffer from those sorts of problems. The alternatives to <tt>'''strncat'''</tt> (<tt>'''bcatStatic'''</tt>, <tt>'''bcatblk'''</tt>, or just <tt>'''bconcat'''</tt>) have much higher performance.
+
+
+The alternatives to <tt>'''strspn'''</tt>, <tt>'''strcspn'''</tt>, <tt>'''strnset'''</tt>, <tt>'''strrev'''</tt>, <tt>'''printf'''</tt>, <tt>'''puts'''</tt>, <tt>'''fprintf'''</tt>, <tt>'''fputs'''</tt>, and <tt>'''memcmp'''</tt> are not implemented in the core, and it is recommended that they be used as is, if possible. Most Bstring (and CBstring) functions will automatically append the '\0' character to the character data buffer. So by simply accessing the data buffer directly, ordinary C string library functions can be called directly on them. Note that <tt>'''bstrcmp'''</tt> is not the same as <tt>'''memcmp'''</tt> in exactly the same way that <tt>'''strcmp'''</tt> is not the same as <tt>'''memcmp'''</tt>.
+
+
+If semantic equivalence is required, the <tt>'''fread'''</tt> and <tt>'''fgets'''</tt> functions should be used as is, but one should use the <tt>'''balloc()'''</tt> function to manage a <tt>'''bstring'''</tt> for to target buffer.
+
+
+These are odd ones because of the exact sizing of the buffer required. The <tt>'''bstring'''</tt> and <tt>'''CBString'''</tt> alternatives requires that the buffers are forced to hold at least the prescribed length, then just use <tt>'''fread'''</tt> or <tt>'''fgets'''</tt> directly. However, typically the automatic memory management of <tt>'''bstring'''</tt> and <tt>'''CBString'''</tt> will make the typical use of <tt>'''fgets'''</tt> and <tt>'''fread'''</tt> to read specifically sized strings unnecessary.
+
+
+=== Implementation Choices ===
+Overhead
+
+
+The <tt>'''bstring'''</tt> library has more overhead versus straight char buffers for most functions. This overhead is essentially just the memory management and string header allocation. This overhead usually only shows up for small string manipulations. The performance loss has to be considered in light of the following:
+
+
+# What would be the performance loss of trying to write this management code in one's own application?
+# Since the <tt>'''bstring'''</tt> library source code is given, a sufficiently powerful modern inlining globally optimizing compiler can remove function call overhead.
+
+Since the data type is exposed, a developer can replace any unsatisfactory function with their own inline implementation. And that is besides the main point of what the better string library is mainly meant to provide. Any overhead lost has to be compared against the value of the safe abstraction for coupling memory management and string functionality.
+
+
+Performance of the C interface
+
+
+The algorithms used have performance advantages versus the analogous C library functions. For example:
+
+
+# <tt>'''bfromcstr'''</tt>/<tt>'''blk2str'''</tt>/<tt>'''bstrcpy'''</tt> versus <tt>'''strcpy'''</tt>/<tt>'''strdup'''</tt>. By using <tt>'''memmove'''</tt> instead of <tt>'''strcpy'''</tt>, the break condition of the copy loop is based on an independent counter (that should be allocated in a register) rather than having to check the results of the load. Modern out-of-order executing CPUs can parallelize the final branch mis-predict penality with the loading of the source string. Some CPUs will also tend to have better built-in hardware support for counted memory moves than load-compare-store. (This is a minor, but non-zero gain.)
+# <tt>'''biseq'''</tt> versus <tt>'''strcmp'''</tt>. If the strings are unequal in length, <tt>'''bsiseq'''</tt> will return in ''O(1)'' time. If the strings are aliased, or have aliased data buffers, biseq will return in ''O(1)'' time. <tt>'''strcmp'''</tt> will always be ''O(k)'', where k is the length of the common prefix or the whole string if they are identical.
+# <tt>'''->slen'''</tt> versus <tt>'''strlen'''</tt>. <tt>'''->slen'''</tt> is obviously always ''O(1)'', while <tt>'''strlen'''</tt> is always ''O(n)'' where ''n'' is the length of the string.
+# <tt>'''bconcat'''</tt> versus <tt>'''strcat'''</tt>. Both rely on precomputing the length of the destination string argument, which will favor the <tt>'''bstring'''</tt> library. On iterated concatenations the performance difference can be enormous.
+# <tt>'''bsreadln'''</tt> versus <tt>'''fgets'''</tt>. The <tt>'''bsreadln'''</tt> function reads large blocks at a time from the given stream, then parses out lines from the buffers directly. Some C libraries will implement <tt>'''fgets'''</tt> as a loop over single <tt>'''fgetc'''</tt> calls. Testing indicates that the <tt>'''bsreadln'''</tt> approach can be several times faster for fast stream devices (such as a file that has been entirely cached.)
+# <tt>'''bsplits'''</tt>/<tt>'''bsplitscb'''</tt> versus <tt>'''strspn'''</tt>. Accelerators for the set of match characters are generated only once.
+# <tt>'''binstr'''</tt> versus <tt>'''strstr'''</tt>. The <tt>'''binstr'''</tt> implementation unrolls the loops to help reduce loop overhead. This will matter if the target string is long and source string is not found very early in the target string. With <tt>'''strstr'''</tt>, while it is possible to unroll the source contents, it is not possible to do so with the destination contents in a way that is effective because every destination character must be tested against <tt>''''\0''''</tt> before proceeding to the next character.
+# <tt>'''bReverse'''</tt> (from <tt>'''bstraux'''</tt>) versus <tt>'''strrev'''</tt>. The C function must find the end of the string first before swapping character pairs.
+# <tt>'''bstrrchr'''</tt> versus no comparable C function. Its not hard to write some C code to search for a character from the end going backwards. But there is no way to do this without computing the length of the string with <tt>'''strlen'''</tt>.
+
+Practical testing indicates that in general Bstrlib is never significantly slower than the C library for common operations, while very often having a performance advantage that ranges from significant to massive. Even for functions like <tt>'''b'''</tt>(<tt>'''n'''</tt>)<tt>'''inchr'''</tt> versus <tt>'''str'''</tt>(<tt>'''c'''</tt>)<tt>'''spn'''</tt> (where, in theory, there is no advantage for the Bstrlib architecture) the performance of Bstrlib is vastly superior to most tested C library implementations.
+
+
+Some of Bstrlib's extra functionality also lead to inevitable performance advantages over typical C solutions. For example, using the <tt>'''blk2tbstr'''</tt> macro, one can (in ''O(1)'' time) generate an internal sub-string by reference while not disturbing the original string. If disturbing the original string is not an option, typically, a comparable <tt>'''char&nbsp;*'''</tt> solution would have to make a copy of the sub-string to provide similar functionality. Another example is reverse character set scanning – the <tt>'''str'''</tt>(<tt>'''c'''</tt>)<tt>'''spn'''</tt> functions only scan in a forward direction which can complicate some parsing algorithms.
+
+
+Where high performance <tt>'''char&nbsp;*'''</tt> based algorithms are available, Bstrlib can still leverage them by accessing the <tt>'''->data'''</tt> field on <tt>'''bstring'''</tt>s. So realistically Bstrlib can never be significantly slower than any standard <tt>''''\0''''</tt> terminated <tt>'''char&nbsp;*'''</tt> based solutions.
+
+
+Performance of the C++ interface
+
+
+The C++ interface has been designed with an emphasis on abstraction and safety first. However, since it is substantially a wrapper for the C <tt>'''bstring'''</tt> functions, for longer strings the performance comments described in the "Performance of the C interface" section above still apply. Note that the (<tt>'''CBString&nbsp;*'''</tt>) type can be directly cast to a (<tt>'''bstring'''</tt>) type, and passed as parameters to the C functions (though a <tt>'''CBString'''</tt> must never be passed to <tt>'''bdestroy'''</tt>.)
+
+
+Probably the most controversial choice is performing full bounds checking on the <tt>'''[]'''</tt> operator. This decision was made because 1) the fast alternative of not bounds checking is still available by first casting the <tt>'''CBString'''</tt> to a (<tt>'''const char *'''</tt>) buffer or to a (<tt>'''struct tagbstring'''</tt>) then derefencing <tt>'''.data'''</tt> and 2) because the lack of bounds checking is seen as one of the main weaknesses of C/C++ versus other languages. This check being done on every access leads to individual character extraction being actually slower than other languages in this one respect (other language's compilers will normally dedicate more resources on hoisting or removing bounds checking as necessary) but otherwise bring C++ up to the level of other languages in terms of functionality.
+
+
+It is common for other C++ libraries to leverage the abstractions provided by C++ to use reference counting and "copy on write" policies. While these techniques can speed up some scenarios, they impose a problem with respect to thread safety. <tt>'''bstring'''</tt>s and <tt>'''CBString'''</tt>s can be properly protected with "per-object" mutexes, meaning that two Bstrlib calls can be made and execute simultaneously, so long as the <tt>'''bstring'''</tt>s and <tt>'''CBString'''</tt>s are distinct. With a reference count and alias before copy on write policy, global mutexes are required that prevent multiple calls to the strings library to execute simultaneously regardless of whether or not the strings represent the same string.
+
+
+One interesting trade off in <tt>'''CBString'''</tt> is that the default constructor is not trivial. I.e., it always prepares a ready to use memory buffer. The purpose is to ensure that there is a uniform internal composition for any functioning <tt>'''CBString'''</tt> that is compatible with <tt>'''bstring'''</tt>s. It also means that the other methods in the class are not forced to perform "late initialization" checks. In the end it means that construction of <tt>'''CBString'''</tt>s are slower than other comparable C++ string classes. Initial testing, however, indicates that <tt>'''CBString'''</tt> outperforms std::string and MFC's <tt>'''CString'''</tt>, for example, in all other operations. So to work around this weakness it is recommended that <tt>'''CBString'''</tt> declarations be pushed outside of inner loops.
+
+
+Practical testing indicates that with the exception of the caveats given above (constructors and safe index character manipulations) the C++ API for Bstrlib generally outperforms popular standard C++ string classes. Amongst the standard libraries and compilers, the quality of concatenation operations varies wildly and very little care has gone into search functions. Bstrlib dominates those performance benchmarks.
+
+
+Memory management
+
+
+The <tt>'''bstring'''</tt> functions which write and modify <tt>'''bstring'''</tt>s will automatically reallocate the backing memory for the char buffer whenever it is required to grow. The algorithm for resizing chosen is to snap up to sizes that are a power of two which are sufficient to hold the intended new size. Memory reallocation is not performed when the required size of the buffer is decreased. This behavior can be relied on, and is necessary to make the behavior of <tt>'''balloc'''</tt> deterministic. This trades off additional memory usage for decreasing the frequency for required reallocations:
+
+
+# For any <tt>'''bstring'''</tt> whose size never exceeds ''n'', its buffer is not ever reallocated more than ''log<sub>2</sub>(n)'' times for its lifetime.
+# For any <tt>'''bstring'''</tt> whose size never exceeds ''n'', its buffer is never more than ''2⋅(n+1)'' in length. (The extra characters beyond ''2⋅n'' are to allow for the implicit <tt>''''\0''''</tt> which is always added by the <tt>'''bstring'''</tt> modifying functions.)
+
+Decreasing the buffer size when the string decreases in size would violate <nowiki>#</nowiki>1 above and in real world case lead to pathological heap thrashing. Similarly, allocating more tightly than "least power of 2 greater than necessary" would lead to a violation of <nowiki>#1</nowiki> and have the same potential for heap thrashing.
+
+
+Property <nowiki>#</nowiki>2 needs emphasizing. Although the memory allocated is always a power of 2, for a <tt>'''bstring'''</tt> that grows linearly in size, its buffer memory also grows linearly, not exponentially. The reason is that the amount of extra space increases with each reallocation, which decreases the frequency of future reallocations.
+
+
+Obviously, given that <tt>'''bstring'''</tt> writing functions may reallocate the data buffer backing the target <tt>'''bstring'''</tt>, one should not attempt to cache the data buffer address and use it after such <tt>'''bstring'''</tt> functions have been called. This includes making reference <tt>'''struct tagbstring'''</tt>s which alias to a writable <tt>'''bstring'''</tt>.
+
+
+<tt>'''balloc'''</tt> or <tt>'''bfromcstralloc'''</tt> can be used to preallocate the minimum amount of space used for a given <tt>'''bstring'''</tt>. This will reduce even further the number of times the data portion is reallocated. If the length of the string is never more than one less than the memory length then there will be no further reallocations.
+
+
+Note that invoking the <tt>'''bwriteallow'''</tt> macro may increase the number of reallocs by one more than necessary for every call to <tt>'''bwriteallow'''</tt> interleaved with any <tt>'''bstring'''</tt> API which writes to this <tt>'''bstring'''</tt>.
+
+
+The library does not use any mechanism for automatic clean up for the C API. Thus explicit clean up via calls to <tt>'''bdestroy()'''</tt> are required to avoid memory leaks.
+
+
+Constant and static <tt>'''struct tagbstring'''</tt>s
+
+
+A <tt>'''struct&nbsp;tagbstring'''</tt> can be write protected from any Bstrlib function using the <tt>'''bwriteprotect'''</tt> macro. A write protected struct tagbstring can then be reset to being writable via the <tt>'''bwriteallow'''</tt> macro. There is, of course, no protection from attempts to directly access the <tt>'''bstring'''</tt> members. Modifying a <tt>'''bstring'''</tt> which is write protected by direct access has undefined behavior.
+
+
+Static <tt>'''struct&nbsp;tagbstring'''</tt>s can be declared via the <tt>'''bsStatic'''</tt> macro. They are considered permanently unwritable. Such <tt>'''struct&nbsp;tagbstring'''</tt>s are declared such that attempts to write to it are not well defined. Invoking either <tt>'''bwriteallow'''</tt> or <tt>'''bwriteprotect'''</tt> on static <tt>'''struct&nbsp;tagbstring'''</tt>s has no effect.
+
+
+<tt>'''struct tagbstring'''</tt>s initialized via <tt>'''btfromcstr'''</tt> or <tt>'''blk2tbstr'''</tt> are protected by default but can be made writable via the <tt>'''bwriteallow'''</tt> macro. If <tt>'''bwriteallow'''</tt> is called on such <tt>'''struct&nbsp;tagbstring'''</tt>s, it is the programmer's responsibility to ensure that:
+
+
+# The buffer supplied was allocated from the heap.
+# <tt>'''bdestroy'''</tt> is not called on this <tt>'''struct tagbstring'''</tt> (unless the header itself has also been allocated from the heap.)
+# <tt>'''free'''</tt> is called on the buffer to reclaim its memory.
+
+<tt>'''bwriteallow'''</tt> and <tt>'''bwriteprotect'''</tt> can be invoked on ordinary <tt>'''bstring'''</tt>s (they have to be dereferenced with the (<tt>'''<nowiki>*</nowiki>'''</tt>) operator to get the levels of indirection correct) to give them write protection.
+
+
+Buffer declaration
+
+
+The memory buffer is actually declared "<tt>'''unsigned char *'''</tt>" instead of "<tt>'''char *'''</tt>". The reason for this is to trigger compiler warnings whenever uncasted char buffers are assigned to the data portion of a <tt>'''bstring'''</tt>. This will draw more diligent programmers into taking a second look at the code where they have carelessly left off the typically required cast.
+
+
+Function pointers
+
+
+The <tt>'''bgets'''</tt>, <tt>'''bread'''</tt> and <tt>'''bStream'''</tt> functions use function pointers to obtain strings from data streams. The function pointer declarations have been specifically chosen to be compatible with the <tt>'''fgetc'''</tt> and <tt>'''fread'''</tt> functions. While this may seem to be a convoluted way of implementing <tt>'''fgets'''</tt> and <tt>'''fread'''</tt> style functionality, it has been specifically designed this way to ensure that there is no dependency on a single narrowly defined set of device interfaces, such as just stream I/O. In the embedded world, its quite possible to have environments where such interfaces may not exist in the standard C library form. Furthermore, the generalization that this opens up allows for more sophisticated uses for these functions (performing an <tt>'''fgets-'''</tt>like function on a socket, for example.) By using function pointers, it also allows such abstract stream interfaces to be created using the <tt>'''bstring'''</tt> library itself while not creating a circular dependency.
+
+
+Use of int's for sizes
+
+
+This is just a recognition that 16bit platforms with requirements for strings that are larger than 32K and 32bit+ platforms with requirements for strings that are larger than 2GB are pretty marginal. The main focus is for 32bit platforms, and emerging 64bit platforms with reasonable < 2GB string requirements. Using <tt>'''int'''</tt>s allows for negative values which has meaning internally to Bstrlib.
+
+
+Semantic consideration
+
+
+Certain care needs to be taken when copying and aliasing <tt>'''bstring'''</tt>s. A <tt>'''bstring'''</tt> is essentially a pointer type which points to a multipart abstract data structure. Thus usage, and lifetime of <tt>'''bstring'''</tt>s have semantics that follow these considerations. For example:
+
+
+     '''bstring a, b;'''
+     '''struct tagbstring t;'''
+
+     '''a = bfromcstr("Hello"); /* Create bstring with "Hello" in it. */'''
+     '''b = a;                  /* Alias b to a.                      <nowiki>*/</nowiki>'''
+     '''t = *a;                 /* Alias to current contents of a     <nowiki>*/</nowiki>'''
+     '''bconcat (a, b);         /* Double a & b, t is now undefined.  <nowiki>*/</nowiki>'''
+     '''bdestroy (a);           /* Destroy the contents of a & b.     <nowiki>*/ </nowiki>'''    
+
+
+Variables of type bstring are really just references that point to real <tt>'''bstring'''</tt> objects. The equal operator (<tt>'''<nowiki>=</nowiki>'''</tt>) creates aliases, and the asterisk dereference operator (<tt>'''<nowiki>*</nowiki>'''</tt>) creates a kind of alias to the current instance (which is generally not useful for any purpose.) Using <tt>'''bstrcpy()'''</tt> is the correct way of creating duplicate instances. The ampersand operator (<tt>'''&'''</tt>) is useful for creating aliases to <tt>'''struct&nbsp;tagbstring'''</tt>s (remembering that constructed <tt>'''struct&nbsp;tagbstring'''</tt>s are not writable by default.)
+
+
+<tt>'''CBString'''</tt>s use complete copy semantics for the equal operator ('''<nowiki>=</nowiki>'''), and thus do not have these sorts of issues.
+
+
+Debugging
+
+
+'''bstring'''s have a simple, exposed definition and construction, and the library itself is open source. So most debugging is going to be fairly straight-forward. But the memory for '''bstring'''s come from the heap, which can often be corrupted indirectly, and it might not be obvious what has happened even from direct examination of the contents in a debugger or a core dump. There are some tools such as Purify, Insure++ and Electric Fence which can help solve such problems, however another common approach is to directly instrument the calls to <tt>'''malloc'''</tt>, <tt>'''realloc'''</tt>, <tt>'''calloc'''</tt>, <tt>'''free'''</tt>, <tt>'''memcpy'''</tt>, <tt>'''memmove'''</tt> and/or other calls by overriding them with macro definitions.
+
+
+Although the user could hack on the Bstrlib sources directly as necessary to perform such an instrumentation, Bstrlib comes with a built-in mechanism for doing this. By defining the macro <tt>'''BSTRLIB_MEMORY_DEBUG'''</tt> and providing an include file named <tt>'''memdbg.h'''</tt> this will force the core Bstrlib modules to attempt to include this file. In such a file, macros could be defined which overrides Bstrlib's useage of the C standard library.
+
+
+Rather than calling <tt>'''malloc'''</tt>, <tt>'''realloc'''</tt>, <tt>'''free'''</tt>, <tt>'''memcpy'''</tt> or <tt>'''memmove'''</tt> directly, Bstrlib emits the macros <tt>'''bstr__alloc'''</tt>, <tt>'''bstr__realloc'''</tt>, <tt>'''bstr__free'''</tt>, <tt>'''bstr__memcpy'''</tt> and <tt>'''bstr__memmove'''</tt> in their place respectively. By default these macros are simply assigned to be equivalent to their corresponding C standard library function call. However, if they are given earlier macro definitions (via the back door include file) they will not be given their default definition. In this way Bstrlib's interface to the standard library can be changed but without having to directly redefine or link standard library symbols (both of which are not strictly ANSI C compliant.)
+
+
+An example definition might include:
+
+
+<tt>'''<nowiki>#define bstr__alloc(sz) X_malloc ((sz), __LINE__, __FILE__)</nowiki>'''</tt>
+
+
+which might help contextualize heap entries in a debugging environment.
+
+
+The <tt>'''NULL'''</tt> parameter and sanity checking of <tt>'''bstring'''</tt>s is part of the Bstrlib API, and thus Bstrlib itself does not present any different modes which would correspond to "Debug" or "Release" modes. Bstrlib always contains mechanisms which one might think of as debugging features, but retains the performance and small memory footprint one would normally associate with release mode code.
+
+
+Integration Microsoft's Visual Studio debugger
+
+
+Microsoft's Visual Studio debugger has a capability of customizable mouse float over data type descriptions. This is accomplished by editing the AUTOEXP.DAT file to include the following:
+
+
+     '''<nowiki>; new for CBString</nowiki>'''
+     '''tagbstring =slen=<slen> mlen=<mlen> <data,st>'''
+     '''Bstrlib::CBStringList =count=<size()>'''
+
+
+In Visual C++ 6.0 this file is located in the directory:
+
+
+     '''C:\Program Files\Microsoft Visual Studio\Common\MSDev98\Bin'''
+
+
+and in Visual Studio .NET 2003 its located here:
+
+
+     '''C:\Program Files\Microsoft Visual Studio .NET 2003\Common7\Packages\Debugger'''
+
+
+This will improve the ability of debugging with Bstrlib under Visual Studio.
+
+
+Security
+
+
+Bstrlib does not come with explicit security features outside of its fairly comprehensive error detection, coupled with its strict semantic support. That is to say that certain common security problems, such as buffer overrun, constant overwrite, arbitrary truncation etc, are far less likely to happen inadvertently. Where it does help, Bstrlib maximizes its advantage by providing developers a simple adoption path that lets them leave less secure string mechanisms behind. The library will not leave developers wanting, so they will be less likely to add new code using a less secure string library to add functionality that might be missing from Bstrlib.
+
+
+That said there are a number of security ideas not addressed by Bstrlib:
+
+
+# Race condition exploitation (i.e., verifying a string's contents, then raising the privilege level and execute it as a shell command as two non-atomic steps) is well beyond the scope of what Bstrlib can provide. It should be noted that MFC's built-in string mutex actually does not solve this problem either – it just removes immediate data corruption as a possible outcome of such exploit attempts (it can be argued that this is worse, since it will leave no trace of the exploitation). In general race conditions have to be dealt with by careful design and implementation; it cannot be assisted by a string library.
+# Any kind of access control or security attributes to prevent usage in dangerous interfaces such as <tt>'''system()'''</tt>. Perl includes a "trust" attribute which can be endowed upon strings that are intended to be passed to such dangerous interfaces. However, Perl's solution reflects its own limitations – notably that it is not a strongly typed language. In the example code for Bstrlib, there is a module called <tt>'''taint.cpp'''</tt>. It demonstrates how to write a simple wrapper class for managing "untainted" or trusted strings using the type system to prevent questionable mixing of ordinary untrusted strings with untainted ones then passing them to dangerous interfaces. In this way the security correctness of the code reduces to auditing the direct usages of dangerous interfaces or promotions of tainted strings to untainted ones.
+# Encryption of string contents is way beyond the scope of Bstrlib. Maintaining encrypted string contents in the futile hopes of thwarting things like using system-level debuggers to examine sensitive string data is likely to be a wasted effort (imagine a debugger that runs at a higher level than a virtual processor where the application runs). For more standard encryption usages, since the <tt>'''bstring'''</tt> contents are simply binary blocks of data, this should pose no problem for usage with other standard encryption libraries.
+
+Compatibility
+
+
+The Better String Library is known to compile and function correctly with the following compilers:
+
+
+* Microsoft Visual C++
+* Watcom C/C++
+* Intel's C/C++ compiler (Windows)
+* The GNU C/C++ compiler (cygwin, Linux on PPC64, and Mac OS X)
+* Borland C
+* Turbo C
+
+Setting of configuration options should be unnecessary for these compilers (unless exceptions are being disabled or STLport has been added to WATCOM C/C++). Bstrlib has been developed with an emphasis on portability. As such porting it to other compilers should be straight forward. This package includes a porting guide (called <tt>'''porting.txt'''</tt>) which explains what issues may exist for porting Bstrlib to different compilers and environments.
+
+
+ANSI issues
+
+
+1. The function pointer types <tt>'''bNgetc'''</tt> and <tt>'''bNread'''</tt> have prototypes which are very similar to, but not exactly the same as <tt>'''fgetc'''</tt> and <tt>'''fread'''</tt> respectively. Basically the <tt>'''FILE&nbsp;*'''</tt> parameter is replaced by <tt>'''void&nbsp;*'''</tt>. The purpose of this was to allow one to create other functions with <tt>'''fgetc-'''</tt>like and <tt>'''fread-'''</tt>like semantics without being tied to ANSI C's file streaming mechanism. I.e., one could very easily adapt it to sockets, or simply reading a block of memory, or procedurally generated strings (for fractal generation, for example.)
+
+
+The problem is that invoking the functions <tt>'''(bNgetc)fgetc'''</tt> and <tt>'''(bNread)fread'''</tt> is not technically legal in ANSI C. The reason being that the compiler is only able to coerce the function pointers themselves into the target type, however are unable to perform any cast (implicit or otherwise) on the parameters passed once invoked. I.e., if internally <tt>'''void&nbsp;*'''</tt> and <tt>'''FILE&nbsp;*'''</tt> need some kind of mechanical coercion, the compiler will not properly perform this conversion and thus lead to undefined behavior. However, this is not an issue for any known contemporary platforms.
+
+
+To correctly work around this problem to the satisfaction of the ANSI limitations, one needs to create wrapper functions for <tt>'''fgets'''</tt> and/or <tt>'''fread'''</tt> with the prototypes of <tt>'''bNgetc'''</tt> and/or <tt>'''bNread'''</tt> respectively which performs no other action other than to explicitly cast the <tt>'''void&nbsp;*'''</tt> parameter to a <tt>'''FILE&nbsp;*'''</tt>, and simply pass the remaining parameters straight to the function pointer call.
+
+
+The wrappers themselves are trivial:
+
+
+     '''size_t freadWrap (void * buff, size_t esz, size_t eqty,'''
+                       '''void * parm) {'''
+         '''return fread (buff, esz, eqty, (FILE *) parm);'''
+     '''}'''
+
+     '''int fgetcWrap (void * parm) {'''
+         '''return fgetc ((FILE *) parm);'''
+     '''}'''
+
+
+These have not been supplied in <tt>'''bstrlib'''</tt> or <tt>'''bstraux'''</tt> to prevent unnecessary linking with file I/O functions.
+
+
+2. <tt>'''vsnprintf'''</tt> is not available on all compilers. Because of this, the <tt>'''bformat'''</tt> and <tt>'''bformata'''</tt> functions (and <tt>'''format'''</tt> and <tt>'''formata'''</tt> methods) are not guaranteed to work properly. For those compilers that don't have <tt>'''vsnprintf'''</tt>, the <tt>'''BSTRLIB_NOVSNP'''</tt> macro should be set before compiling <tt>'''bstrlib'''</tt>, and the format functions/method will be disabled.
+
+
+The more recent ANSI C standards have specified the required inclusion of a <tt>'''vsnprintf'''</tt> function.
+
+
+3. The Bstrlib function names are not unique in the first 6 characters. This is only an issue for older C compiler environments which do not store more than 6 characters for function names.
+
+
+4. The <tt>'''bsafe'''</tt> module defines macros and function names which are part of the C library. This simply overrides the definition as expected on all platforms tested, however it is not sanctioned by the ANSI standard. This module is clearly optional and should be omitted on platforms which disallow its undefined semantics.
+
+
+In practice the real issue is that some compilers in some modes of operation can/will inline these standard library functions on a module by module basis as they appear in each. The linker will thus have no opportunity to override the implementation of these functions for those cases. This can lead to inconsistent behavior of the <tt>'''bsafe'''</tt> module on different platforms and compilers.
+
+
+=== Comparisons with alternative string libraries ===
+Microsoft's CString class
+
+
+Although developed independently, <tt>'''CBString'''</tt>s have very similar functionality to Microsoft's <tt>'''CString'''</tt> class. However, Bstrlib has significant advantages over <tt>'''CString'''</tt>:
+
+
+# Bstrlib is a C-library as well as a C++ library.
+
+* 
+** Thus it is compatible with more programming environments and available to a wider population of programmers.<br/> 
+
+
+# The internal structure of a <tt>'''bstring'''</tt> is considered exposed.
+
+* 
+** A single contiguous block of data can be cut into read-only pieces by simply creating headers, without allocating additional memory to create reference copies of each of these sub-strings.
+
+* 
+** In this way, using <tt>'''bstring'''</tt>s in a totally abstracted way becomes a choice rather than an imposition. Further this choice can be made differently at different layers of applications that use it.<br/> 
+
+
+# Static declaration support precludes the need for constructor invocation.
+
+* 
+** Allows for static declarations of constant strings that has no additional constructor overhead.
+
+# Bstrlib is not attached to another library.
+
+* 
+** Bstrlib is designed to be easily plugged into any other library collection, without dependencies on other libraries or paradigms (such as "MFC".)
+
+Bstrlib also comes with a few additional functions that are not available in the <tt>'''CString'''</tt> class:
+
+
+*  '''bsetstr'''
+*  '''bsplit'''
+*  '''bread'''
+* <tt>'''breplace'''</tt> (this is different from <tt>'''CString::Replace()'''</tt>)
+* writable indexed characters (for example <tt>'''a[i]='x''''</tt>)
+
+Interestingly, although Microsoft did implement <tt>'''mid$()'''</tt>, <tt>'''left$()'''</tt> and <tt>'''right$()'''</tt> functional analogues (these are functions from GWBASIC) they seem to have forgotten that <tt>'''mid$()'''</tt> could be also used to ''write'' into the middle of a string. This functionality exists in Bstrlib with the <tt>'''bsetstr()'''</tt> and <tt>'''breplace()'''</tt> functions.
+
+
+Bstrlib's international support is oriented around just handling UTF-8. <tt>'''CString'''</tt> essentially supports the UCS-2 version of Unicode via <tt>'''widechar_t'''</tt> as an application-wide compile time switch. This is platform specific, and basically not portable.
+
+
+<tt>'''CString'''</tt>s also use built-in mechanisms for ensuring thread safety under all situations. While this makes writing thread safe code that much easier, this built-in safety feature has a price – the inner loops of each <tt>'''CString'''</tt> method runs in its own critical section (grabbing and releasing a light weight mutex on every operation.) The usual way to decrease the impact of a critical section performance penalty is to amortize more operations per critical section. But since the implementation of <tt>'''CString'''</tt>s is fixed as a one critical section per-operation cost, there is no way to leverage this common performance enhancing idea.
+
+
+The search facilities in Bstrlib are comparable to those in MFC's <tt>'''CString'''</tt> class, though it is missing locale specific collation. But because Bstrlib is interoperable with C's char buffers, it will allow programmers to write their own string searching mechanism (such as Boyer-Moore), or be able to choose from a variety of available existing string searching libraries (such as those for regular expressions) without difficulty.
+
+
+Microsoft used a very non-ANSI conforming trick in its implementation to allow <tt>'''printf()'''</tt> to use the <tt>'''"%s"'''</tt> specifier to output a <tt>'''CString'''</tt> correctly. This can be convenient, but it is inherently not portable. <tt>'''CBString'''</tt> requires an explicit cast, while bstring requires the data member to be dereferenced. Microsoft's own documentation recommends casting, instead of relying on this feature.
+
+
+C++'s std::string
+
+
+This is the C++ language's standard STL based string class.
+
+
+# There is no C implementation.
+# The <tt>'''[]'''</tt> operator is not bounds checked.
+# Missing a lot of useful functions like <tt>'''printf'''</tt>-like formatting.
+# Limited by STL's <tt>'''std::iostream'''</tt> which in turn is limited by <tt>'''ifstream'''</tt> which can only take input from files. (Compare to <tt>'''CBStream'''</tt>'s API which can take abstracted input.)
+# Extremely uneven performance across implementations.
+
+ISO C TR 24731
+
+
+Following the ISO C99 standard, Microsoft has proposed a group of C library extensions which are supposedly "safer and more secure". This proposal was adopted by the C11 standard.
+
+
+The proposal reveals itself to be very similar to Microsoft's "StrSafe" library. The functions are basically the same as other standard C library string functions except that destination parameters are paired with an additional length parameter of type <tt>'''rsize_t'''</tt>. <tt>'''rsize_t'''</tt> is the same as <tt>'''size_t'''</tt>, however, the range is checked to make sure its between <tt>'''1'''</tt> and <tt>'''RSIZE_MAX'''</tt>. Like Bstrlib, the functions perform a "parameter check". Unlike Bstrlib, when a parameter check fails, rather than simply outputting accumulated error statuses, they call a user settable global error function handler, and upon return of control performs no (additional) detrimental action. The proposal covers basic string functions as well as a few non-reenterable functions (<tt>'''asctime'''</tt>, <tt>'''ctime'''</tt>, and <tt>'''strtok'''</tt>).
+
+
+# Still based solely on <tt>'''char&nbsp;*'''</tt> buffers (and therefore <tt>'''strlen()'''</tt> and <tt>'''strcat()'''</tt> is still ''O(n)'', and there are no faster <tt>'''streq()'''</tt> comparison functions.)
+# No growable string semantics.
+# Requires manual buffer length synchronization in the source code.
+# No attempt to enhance functionality of the C library.
+# Introduces a new error scenario (strings exceeding <tt>'''RSIZE_MAX'''</tt> length).
+
+The hope is that by exposing the buffer length requirements there will be fewer buffer overrun errors. However, the error modes are really just transformed, rather than removed. The real problem of buffer overflows is that they all happen as a result of erroneous programming. So forcing programmers to manually deal with buffer limits, will make them more aware of the problem but doesn't remove the possibility of erroneous programming. So a programmer that erroneously mixes up the <tt>'''rsize_t'''</tt> parameters is no better off from a programmer that introduces potential buffer overflows through other more typical lapses. So at best this may reduce the rate of erroneous programming, rather than making any attempt at removing failure modes.
+
+
+The error handler can discriminate between types of failures, but does not take into account any call site context. So the problem is that the error is going to be manifest in a piece of code, but there is no pointer to that code. It would seem that passing in the call site <tt>'''__FILE__'''</tt>, <tt>'''__LINE__'''</tt> as parameters would be very useful, but the API clearly doesn't support such a thing (it would increase code bloat even more than the extra length parameter does, and would require macro tricks to implement).
+
+
+The Bstrlib C API takes the position that error handling needs to be done at the call site, and just tries to make it as painless as possible. Furthermore, error modes are removed by supporting auto-growing strings and aliasing. For capturing errors in more central code fragments, Bstrlib's C++ API uses exception handling extensively, which is superior to the leaf-only error handler approach.
+
+
+Managed String Library CERT proposal
+
+
+The main webpage for the managed string library: 
+
+http://www.cert.org/secure-coding/managedstring.html
+
+
+Robert Seacord at CERT has proposed a C string library that he calls the "Managed String Library" for C. Like Bstrlib, it introduces a new type which is called a managed string. The structure of a managed string (string_m) is like a <tt>'''struct tagbstring'''</tt> but missing the length field. This internal structure is considered opaque. The length is, like the C standard library, always computed on the fly by searching for a terminating NUL on every operation that requires it. So it suffers from every performance problem that the C standard library suffers from. Inter-operating with C string APIs (like <tt>'''printf'''</tt>, <tt>'''fopen'''</tt>, or anything else that takes a string parameter) requires copying to additionally allocating buffers that have to be manually freed – this makes this library probably slower and more cumbersome than any other string library in existence.
+
+
+The library gives a fully populated error status as the return value of every string function. The hope is to be able to diagnose all problems specifically from the return code alone. Comparing this to Bstrlib, which always returns one consistent error message, might make it seem that Bstrlib would be harder to debug; but this is not true. With Bstrlib, if an error occurs there is always enough information from just knowing there was an error and examining the parameters to deduce exactly what kind of error has happened. The managed string library thus gives up nested function calls while achieving little benefit, while Bstrlib does not.
+
+
+One interesting feature that "managed strings" has is the idea of data sanitation via character set white-listing. That is to say, a globally definable filter that makes any attempt to put invalid characters into strings lead to an error and not modify the string. The author gives the following example:
+
+
+     '''/*  create valid char set */'''
+     '''if (retValue = strcreate_m(&str1, "abc"))'''
+       '''fprintf(stderr, "Error %d from strcreate_m.\n", retValue);'''
+     '''if (retValue = setcharset(str1))'''
+       '''fprintf(stderr, "Error %d from  setcharset().\n", retValue);'''
+     '''if (retValue = strcreate_m(&str1, "aabbccabc"))'''
+       '''fprintf(stderr, "Error %d from strcreate_m.\n", retValue);'''
+     '''/* create string with invalid char set */'''
+     '''if (retValue = strcreate_m(&str1, "abbccdabc"))'''
+       '''fprintf(stderr, "Error %d from strcreate_m.\n", retValue);'''
+
+
+Which we can compare with a more Bstrlib way of doing things:
+
+
+     '''bstring bCreateWithFilter (const char * cstr,'''
+                                '''const_bstring filter) {'''
+       '''bstring b = bfromcstr (cstr);'''
+       '''if (BSTR_ERR != bninchr (b, filter) && NULL != b) {'''
+         '''fprintf (stderr, "Filter violation.\n");'''
+         '''bdestroy (b);'''
+         '''b = NULL;'''
+       '''}'''
+       '''return b;'''
+     '''}'''
+
+     '''struct tagbstring charFilter = bsStatic ("abc");'''
+     '''bstring str1 = bCreateWithFilter ("aabbccabc", &charFilter);'''
+     '''bstring str2 = bCreateWithFilter ("aabbccdabc", &charFilter);'''
+
+
+The first thing we should notice is that with the Bstrlib approach you can have different filters for different strings if necessary. Furthermore, selecting a char-set filter in the Managed String Library is uni-contextual. That is to say, there can only be one such filter active for the entire program, which means its usage is not well defined for intermediate library usage (a library that uses it will interfere with user code that uses it, and vice versa.) It is also likely to be poorly defined in multithreading environments.
+
+
+There is also a question as to whether the data sanitation filter is checked on every operation, or just on creation operations. Since the char-set can be set arbitrarily at run time, it might be set '''''after''''' some managed strings have been created. This would seem to imply that all functions should run this additional check every time if there is an attempt to enforce this. This would make things tremendously slow. On the other hand, if it is assumed that only creates and other operations that take <tt>'''char&nbsp;*'''</tt>'s as input need be checked because the char-set was only supposed to be called once at and before any other managed string was created, then one can see that its easy to cover Bstrlib with equivalent functionality via a few wrapper calls such as the example given above.
+
+
+And finally we have to question the value of sanitation in the first place. For example, for httpd servers, there is generally a requirement that the URLs parsed have some form that avoids undesirable translation to local file system filenames or resources. The problem is that the way URLs can be encoded, it must be completely parsed and translated to know if it is using certain invalid character combinations. That is to say, merely filtering each character one at a time is not necessarily the right way to ensure that a string has safe contents.
+
+
+In the article that describes this proposal, it is claimed that it fairly closely approximates the existing C API semantics. On this point we should compare this "closeness" with Bstrlib:
+
+
+
+{| style="border-spacing:0;"
+| style="border:none;padding:0.0382in;"| 
+| style="border:none;padding:0.0382in;"| Bstrlib
+| style="border:none;padding:0.0382in;"| Managed String Library
+
+|-
+| style="border:none;padding:0.0382in;"| Pointer arithmetic
+| style="border:none;padding:0.0382in;"| Segment arithmetic
+| style="border:none;padding:0.0382in;"| N/A
+
+|-
+| style="border:none;padding:0.0382in;"| Use with C std lib functions
+| style="border:none;padding:0.0382in;"| <tt>'''->data'''</tt> or <tt>'''bdata'''</tt>/<tt>'''bdatae'''</tt>
+| style="border:none;padding:0.0382in;"| <tt>'''getstr_m(x,'''</tt> *<tt>''')'''</tt> ... <tt>'''free(x)'''</tt>
+
+|-
+| style="border:none;padding:0.0382in;"| String literals
+| style="border:none;padding:0.0382in;"| <tt>'''bsStatic'''</tt>/<tt>'''bsStaticBlk'''</tt>
+| style="border:none;padding:0.0382in;"|  '''strcreate_m()'''
+
+|-
+| style="border:none;padding:0.0382in;"| Transparency
+| style="border:none;padding:0.0382in;"| Complete
+| style="border:none;padding:0.0382in;"| None
+
+|}
+Its pretty clear that the semantic mapping from C strings to Bstrlib is fairly straightforward, and that in general semantic capabilities are the same or superior in Bstrlib. On the other hand the Managed String Library is either missing semantics or changes things fairly significantly.
+
+
+Annexia's c2lib library
+
+
+This library is available at:
+
+http://www.annexia.org/freeware/c2lib
+
+
+# Still based solely on <tt>'''char&nbsp;*'''</tt> buffers (and therefore <tt>'''strlen()'''</tt> and <tt>'''strcat()'''</tt> is still ''O(n)'', and there are no faster <tt>'''streq()'''</tt> comparison functions.) Their suggestion that alternatives which wrap the string data type (such as <tt>'''bstring'''</tt> does) imposes a difficulty in inter-operating with the C language's ordinary C string library is not founded.
+# Introduction of memory (and vector?) abstractions imposes a learning curve, and some kind of memory usage policy that is outside of the strings themselves (and therefore must be maintained by the developer.)
+# The API is massive, and filled with all sorts of trivial (<tt>'''pjoin'''</tt>) and controversial (<tt>'''pmatch'''</tt> – regular expression are not sufficiently standardized, and there is a very large difference in performance between compiled and non-compiled, REs) functions. Bstrlib takes a decidedly minimal approach – none of the functionality in c2lib is difficult or challenging to implement on top of Bstrlib (except the regex stuff, which is going to be difficult, and controversial no matter what.)
+# Understanding why c2lib is the way it is pretty much requires a working knowledge of Perl. Bstrlib requires only knowledge of the C string library while providing just a very select few worthwhile extras.
+# It is attached to a lot of cruft like a matrix math library (that doesn't include any functions for getting the determinant, eigenvectors, eigenvalues, the matrix inverse, test for singularity, test for orthogonality, a grahm schmit orthogonlization, LU decomposition ... I mean why bother?)
+
+Convincing a development house to use c2lib is likely quite difficult. It introduces too much, while not being part of any kind of standards body. The code must therefore be trusted, or maintained by those that use it. While <tt>'''bstring'''</tt> offers nothing more on this front, since its so much smaller, covers far less in terms of scope, and will typically improve string performance, the barrier to usage should be much smaller.
+
+
+stralloc/qmail
+
+
+More information about this library can be found here:
+
+http://www.canonical.org/~kragen/stralloc.html or here:
+
+http://cr.yp.to/lib/stralloc.html
+
+
+# Library is very very minimal. A little too minimal.
+# Untargetted source parameters are not declared const.
+# Slightly different expected emphasis (like <tt>'''_cats'''</tt> function which takes an ordinary C string char buffer as a parameter.) Its clear that the remainder of the C string library is still required to perform more useful string operations.
+
+The struct declaration for their string header is essentially the same as that for <tt>'''bstring'''</tt>. But its clear that this was a quickly written hack whose goals are clearly a subset of what Bstrlib supplies. For anyone who is served by stralloc, Bstrlib is complete substitute that just adds more functionality.
+
+
+stralloc actually uses the interesting policy that a <tt>'''NULL'''</tt> data pointer indicates an empty string. In this way, non-static empty strings can be declared without construction. This advantage is minimal, since static empty <tt>'''bstring'''</tt>s can be declared inline without construction, and if the string needs to be written to it should be constructed from an empty string (or its first initializer) in any event.
+
+
+wxString class
+
+
+This is the string class used in the wxWindows project. A description of wxString can be found here:
+
+http://www.wxwindows.org/manuals/2.4.2/wx368.htm#wxstring
+
+
+This C++ library is similar to <tt>'''CBString'''</tt>. However, it is littered with trivial functions (<tt>'''IsAscii'''</tt>, <tt>'''UpperCase'''</tt>, <tt>'''RemoveLast'''</tt> etc.)
+
+
+# There is no C implementation.
+# The memory management strategy is to allocate a bounded fixed amount of additional space on each resize, meaning that it does not have the ''ln<sub>2</sub>(n)'' property that Bstrlib has (it will thrash very easily, cause massive fragmentation in common heap implementations, and can easily be a common source of performance problems).
+# The library uses a "copy on write" strategy, meaning that it has to deal with multithreading problems.
+
+Vstr
+
+
+This is a highly orthogonal C string library with an emphasis on networking/realtime programming. It can be found here:
+
+http://www.and.org/vstr/
+
+
+# The convoluted internal structure does not contain a <tt>''''\0''''</tt> <tt>'''char&nbsp;*'''</tt> compatible buffer, so interoperability with the C library a non-starter.
+# The API and implementation is very large (owing to its orthogonality) and can lead to difficulty in understanding its exact functionality.
+# An obvious dependency on gnu tools (confusing make configure step)
+# Uses a reference counting system, meaning that it is not likely to be thread safe.
+
+The implementation has an extreme emphasis on performance for nontrivial actions (adds, inserts and deletes are all constant or roughly ''O(#operations)'' time) following the "zero copy" principle. This trades off performance of trivial functions (character access, char buffer access/coercion, alias detection) which becomes significantly slower, as well as incremental accumulative costs for its searching/parsing functions. Whether or not Vstr wins any particular performance benchmark will depend a lot on the benchmark, but it should handily win on some, while losing dreadfully on others.
+
+
+The learning curve for Vstr is very steep, and it doesn't come with any obvious way to build for Windows or other platforms without gnu tools. At least one mechanism (the iterator) introduces a new undefined scenario (writing to a Vstr while iterating through it.) Vstr has a very large footprint, and is very ambitious in its total functionality. Vstr has no C++ API.
+
+
+Vstr usage requires context initialization via <tt>'''vstr_init()'''</tt> which must be run in a thread-local context. Given the totally reference based architecture this means that sharing Vstrings across threads is not well defined, or at least not safe from race conditions. This API is clearly geared to the older standard of <tt>'''fork()'''</tt> style multitasking in UNIX, and is not safely transportable to modern shared memory multithreading available in Linux and Windows. There is no portable external solution making the library thread safe (since it requires a mutex around each Vstr context – not each string.)
+
+
+In the documentation for this library, a big deal is made of its self hosted <tt>'''s'''</tt>(<tt>'''n'''</tt>)<tt>'''printf'''</tt>-like function. This is an issue for older compilers that don't include vsnprintf(), but also an issue because Vstr has a slow conversion to <tt>''''\0''''</tt> terminated <tt>'''char&nbsp;*'''</tt> mechanism. That is to say, using <tt>'''"%s"'''</tt> to format data that originates from Vstr would be slow without some sort of native function to do so. Bstrlib sidesteps the issue by relying on what <tt>'''snprintf'''</tt>-like functionality does exist and having a high performance conversion to a <tt>'''char&nbsp;*'''</tt> compatible string so that <tt>'''"%s"'''</tt> can be used directly.
+
+
+Str Library
+
+
+This is a fairly extensive string library, that includes full Unicode support and targeted at the goal of out performing MFC and STL. The architecture, similarly to MFC's <tt>'''CString'''</tt>s, is a copy on write reference counting mechanism.
+
+
+http://www.utilitycode.com/str/default.aspx
+
+
+# Commercial.
+# C++ only.
+
+This library, like Vstr, uses a ref counting system. There is only so deeply I can analyze it, since I don't have a license for it. However, performance improvements over MFC's and STL, doesn't seem like a sufficient reason to move your source base to it. For example, in the future, Microsoft may improve the performance <tt>'''CString'''</tt>.
+
+
+It should be pointed out that performance testing of Bstrlib has indicated that its relative performance advantage versus MFC's CString and STL's <tt>'''std::string'''</tt> is at least as high as that for the Str library.
+
+
+libmib astrings
+
+
+A handful of functional extensions to the C library that add dynamic string functionality.
+
+http://www.mibsoftware.com/libmib/astring/
+
+
+This package basically references strings through <tt>'''char&nbsp;**'''</tt> pointers and assumes they are pointing to the top of an allocated heap entry (or NULL, in which case memory will be newly allocated from the heap.) So its still up to user to mix and match the older C string functions with these functions whenever pointer arithmetic is used (i.e., there is no leveraging of the type system to assert semantic differences between references and base strings as Bstrlib does since no new types are introduced.) Unlike Bstrlib, exact string length meta data is not stored, thus requiring a <tt>'''strlen()'''</tt> call on '''''every''''' string writing operation. The library is very small, covering only a handful of C's functions.
+
+
+While this is better than nothing, it is clearly slower than even the standard C library, less safe and less functional than Bstrlib.
+
+
+To explain the advantage of using libmib, their website shows an example of how dangerous C code:
+
+
+     '''char buf[256];'''
+     '''char *pszExtraPath = ";/usr/local/bin";'''
+
+     '''strcpy(buf,getenv("PATH")); /* oops! could overrun! */'''
+     '''strcat(buf,pszExtraPath); /* Could overrun as well! */'''
+
+     '''printf("Checking...%s\n",buf); /* Some printfs overrun too! */'''
+
+is avoided using libmib:
+
+
+     '''char *pasz = 0;      /* Must initialize to 0 */'''
+     '''char *paszOut = 0;'''
+     '''char *pszExtraPath = ";/usr/local/bin";'''
+
+     '''if (!astrcpy(&pasz,getenv("PATH"))) /* malloc error */ exit(-1);'''
+     '''if (!astrcat(&pasz,pszExtraPath)) /* malloc error */ exit(-1);'''
+
+     '''/* Finally, a "limitless" printf! we can use */'''
+     '''asprintf(&paszOut,"Checking...%s\n",pasz);fputs(paszOut,stdout);'''
+
+     '''astrfree(&pasz); /* Can use free(pasz) also. */'''
+     '''astrfree(&paszOut);'''
+
+
+However, compare this to Bstrlib:
+
+
+     '''bstring b, out;'''
+
+     '''bcatcstr (b = bfromcstr (getenv ("PATH")), ";/usr/local/bin");'''
+     '''out = bformat ("Checking...%s\n", bdatae (b, "<Out of memory>"));'''
+     '''/* if (out && b) */ fputs (bdatae (out, "<Out of memory>"),
+                                stdout);'''
+     '''bdestroy (b);'''
+     '''bdestroy (out);'''
+
+
+Besides being shorter, we can see that error handling can be deferred right to the very end. Also, unlike the above two versions, if <tt>'''getenv()'''</tt> returns with NULL, the Bstrlib version will not exhibit undefined behavior. Initialization starts with the relevant content rather than an extra auto-initialization step.
+
+
+libclc
+
+
+An attempt to add to the standard C library with a number of common useful functions, including additional string functions.
+
+http://libclc.sourceforge.net/
+
+
+# Uses standard <tt>'''char *'''</tt> buffer, and adopts C 99's usage of "restrict" to pass the responsibility to guard against aliasing to the programmer.
+# Adds no safety or memory management whatsoever.
+# Most of the supplied string functions are completely trivial.
+
+The goals of libclc and Bstrlib are clearly quite different.
+
+
+fireString
+
+
+http://firestuff.org/
+
+
+# Uses standard <tt>'''char *'''</tt> buffer, and adopts C 99's usage of "<tt>'''restrict'''</tt>" to pass the responsibility to guard against aliasing to the programmer.
+# Mixes <tt>'''char *'''</tt> and length wrapped buffers (<tt>'''estr'''</tt>) functions, doubling the API size, with safety limited to only half of the functions.
+
+Firestring was originally just a wrapper of <tt>'''char *'''</tt> functionality with extra length parameters. However, it has been augmented with the inclusion of the <tt>'''estr'''</tt> type which has similar functionality to stralloc. But firestring does not nearly cover the functional scope of Bstrlib.
+
+
+Safe C String Library
+
+
+A library written for the purpose of increasing safety and power to C's string handling capabilities.
+
+http://www.zork.org/safestr/safestr.html
+
+
+# While the <tt>'''safestr_'''</tt><nowiki>* functions are safe in of themselves, inter-operating with </nowiki><tt>'''char *'''</tt> string has dangerous unsafe modes of operation.
+# The architecture of safestr's causes the base pointer to change. Thus, its not practical/safe to store a safestr in multiple locations if any single instance can be manipulated.
+# Dependent on an additional error handling library.
+# Uses reference counting, meaning that it is either not thread safe or slow and not portable.
+
+I think the idea of reallocating (and hence potentially changing) the base pointer is a serious design flaw that is fatal to this architecture. True safety is obtained by having automatic handling of all common scenarios without creating implicit constraints on the user.
+
+
+Because of its automatic temporary clean up system, it cannot use <tt>'''const'''</tt> semantics on input arguments. Interesting anomalies such as:
+
+
+     '''safestr_t s, t;'''
+     '''s = safestr_replace (t = SAFESTR_TEMP ("This is a test"),'''
+                          '''SAFESTR_TEMP (" "), SAFESTR_TEMP ("."));'''
+     '''/* t is now undefined. */'''
+
+
+are possible. If one defines a function which takes a <tt>'''safestr_t'''</tt> as a parameter, then the function would not know whether or not the <tt>'''safestr_t'''</tt> is defined after it passes it to a safestr library function. The author recommended method for working around this problem is to examine the attributes of the <tt>'''safestr_t'''</tt> within the function which is to modify any of its parameters and play games with its reference count. I think, therefore, that the whole <tt>'''SAFESTR_TEMP'''</tt> idea is also fatally broken.
+
+
+The library implements immutability, optional non-resizability, and a "trust" flag. This trust flag is interesting, and suggests that applying any arbitrary sequence of <tt>'''safestr_'''</tt><nowiki>* function calls on any set of trusted strings will result in a trusted string. </nowiki>It seems to me, however, that if one wanted to implement a trusted string semantic, one might do so by actually creating a different '''''type''''' and only implement the subset of string functions that are deemed safe (i.e., user input would be excluded, for example.) This, in essence, would allow the compiler to enforce trust propagation at compile time rather than run time. Non-resizability is also interesting, however, it seems marginal (i.e., to want a string that cannot be resized, yet can be modified and yet where a fixed sized buffer is undesirable.)
+
+
+Libsrt
+
+
+This is a length based string library based on a slightly different strategy. The string contents are appended to the end of the header directly so strings only require a single allocation. However, whenever a reallocation occurs, the header is replicated and the base pointer for the string is changed. That means references to the string are only valid so long as they are not resized after any such reference is cached. The internal structure maintains a lot some state used to accelerate Unicode manipulation. This makes sustainable usage of the library essentially opaque. This also creates a bottleneck for whatever extensions to the library one desires (write all extensions on top of the base library, put in a request to the author, or dedicate an expert to learn the internals of the library). The library is committed to Unicode representation of its string data, and therefore cannot be used as a generic buffer library.
+
+
+SDS
+
+
+Sds uses a strategy very similar to Libsrt. However, it uses some dynamic headers to decrease the overhead for very small strings. This requires an extra switch statement for access to each string attribute. The source code appears to use gcc/clang extensions, and thus it is not portable.
+
+
+=== Examples ===
+Dumping a line numbered file:
+
+
+     '''FILE * fp;'''
+     '''int i, ret;'''
+     '''struct bstrList * lines;'''
+     '''struct tagbstring prefix = bsStatic ("-> ");'''
+
+     '''if (NULL != (fp = fopen ("bstrlib.txt", "rb"))) {'''
+         '''bstring b = bread ((bNread) fread, fp);'''
+         '''fclose (fp);'''
+         '''if (NULL != (lines = bsplit (b, '\n'))) {'''
+             '''for (i=0; i < lines->qty<nowiki>; i++) {</nowiki>'''
+                 '''binsert (lines->entry[i], 0, &prefix, '?');'''
+                 '''printf ("%04d: %s\n", i, bdatae (lines->entry[i],'''
+                                                  '''"NULL"));'''
+             '''}'''
+             '''bstrListDestroy (lines);'''
+         '''}'''
+         '''bdestroy (b);'''
+     '''}'''
+
+For numerous other examples, see <tt>'''bstraux.c'''</tt>, <tt>'''bstraux.h'''</tt> and the example archive.
+
+
+=== License ===
+The Better String Library is available under either the BSD license (see the accompanying <tt>'''license.txt'''</tt>) or the Gnu Public License version 2 (see the accompanying <tt>'''gpl.txt'''</tt>) at the option of the user.
+
+
+=== Acknowledgments ===
+The following individuals have made significant contributions to the design and testing of the Better String Library:
+
+
+Bjorn Augestad
+
+Clint Olsen
+
+Darryl Bleau
+
+Fabian Cenedese
+
+Graham Wideman
+
+Ignacio Burgueno
+
+International Business Machines Corporation
+
+Ira Mica
+
+John Kortink
+
+Manuel Woelker
+
+Marcel van Kervinck
+
+Michael Hsieh
+
+Mike Steinert
+
+Richard A. Smith
+
+Simon Ekstrom
+
+Wayne Scott
+
+Zed A. Shaw
