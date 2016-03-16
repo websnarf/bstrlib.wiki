@@ -688,28 +688,22 @@ This is just a recognition that 16bit platforms with requirements for strings th
 
 Semantic consideration
 
-
 Certain care needs to be taken when copying and aliasing <tt>'''bstring'''</tt>s. A <tt>'''bstring'''</tt> is essentially a pointer type which points to a multipart abstract data structure. Thus usage, and lifetime of <tt>'''bstring'''</tt>s have semantics that follow these considerations. For example:
 
+     bstring a, b;
+     struct tagbstring t;
 
-     '''bstring a, b;'''
-     '''struct tagbstring t;'''
-
-     '''a = bfromcstr("Hello"); /* Create bstring with "Hello" in it. */'''
-     '''b = a;                  /* Alias b to a.                      <nowiki>*/</nowiki>'''
-     '''t = *a;                 /* Alias to current contents of a     <nowiki>*/</nowiki>'''
-     '''bconcat (a, b);         /* Double a & b, t is now undefined.  <nowiki>*/</nowiki>'''
-     '''bdestroy (a);           /* Destroy the contents of a & b.     <nowiki>*/ </nowiki>'''    
-
+     a = bfromcstr("Hello"); /* Create bstring with "Hello" in it. */
+     b = a;                  /* Alias b to a.                      <nowiki>*/</nowiki>
+     t = *a;                 /* Alias to current contents of a     <nowiki>*/</nowiki>
+     bconcat (a, b);         /* Double a & b, t is now undefined.  <nowiki>*/</nowiki>
+     bdestroy (a);           /* Destroy the contents of a & b.     <nowiki>*/ </nowiki>
 
 Variables of type bstring are really just references that point to real <tt>'''bstring'''</tt> objects. The equal operator (<tt>'''<nowiki>=</nowiki>'''</tt>) creates aliases, and the asterisk dereference operator (<tt>'''<nowiki>*</nowiki>'''</tt>) creates a kind of alias to the current instance (which is generally not useful for any purpose.) Using <tt>'''bstrcpy()'''</tt> is the correct way of creating duplicate instances. The ampersand operator (<tt>'''&'''</tt>) is useful for creating aliases to <tt>'''struct&nbsp;tagbstring'''</tt>s (remembering that constructed <tt>'''struct&nbsp;tagbstring'''</tt>s are not writable by default.)
 
-
 <tt>'''CBString'''</tt>s use complete copy semantics for the equal operator ('''<nowiki>=</nowiki>'''), and thus do not have these sorts of issues.
 
-
 Debugging
-
 
 '''bstring'''s have a simple, exposed definition and construction, and the library itself is open source. So most debugging is going to be fairly straight-forward. But the memory for '''bstring'''s come from the heap, which can often be corrupted indirectly, and it might not be obvious what has happened even from direct examination of the contents in a debugger or a core dump. There are some tools such as Purify, Insure++ and Electric Fence which can help solve such problems, however another common approach is to directly instrument the calls to <tt>'''malloc'''</tt>, <tt>'''realloc'''</tt>, <tt>'''calloc'''</tt>, <tt>'''free'''</tt>, <tt>'''memcpy'''</tt>, <tt>'''memmove'''</tt> and/or other calls by overriding them with macro definitions.
 
@@ -719,47 +713,33 @@ Although the user could hack on the Bstrlib sources directly as necessary to per
 
 Rather than calling <tt>'''malloc'''</tt>, <tt>'''realloc'''</tt>, <tt>'''free'''</tt>, <tt>'''memcpy'''</tt> or <tt>'''memmove'''</tt> directly, Bstrlib emits the macros <tt>'''bstr__alloc'''</tt>, <tt>'''bstr__realloc'''</tt>, <tt>'''bstr__free'''</tt>, <tt>'''bstr__memcpy'''</tt> and <tt>'''bstr__memmove'''</tt> in their place respectively. By default these macros are simply assigned to be equivalent to their corresponding C standard library function call. However, if they are given earlier macro definitions (via the back door include file) they will not be given their default definition. In this way Bstrlib's interface to the standard library can be changed but without having to directly redefine or link standard library symbols (both of which are not strictly ANSI C compliant.)
 
-
 An example definition might include:
-
 
 <tt>'''<nowiki>#define bstr__alloc(sz) X_malloc ((sz), __LINE__, __FILE__)</nowiki>'''</tt>
 
-
 which might help contextualize heap entries in a debugging environment.
-
 
 The <tt>'''NULL'''</tt> parameter and sanity checking of <tt>'''bstring'''</tt>s is part of the Bstrlib API, and thus Bstrlib itself does not present any different modes which would correspond to "Debug" or "Release" modes. Bstrlib always contains mechanisms which one might think of as debugging features, but retains the performance and small memory footprint one would normally associate with release mode code.
 
-
 Integration Microsoft's Visual Studio debugger
-
 
 Microsoft's Visual Studio debugger has a capability of customizable mouse float over data type descriptions. This is accomplished by editing the AUTOEXP.DAT file to include the following:
 
-
-     '''<nowiki>; new for CBString</nowiki>'''
-     '''tagbstring =slen=<slen> mlen=<mlen> <data,st>'''
-     '''Bstrlib::CBStringList =count=<size()>'''
-
+     ; new for CBString
+     tagbstring =slen=<slen> mlen=<mlen> <data,st>
+     Bstrlib::CBStringList =count=<size()>
 
 In Visual C++ 6.0 this file is located in the directory:
 
-
-     '''C:\Program Files\Microsoft Visual Studio\Common\MSDev98\Bin'''
-
+     C:\Program Files\Microsoft Visual Studio\Common\MSDev98\Bin
 
 and in Visual Studio .NET 2003 its located here:
 
-
-     '''C:\Program Files\Microsoft Visual Studio .NET 2003\Common7\Packages\Debugger'''
-
+     C:\Program Files\Microsoft Visual Studio .NET 2003\Common7\Packages\Debugger
 
 This will improve the ability of debugging with Bstrlib under Visual Studio.
 
-
 Security
-
 
 Bstrlib does not come with explicit security features outside of its fairly comprehensive error detection, coupled with its strict semantic support. That is to say that certain common security problems, such as buffer overrun, constant overwrite, arbitrary truncation etc, are far less likely to happen inadvertently. Where it does help, Bstrlib maximizes its advantage by providing developers a simple adoption path that lets them leave less secure string mechanisms behind. The library will not leave developers wanting, so they will be less likely to add new code using a less secure string library to add functionality that might be missing from Bstrlib.
 
