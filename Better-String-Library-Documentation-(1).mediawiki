@@ -766,9 +766,9 @@ Although developed independently, <tt>'''CBString'''</tt>s have very similar fun
 
 Bstrlib also comes with a few additional functions that are not available in the <tt>'''CString'''</tt> class:
 
-*  bsetstr
-*  bsplit
-*  bread
+* <tt>'''bsetstr'''</tt>
+* <tt>'''bsplit'''</tt>
+* <tt>'''bread'''</tt>
 * <tt>'''breplace'''</tt> (this is different from <tt>'''CString::Replace()'''</tt>)
 * writable indexed characters (for example <tt>'''a[i]='x''''</tt>)
 
