@@ -1099,20 +1099,20 @@ The Better String Library is available under either the BSD license (see the acc
 
 The following individuals have made significant contributions to the design and testing of the Better String Library:
 
-<nowiki>Bjorn Augestad
-Clint Olsen
-Darryl Bleau
-Fabian Cenedese
-Graham Wideman
-Ignacio Burgueno
-International Business Machines Corporation
-Ira Mica
-John Kortink
-Manuel Woelker
-Marcel van Kervinck
-Michael Hsieh
-Mike Steinert
-Richard A. Smith
-Simon Ekstrom
-Wayne Scott
-Zed A. Shaw</nowiki>
+Bjorn Augestad,
+Clint Olsen,
+Darryl Bleau,
+Fabian Cenedese,
+Graham Wideman,
+Ignacio Burgueno,
+International Business Machines Corporation,
+Ira Mica,
+John Kortink,
+Manuel Woelker,
+Marcel van Kervinck,
+Michael Hsieh,
+Mike Steinert,
+Richard A. Smith,
+Simon Ekstrom,
+Wayne Scott,
+Zed A. Shaw
