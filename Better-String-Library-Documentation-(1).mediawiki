@@ -95,7 +95,7 @@ is well defined, because if either p or q are assigned <tt>'''NULL'''</tt> (indi
 
 Note that it is not necessary to check any of the members of a returned <tt>'''bstring'''</tt> for internal correctness (in particular, the data member does not need to be checked against <tt>'''NULL'''</tt> when the header is non-<tt>'''NULL'''</tt>), since this is assured by the <tt>'''bstring'''</tt> library itself.
 
-bStreams
+==== bStreams ====
 
 In addition to the <tt>'''bgets'''</tt> and bread functions, Bstrlib can abstract streams with a high-performance read-only stream called a <tt>'''bStream'''</tt>. In general, the idea is to open a core stream (with something like <tt>'''fopen'''</tt>) then pass its handle as well as a <tt>'''bNread'''</tt> function pointer (like <tt>'''fread'''</tt>) to the <tt>'''bsopen'''</tt> function which will return a handle to an open <tt>'''bStream'''</tt>. Then the functions <tt>'''bsread'''</tt>, <tt>'''bsreadln'''</tt> or <tt>'''bsreadlns'''</tt> can be called to read portions of the stream. Finally, the <tt>'''bsclose'''</tt> function is called to close the <tt>'''bStream'''</tt> – will return a handle to the original (core) stream. So <tt>'''bStreams'''</tt>, essentially, wrap other streams.
 
@@ -109,32 +109,25 @@ However, clearly <tt>'''bStreams'''</tt> are suboptimal or unusable for certain 
 
 The semantics of <tt>'''bStreams'''</tt> allows practical construction of layered data streams. What this means is that by writing a <tt>'''bNread'''</tt> compatible function on top of a <tt>'''bStream'''</tt>, one can construct a new <tt>'''bStream'''</tt> on top of it. This can be useful for writing multi-pass parsers that don't actually read the entire input more than once and don't require the use of intermediate storage.
 
-Aliasing
+==== Aliasing ====
 
 Aliasing occurs when a function is given two parameters which point to data structures which overlap in the memory they occupy. While this does not disturb read-only functions, for many libraries this can make functions that write to these memory locations malfunction. This is a common problem of the C standard library and especially the string functions in the C standard library.
 
-
 The C standard string library is entirely char by char oriented (as is Bstrlib) which makes conforming implementations alias-safe for some scenarios. However no actual detection of aliasing is typically performed, so it is easy to find cases where the aliasing will cause anomalous or undesirable behavior (consider: <tt>'''strcat(p, p)'''</tt>.) The C99 standard includes the "restrict" pointer modifier which allows the compiler to document and assume a no-alias condition on usage. However, only the most trivial cases can be caught (if at all) by the compiler at compile time, and thus, there is no actual enforcement of non-aliasing.
-
 
 Bstrlib, by contrast, permits aliasing and is completely aliasing safe, in the C99 sense of aliasing. That is to say, under the assumption that pointers of incompatible types from distinct objects can never alias, Bstrlib is completely aliasing safe. (In practice this means that the data buffer portion of any <tt>'''bstring'''</tt> and header of any <tt>'''bstring'''</tt> are assumed to never alias.) With the exception of the reference building macros, the library behaves as if all read-only parameters are first copied and replaced by temporary non-aliased parameters before any writing to any output <tt>'''bstring'''</tt> is performed (though actual copying is extremely rarely ever done.)
 
-
 Besides being a useful safety feature, <tt>'''bstring'''</tt> searching/comparison functions can improve to ''O(1)'' execution when aliasing is detected.
-
 
 Note that aliasing detection and handling code in Bstrlib is generally extremely cheap. There is almost never any appreciable performance penalty for using aliased parameters.
 
-Reentrancy
+==== Reentrancy ====
 
 Nearly every function in Bstrlib is a leaf function and is completely re-enterable with the exception of writing to common <tt>'''bstring'''</tt>s. The split functions which use a callback mechanism require only that the source string not be destroyed by the callback function unless the callback function returns with an error status (note that Bstrlib functions which return an error do not modify the string in any way.) The string can, in fact, be modified by the callback and the behavior is deterministic. See the documentation of the various split functions for more details.
 
-
-Undefined scenarios
-
+==== Undefined scenarios ====
 
 One of the basic important premises for Bstrlib is to not to increase the propagation of undefined situations from parameters that are otherwise legal in of themselves. In particular, except for extremely marginal cases, usages of <tt>'''bstring'''</tt>s that use the <tt>'''bstring'''</tt> library functions alone cannot lead to any undefined action. But due to C/C++ language and library limitations, there is no way to define a non-trivial library that is completely without undefined operations. All such possible undefined operations are described below:
-
 
 # <tt>'''bstrings'''</tt> or <tt>'''struct tagbstrings'''</tt> that are not explicitly initialized cannot be passed as a parameter to any <tt>'''bstring'''</tt> function.
 # The members of the <tt>'''NULL bstring'''</tt> cannot be accessed directly. (Though all APIs and macros detect the <tt>'''NULL bstring'''</tt>.)
@@ -150,7 +143,6 @@ While this may seem like a long list, with the exception of invalid uses of the 
 === C++ wrapper ===
 
 A C++ wrapper has been created to enable <tt>'''bstring'''</tt> functionality for C++ in the most natural way possible. The mandate for the C++ wrapper is different from the base C <tt>'''bstring'''</tt> library. Since the C++ language has far more abstracting capabilities, the <tt>'''CBString'''</tt> structure is considered fully abstracted – i.e., hand generated <tt>'''CBStrings'''</tt> are not supported (though conversion from a <tt>'''struct tagbstring'''</tt> is allowed) and all detectable errors are manifest as thrown exceptions.
-
 
 * The C++ class definitions are all under the namespace Bstrlib. <tt>'''bstrwrap.h'''</tt> enables this namespace (with a using namespace Bstrlib; directive at the end) unless the macro <tt>'''BSTRLIB_DONT_ASSUME_NAMESPACE'''</tt> has been defined before it is included.
 * Erroneous accesses results in an exception being thrown. The exception parameter is of type <tt>'''struct CBStringException'''</tt> which is derived from <tt>'''std::exception'''</tt> if STL is used. A verbose description of the error message can be obtained from the <tt>'''what()'''</tt> method.
@@ -179,15 +171,15 @@ A C++ wrapper has been created to enable <tt>'''bstring'''</tt> functionality fo
 * If STL is available, the <tt>'''CBStringList'''</tt> structure is derived from a vector of <tt>'''CBString'''</tt> with various split methods. The split method has been overloaded to accept either a character or <tt>'''CBString'''</tt> as the second parameter (when the split parameter is a <tt>'''CBString'''</tt> any character in that <tt>'''CBString'''</tt> is used as a separator). The <tt>'''splitstr'''</tt> method takes a <tt>'''CBString'''</tt> as a substring separator. Joins can be performed via a <tt>'''CBString'''</tt> constructor which takes a <tt>'''CBStringList'''</tt> as a parameter, or just using the <tt>'''CBString::join()'''</tt> method.
 * If there is proper support for <tt>'''std::iostreams'''</tt>, then the <tt>'''>>'''</tt> and <tt>'''<<'''</tt> operators and the <tt>'''getline()'''</tt> function have been added (with semantics the same as those for <tt>'''std::string'''</tt>).
 
-Multithreading
+==== Multithreading ====
 
 A mutable <tt>'''bstring'''</tt> is kind of analogous to a small (two entry) linked list allocated by <tt>'''malloc'''</tt>, with all aliasing completely under programmer control. I.e., manipulation of one <tt>'''bstring'''</tt> will never affect any other distinct <tt>'''bstring'''</tt> unless explicitely constructed to do so by the programmer via hand construction or via building a reference. Bstrlib also does not use any static or global storage, so there are no hidden race conditions. <tt>'''bstring'''</tt>s are also not inherently thread local. So just like <tt>'''char *'''</tt>'s, <tt>'''bstring'''</tt>s can be passed around from thread to thread and shared and so on, so long as modifications to a <tt>'''bstring'''</tt> correspond to some kind of exclusive access lock as should be expected (or if the <tt>'''bstring'''</tt> is read-only, which can be enforced by <tt>'''bstring'''</tt> write protection) for any sort of shared object in a multi-threaded environment.
 
-Bsafe module
+==== Bsafe module ====
 
 For convenience, a <tt>'''bsafe'''</tt> module has been included. The idea is that if this module is included, inadvertent usage of the most dangerous C functions will be overridden and lead to an immediate run time abort. Of course, it should be emphasized that usage of this module is completely optional. The intention is to provide an option for creating project safety rules which can be enforced mechanically rather than socially. This is useful for larger, or open development projects where its more difficult to enforce social rules or "coding conventions".
 
-Problems not solved
+==== Problems not solved ====
 
 Bstrlib is written for the C and C++ languages, which have inherent weaknesses that cannot be easily solved:
 
@@ -407,15 +399,13 @@ Other files that are included in this archive are:
 === The bstest module ===
 The bstest module is just a unit test for the Bstrlib module. For correct implementations of Bstrlib, it should execute with 0 failures being reported. This test should be utilized if modifications/customizations to Bstrlib have been performed. It tests each core Bstrlib function with <tt>'''bstring'''</tt>s of every mode (read-only, <tt>'''NULL'''</tt>, static and mutable) and ensures that the expected semantics are observed (including results that should indicate an error). It also tests for aliasing support. Passing bstest is a necessary but not a sufficient condition for ensuring the correctness of the <tt>'''bstrlib'''</tt> module.
 
-
 === The test module ===
+
 The test module is just a unit test for the <tt>'''bstrwrap'''</tt> module. For correct implementations of <tt>'''bstrwrap'''</tt>, it should execute with 0 failures being reported. This test should be utilized if modifications/customizations to <tt>'''bstrwrap'''</tt> have been performed. It tests each core <tt>'''bstrwrap'''</tt> function with <tt>'''CBString'''</tt>s write protected or not and ensures that the expected semantics are observed (including expected exceptions.) Note that exceptions cannot be disabled to run this test. Passing test is a necessary but not a sufficient condition for ensuring the correctness of the <tt>'''bstrwrap'''</tt> module.
 
-
 === Using Bstring and CBString as an alternative to the C library ===
+
 First let us give a table of C library functions and the alternative <tt>'''bstring'''</tt> functions and <tt>'''CBString'''</tt> methods that should be used instead of them.
-
-
 
 {| style="border-spacing:0;"
 | style="border:0.05pt solid #000000;padding:0.0382in;"| 
@@ -423,9 +413,7 @@ First let us give a table of C library functions and the alternative <tt>'''bstr
 | style="border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.0382in;"| C-library
 | style="border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.0382in;"| <tt>'''bstring'''</tt> alternative
 | style="border:0.05pt solid #000000;padding:0.0382in;"| <tt>'''CBString'''</tt> alternative
-
 |}
-
 
 |-
 | style="border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:0.05pt solid #000000;padding:0.0382in;"| 
@@ -548,41 +536,31 @@ First let us give a table of C library functions and the alternative <tt>'''bstr
 | style="background-color:#ff8080;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.0382in;"|  '''ungetc'''
 | style="background-color:#ccffcc;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.0382in;"|  '''bsunread'''
 | style="background-color:#ccffcc;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:0.05pt solid #000000;padding:0.0382in;"|  '''bsunread'''
-
+|}
 |}
 
-
-|}
 The top 9 C functions listed here are troublesome in that they impose memory management in the calling function. The <tt>'''bstring'''</tt> and <tt>'''CBString'''</tt> interfaces have built-in memory management, so there is far less code with far less potential for buffer overrun problems. <tt>'''strtok'''</tt> can only be reliably called as a "leaf" calculation, since it (quite bizarrely) maintains hidden internal state. And gets is well known to be broken no matter what. The Bstrlib alternatives do not suffer from those sorts of problems. The alternatives to <tt>'''strncat'''</tt> (<tt>'''bcatStatic'''</tt>, <tt>'''bcatblk'''</tt>, or just <tt>'''bconcat'''</tt>) have much higher performance.
-
 
 The alternatives to <tt>'''strspn'''</tt>, <tt>'''strcspn'''</tt>, <tt>'''strnset'''</tt>, <tt>'''strrev'''</tt>, <tt>'''printf'''</tt>, <tt>'''puts'''</tt>, <tt>'''fprintf'''</tt>, <tt>'''fputs'''</tt>, and <tt>'''memcmp'''</tt> are not implemented in the core, and it is recommended that they be used as is, if possible. Most Bstring (and CBstring) functions will automatically append the '\0' character to the character data buffer. So by simply accessing the data buffer directly, ordinary C string library functions can be called directly on them. Note that <tt>'''bstrcmp'''</tt> is not the same as <tt>'''memcmp'''</tt> in exactly the same way that <tt>'''strcmp'''</tt> is not the same as <tt>'''memcmp'''</tt>.
 
-
 If semantic equivalence is required, the <tt>'''fread'''</tt> and <tt>'''fgets'''</tt> functions should be used as is, but one should use the <tt>'''balloc()'''</tt> function to manage a <tt>'''bstring'''</tt> for to target buffer.
-
 
 These are odd ones because of the exact sizing of the buffer required. The <tt>'''bstring'''</tt> and <tt>'''CBString'''</tt> alternatives requires that the buffers are forced to hold at least the prescribed length, then just use <tt>'''fread'''</tt> or <tt>'''fgets'''</tt> directly. However, typically the automatic memory management of <tt>'''bstring'''</tt> and <tt>'''CBString'''</tt> will make the typical use of <tt>'''fgets'''</tt> and <tt>'''fread'''</tt> to read specifically sized strings unnecessary.
 
-
 === Implementation Choices ===
-Overhead
 
+==== Overhead ====
 
 The <tt>'''bstring'''</tt> library has more overhead versus straight char buffers for most functions. This overhead is essentially just the memory management and string header allocation. This overhead usually only shows up for small string manipulations. The performance loss has to be considered in light of the following:
-
 
 # What would be the performance loss of trying to write this management code in one's own application?
 # Since the <tt>'''bstring'''</tt> library source code is given, a sufficiently powerful modern inlining globally optimizing compiler can remove function call overhead.
 
 Since the data type is exposed, a developer can replace any unsatisfactory function with their own inline implementation. And that is beside the main point of what the better string library is mainly meant to provide. Any overhead lost has to be compared against the value of the safe abstraction for coupling memory management and string functionality.
 
-
-Performance of the C interface
-
+==== Performance of the C interface ====
 
 The algorithms used have performance advantages versus the analogous C library functions. For example:
-
 
 # <tt>'''bfromcstr'''</tt>/<tt>'''blk2str'''</tt>/<tt>'''bstrcpy'''</tt> versus <tt>'''strcpy'''</tt>/<tt>'''strdup'''</tt>. By using <tt>'''memmove'''</tt> instead of <tt>'''strcpy'''</tt>, the break condition of the copy loop is based on an independent counter (that should be allocated in a register) rather than having to check the results of the load. Modern out-of-order executing CPUs can parallelize the final branch mis-predict penality with the loading of the source string. Some CPUs will also tend to have better built-in hardware support for counted memory moves than load-compare-store. (This is a minor, but non-zero gain.)
 # <tt>'''biseq'''</tt> versus <tt>'''strcmp'''</tt>. If the strings are unequal in length, <tt>'''bsiseq'''</tt> will return in ''O(1)'' time. If the strings are aliased, or have aliased data buffers, biseq will return in ''O(1)'' time. <tt>'''strcmp'''</tt> will always be ''O(k)'', where k is the length of the common prefix or the whole string if they are identical.
@@ -596,69 +574,48 @@ The algorithms used have performance advantages versus the analogous C library f
 
 Practical testing indicates that in general Bstrlib is never significantly slower than the C library for common operations, while very often having a performance advantage that ranges from significant to massive. Even for functions like <tt>'''b'''</tt>(<tt>'''n'''</tt>)<tt>'''inchr'''</tt> versus <tt>'''str'''</tt>(<tt>'''c'''</tt>)<tt>'''spn'''</tt> (where, in theory, there is no advantage for the Bstrlib architecture) the performance of Bstrlib is vastly superior to most tested C library implementations.
 
-
 Some of Bstrlib's extra functionality also lead to inevitable performance advantages over typical C solutions. For example, using the <tt>'''blk2tbstr'''</tt> macro, one can (in ''O(1)'' time) generate an internal sub-string by reference while not disturbing the original string. If disturbing the original string is not an option, typically, a comparable <tt>'''char&nbsp;*'''</tt> solution would have to make a copy of the sub-string to provide similar functionality. Another example is reverse character set scanning – the <tt>'''str'''</tt>(<tt>'''c'''</tt>)<tt>'''spn'''</tt> functions only scan in a forward direction which can complicate some parsing algorithms.
-
 
 Where high performance <tt>'''char&nbsp;*'''</tt> based algorithms are available, Bstrlib can still leverage them by accessing the <tt>'''->data'''</tt> field on <tt>'''bstring'''</tt>s. So realistically Bstrlib can never be significantly slower than any standard <tt>''''\0''''</tt> terminated <tt>'''char&nbsp;*'''</tt> based solutions.
 
-
-Performance of the C++ interface
-
+==== Performance of the C++ interface ====
 
 The C++ interface has been designed with an emphasis on abstraction and safety first. However, since it is substantially a wrapper for the C <tt>'''bstring'''</tt> functions, for longer strings the performance comments described in the "Performance of the C interface" section above still apply. Note that the (<tt>'''CBString&nbsp;*'''</tt>) type can be directly cast to a (<tt>'''bstring'''</tt>) type, and passed as parameters to the C functions (though a <tt>'''CBString'''</tt> must never be passed to <tt>'''bdestroy'''</tt>.)
 
-
 Probably the most controversial choice is performing full bounds checking on the <tt>'''[]'''</tt> operator. This decision was made because 1) the fast alternative of not bounds checking is still available by first casting the <tt>'''CBString'''</tt> to a (<tt>'''const char *'''</tt>) buffer or to a (<tt>'''struct tagbstring'''</tt>) then derefencing <tt>'''.data'''</tt> and 2) because the lack of bounds checking is seen as one of the main weaknesses of C/C++ versus other languages. This check being done on every access leads to individual character extraction being actually slower than other languages in this one respect (other language's compilers will normally dedicate more resources on hoisting or removing bounds checking as necessary) but otherwise bring C++ up to the level of other languages in terms of functionality.
-
 
 It is common for other C++ libraries to leverage the abstractions provided by C++ to use reference counting and "copy on write" policies. While these techniques can speed up some scenarios, they impose a problem with respect to thread safety. <tt>'''bstring'''</tt>s and <tt>'''CBString'''</tt>s can be properly protected with "per-object" mutexes, meaning that two Bstrlib calls can be made and execute simultaneously, so long as the <tt>'''bstring'''</tt>s and <tt>'''CBString'''</tt>s are distinct. With a reference count and alias before copy on write policy, global mutexes are required that prevent multiple calls to the strings library to execute simultaneously regardless of whether or not the strings represent the same string.
 
-
 One interesting trade off in <tt>'''CBString'''</tt> is that the default constructor is not trivial. I.e., it always prepares a ready to use memory buffer. The purpose is to ensure that there is a uniform internal composition for any functioning <tt>'''CBString'''</tt> that is compatible with <tt>'''bstring'''</tt>s. It also means that the other methods in the class are not forced to perform "late initialization" checks. In the end it means that construction of <tt>'''CBString'''</tt>s are slower than other comparable C++ string classes. Initial testing, however, indicates that <tt>'''CBString'''</tt> outperforms std::string and MFC's <tt>'''CString'''</tt>, for example, in all other operations. So to work around this weakness it is recommended that <tt>'''CBString'''</tt> declarations be pushed outside of inner loops.
-
 
 Practical testing indicates that with the exception of the caveats given above (constructors and safe index character manipulations) the C++ API for Bstrlib generally outperforms popular standard C++ string classes. Amongst the standard libraries and compilers, the quality of concatenation operations varies wildly and very little care has gone into search functions. Bstrlib dominates those performance benchmarks.
 
-
-Memory management
-
+==== Memory management ====
 
 The <tt>'''bstring'''</tt> functions which write and modify <tt>'''bstring'''</tt>s will automatically reallocate the backing memory for the char buffer whenever it is required to grow. The algorithm for resizing chosen is to snap up to sizes that are a power of two which are sufficient to hold the intended new size. Memory reallocation is not performed when the required size of the buffer is decreased. This behavior can be relied on, and is necessary to make the behavior of <tt>'''balloc'''</tt> deterministic. This trades off additional memory usage for decreasing the frequency for required reallocations:
-
 
 # For any <tt>'''bstring'''</tt> whose size never exceeds ''n'', its buffer is not ever reallocated more than ''log<sub>2</sub>(n)'' times for its lifetime.
 # For any <tt>'''bstring'''</tt> whose size never exceeds ''n'', its buffer is never more than ''2⋅(n+1)'' in length. (The extra characters beyond ''2⋅n'' are to allow for the implicit <tt>''''\0''''</tt> which is always added by the <tt>'''bstring'''</tt> modifying functions.)
 
 Decreasing the buffer size when the string decreases in size would violate <nowiki>#</nowiki>1 above and in real world case lead to pathological heap thrashing. Similarly, allocating more tightly than "least power of 2 greater than necessary" would lead to a violation of <nowiki>#1</nowiki> and have the same potential for heap thrashing.
 
-
 Property <nowiki>#</nowiki>2 needs emphasizing. Although the memory allocated is always a power of 2, for a <tt>'''bstring'''</tt> that grows linearly in size, its buffer memory also grows linearly, not exponentially. The reason is that the amount of extra space increases with each reallocation, which decreases the frequency of future reallocations.
-
 
 Obviously, given that <tt>'''bstring'''</tt> writing functions may reallocate the data buffer backing the target <tt>'''bstring'''</tt>, one should not attempt to cache the data buffer address and use it after such <tt>'''bstring'''</tt> functions have been called. This includes making reference <tt>'''struct tagbstring'''</tt>s which alias to a writable <tt>'''bstring'''</tt>.
 
-
 <tt>'''balloc'''</tt> or <tt>'''bfromcstralloc'''</tt> can be used to preallocate the minimum amount of space used for a given <tt>'''bstring'''</tt>. This will reduce even further the number of times the data portion is reallocated. If the length of the string is never more than one less than the memory length then there will be no further reallocations.
-
 
 Note that invoking the <tt>'''bwriteallow'''</tt> macro may increase the number of reallocs by one more than necessary for every call to <tt>'''bwriteallow'''</tt> interleaved with any <tt>'''bstring'''</tt> API which writes to this <tt>'''bstring'''</tt>.
 
-
 The library does not use any mechanism for automatic clean up for the C API. Thus explicit clean up via calls to <tt>'''bdestroy()'''</tt> are required to avoid memory leaks.
-
 
 Constant and static <tt>'''struct tagbstring'''</tt>s
 
-
 A <tt>'''struct&nbsp;tagbstring'''</tt> can be write protected from any Bstrlib function using the <tt>'''bwriteprotect'''</tt> macro. A write protected struct tagbstring can then be reset to being writable via the <tt>'''bwriteallow'''</tt> macro. There is, of course, no protection from attempts to directly access the <tt>'''bstring'''</tt> members. Modifying a <tt>'''bstring'''</tt> which is write protected by direct access has undefined behavior.
-
 
 Static <tt>'''struct&nbsp;tagbstring'''</tt>s can be declared via the <tt>'''bsStatic'''</tt> macro. They are considered permanently unwritable. Such <tt>'''struct&nbsp;tagbstring'''</tt>s are declared such that attempts to write to it are not well defined. Invoking either <tt>'''bwriteallow'''</tt> or <tt>'''bwriteprotect'''</tt> on static <tt>'''struct&nbsp;tagbstring'''</tt>s has no effect.
 
-
 <tt>'''struct tagbstring'''</tt>s initialized via <tt>'''btfromcstr'''</tt> or <tt>'''blk2tbstr'''</tt> are protected by default but can be made writable via the <tt>'''bwriteallow'''</tt> macro. If <tt>'''bwriteallow'''</tt> is called on such <tt>'''struct&nbsp;tagbstring'''</tt>s, it is the programmer's responsibility to ensure that:
-
 
 # The buffer supplied was allocated from the heap.
 # <tt>'''bdestroy'''</tt> is not called on this <tt>'''struct tagbstring'''</tt> (unless the header itself has also been allocated from the heap.)
@@ -666,26 +623,19 @@ Static <tt>'''struct&nbsp;tagbstring'''</tt>s can be declared via the <tt>'''bsS
 
 <tt>'''bwriteallow'''</tt> and <tt>'''bwriteprotect'''</tt> can be invoked on ordinary <tt>'''bstring'''</tt>s (they have to be dereferenced with the (<tt>'''<nowiki>*</nowiki>'''</tt>) operator to get the levels of indirection correct) to give them write protection.
 
-
-Buffer declaration
-
+==== Buffer declaration ====
 
 The memory buffer is actually declared "<tt>'''unsigned char *'''</tt>" instead of "<tt>'''char *'''</tt>". The reason for this is to trigger compiler warnings whenever uncasted char buffers are assigned to the data portion of a <tt>'''bstring'''</tt>. This will draw more diligent programmers into taking a second look at the code where they have carelessly left off the typically required cast.
 
-
-Function pointers
-
+==== Function pointers ====
 
 The <tt>'''bgets'''</tt>, <tt>'''bread'''</tt> and <tt>'''bStream'''</tt> functions use function pointers to obtain strings from data streams. The function pointer declarations have been specifically chosen to be compatible with the <tt>'''fgetc'''</tt> and <tt>'''fread'''</tt> functions. While this may seem to be a convoluted way of implementing <tt>'''fgets'''</tt> and <tt>'''fread'''</tt> style functionality, it has been specifically designed this way to ensure that there is no dependency on a single narrowly defined set of device interfaces, such as just stream I/O. In the embedded world, its quite possible to have environments where such interfaces may not exist in the standard C library form. Furthermore, the generalization that this opens up allows for more sophisticated uses for these functions (performing an <tt>'''fgets-'''</tt>like function on a socket, for example.) By using function pointers, it also allows such abstract stream interfaces to be created using the <tt>'''bstring'''</tt> library itself while not creating a circular dependency.
 
-
-Use of int's for sizes
-
+==== Use of int's for sizes ====
 
 This is just a recognition that 16bit platforms with requirements for strings that are larger than 32K and 32bit+ platforms with requirements for strings that are larger than 2GB are pretty marginal. The main focus is on 32bit platforms and emerging 64bit platforms with reasonable < 2GB string requirements. Using <tt>'''int'''</tt>s allows for negative values which has meaning internally to Bstrlib.
 
-
-Semantic consideration
+==== Semantic consideration ====
 
 Certain care needs to be taken when copying and aliasing <tt>'''bstring'''</tt>s. A <tt>'''bstring'''</tt> is essentially a pointer type which points to a multipart abstract data structure. Thus usage, and lifetime of <tt>'''bstring'''</tt>s have semantics that follow these considerations. For example:
 
@@ -702,13 +652,11 @@ Variables of type bstring are really just references that point to real <tt>'''b
 
 <tt>'''CBString'''</tt>s use complete copy semantics for the equal operator ('''<nowiki>=</nowiki>'''), and thus do not have these sorts of issues.
 
-Debugging
+==== Debugging ====
 
 '''bstring'''s have a simple, exposed definition and construction, and the library itself is open source. So most debugging is going to be fairly straight-forward. But the memory for '''bstring'''s come from the heap, which can often be corrupted indirectly, and it might not be obvious what has happened even from direct examination of the contents in a debugger or a core dump. There are some tools such as Purify, Insure++ and Electric Fence which can help solve such problems, however another common approach is to directly instrument the calls to <tt>'''malloc'''</tt>, <tt>'''realloc'''</tt>, <tt>'''calloc'''</tt>, <tt>'''free'''</tt>, <tt>'''memcpy'''</tt>, <tt>'''memmove'''</tt> and/or other calls by overriding them with macro definitions.
 
-
 Although the user could hack on the Bstrlib sources directly as necessary to perform such an instrumentation, Bstrlib comes with a built-in mechanism for doing this. By defining the macro <tt>'''BSTRLIB_MEMORY_DEBUG'''</tt> and providing an include file named <tt>'''memdbg.h'''</tt> this will force the core Bstrlib modules to attempt to include this file. In such a file, macros could be defined which overrides Bstrlib's useage of the C standard library.
-
 
 Rather than calling <tt>'''malloc'''</tt>, <tt>'''realloc'''</tt>, <tt>'''free'''</tt>, <tt>'''memcpy'''</tt> or <tt>'''memmove'''</tt> directly, Bstrlib emits the macros <tt>'''bstr__alloc'''</tt>, <tt>'''bstr__realloc'''</tt>, <tt>'''bstr__free'''</tt>, <tt>'''bstr__memcpy'''</tt> and <tt>'''bstr__memmove'''</tt> in their place respectively. By default these macros are simply assigned to be equivalent to their corresponding C standard library function call. However, if they are given earlier macro definitions (via the back door include file) they will not be given their default definition. In this way Bstrlib's interface to the standard library can be changed but without having to directly redefine or link standard library symbols (both of which are not strictly ANSI C compliant.)
 
@@ -720,7 +668,7 @@ which might help contextualize heap entries in a debugging environment.
 
 The <tt>'''NULL'''</tt> parameter and sanity checking of <tt>'''bstring'''</tt>s is part of the Bstrlib API, and thus Bstrlib itself does not present any different modes which would correspond to "Debug" or "Release" modes. Bstrlib always contains mechanisms which one might think of as debugging features but retains the performance and small memory footprint one would normally associate with release mode code.
 
-Integration Microsoft's Visual Studio debugger
+==== Integration Microsoft's Visual Studio debugger ====
 
 Microsoft's Visual Studio debugger has a capability of customizable mouse float over data type descriptions. This is accomplished by editing the AUTOEXP.DAT file to include the following:
 
@@ -738,23 +686,19 @@ and in Visual Studio .NET 2003 its located here:
 
 This will improve the ability to debug with Bstrlib under Visual Studio.
 
-Security
+==== Security ====
 
 Bstrlib does not come with explicit security features outside of its fairly comprehensive error detection, coupled with its strict semantic support. That is to say that certain common security problems, such as buffer overrun, constant overwrite, arbitrary truncation etc, are far less likely to happen inadvertently. Where it does help, Bstrlib maximizes its advantage by providing developers a simple adoption path that lets them leave less secure string mechanisms behind. The library will not leave developers wanting, so they will be less likely to add new code using a less secure string library to add functionality that might be missing from Bstrlib.
 
-
 That said there are a number of security ideas not addressed by Bstrlib:
-
 
 # Race condition exploitation (i.e., verifying a string's contents, then raising the privilege level and execute it as a shell command as two non-atomic steps) is well beyond the scope of what Bstrlib can provide. It should be noted that MFC's built-in string mutex actually does not solve this problem either – it just removes immediate data corruption as a possible outcome of such exploit attempts (it can be argued that this is worse, since it will leave no trace of the exploitation). In general race conditions have to be dealt with by careful design and implementation; it cannot be assisted by a string library.
 # Any kind of access control or security attributes to prevent usage in dangerous interfaces such as <tt>'''system()'''</tt>. Perl includes a "trust" attribute which can be endowed upon strings that are intended to be passed to such dangerous interfaces. However, Perl's solution reflects its own limitations – notably that it is not a strongly typed language. In the example code for Bstrlib, there is a module called <tt>'''taint.cpp'''</tt>. It demonstrates how to write a simple wrapper class for managing "untainted" or trusted strings using the type system to prevent questionable mixing of ordinary untrusted strings with untainted ones then passing them to dangerous interfaces. In this way the security correctness of the code reduces to auditing the direct usages of dangerous interfaces or promotions of tainted strings to untainted ones.
 # Encryption of string contents is way beyond the scope of Bstrlib. Maintaining encrypted string contents in the futile hopes of thwarting things like using system-level debuggers to examine sensitive string data is likely to be a wasted effort (imagine a debugger that runs at a higher level than a virtual processor where the application runs). For more standard encryption usages, since the <tt>'''bstring'''</tt> contents are simply binary blocks of data, this should pose no problem for usage with other standard encryption libraries.
 
-Compatibility
-
+==== Compatibility ====
 
 The Better String Library is known to compile and function correctly with the following compilers:
-
 
 * Microsoft Visual C++
 * Watcom C/C++
@@ -765,18 +709,13 @@ The Better String Library is known to compile and function correctly with the fo
 
 Setting of configuration options should be unnecessary for these compilers (unless exceptions are being disabled or STLport has been added to WATCOM C/C++). Bstrlib has been developed with an emphasis on portability. As such porting it to other compilers should be straight forward. This package includes a porting guide (called <tt>'''porting.txt'''</tt>) which explains what issues may exist for porting Bstrlib to different compilers and environments.
 
-
-ANSI issues
-
+==== ANSI issues ====
 
 1. The function pointer types <tt>'''bNgetc'''</tt> and <tt>'''bNread'''</tt> have prototypes which are very similar to, but not exactly the same as <tt>'''fgetc'''</tt> and <tt>'''fread'''</tt> respectively. Basically the <tt>'''FILE&nbsp;*'''</tt> parameter is replaced by <tt>'''void&nbsp;*'''</tt>. The purpose of this was to allow one to create other functions with <tt>'''fgetc-'''</tt>like and <tt>'''fread-'''</tt>like semantics without being tied to ANSI C's file streaming mechanism. I.e., one could very easily adapt it to sockets, or simply reading a block of memory, or procedurally generated strings (for fractal generation, for example.)
 
-
 The problem is that invoking the functions <tt>'''(bNgetc)fgetc'''</tt> and <tt>'''(bNread)fread'''</tt> is not technically legal in ANSI C. The reason being that the compiler is only able to coerce the function pointers themselves into the target type, however are unable to perform any cast (implicit or otherwise) on the parameters passed once invoked. I.e., if internally <tt>'''void&nbsp;*'''</tt> and <tt>'''FILE&nbsp;*'''</tt> need some kind of mechanical coercion, the compiler will not properly perform this conversion and thus lead to undefined behavior. However, this is not an issue for any known contemporary platforms.
 
-
 To correctly work around this problem to the satisfaction of the ANSI limitations, one needs to create wrapper functions for <tt>'''fgets'''</tt> and/or <tt>'''fread'''</tt> with the prototypes of <tt>'''bNgetc'''</tt> and/or <tt>'''bNread'''</tt> respectively which performs no other action other than to explicitly cast the <tt>'''void&nbsp;*'''</tt> parameter to a <tt>'''FILE&nbsp;*'''</tt>, and simply pass the remaining parameters straight to the function pointer call.
-
 
 The wrappers themselves are trivial:
 
